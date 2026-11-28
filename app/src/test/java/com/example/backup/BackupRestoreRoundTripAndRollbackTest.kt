@@ -1,9 +1,11 @@
 package com.example.backup
 
+import android.app.Application
 import android.content.Context
 import android.database.sqlite.SQLiteDatabase
 import android.net.Uri
 import androidx.room.Room
+import androidx.room.RoomDatabase
 import androidx.sqlite.db.SupportSQLiteDatabase
 import androidx.sqlite.db.SupportSQLiteOpenHelper
 import androidx.sqlite.db.framework.FrameworkSQLiteOpenHelperFactory
@@ -56,28 +58,46 @@ import java.util.zip.ZipOutputStream
 import javax.xml.parsers.DocumentBuilderFactory
 
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [33])
+@Config(sdk = [33], application = Application::class)
 class BackupRestoreRoundTripAndRollbackTest {
 
     @get:Rule
     val tempFolder = TemporaryFolder()
 
     private lateinit var context: Context
-    private val openedDbs = mutableListOf<androidx.room.RoomDatabase>()
+    private val openedDbs = mutableListOf<RoomDatabase>()
+    private val allCreatedDbs = mutableListOf<RoomDatabase>()
     private var restartedCount = 0
 
     @Before
     fun setUp() {
         context = ApplicationProvider.getApplicationContext()
         restartedCount = 0
+        openedDbs.clear()
+        allCreatedDbs.clear()
         cleanupTestStorage()
     }
 
     @After
     fun tearDown() {
-        openedDbs.forEach { runCatching { if (it.isOpen) it.close() } }
+        var closeFailure: Throwable? = null
+        allCreatedDbs.forEach { db ->
+            if (db.isOpen) {
+                try {
+                    db.close()
+                } catch (t: Throwable) {
+                    if (closeFailure == null) closeFailure = t
+                }
+            }
+        }
+        val stillOpen = allCreatedDbs.count { it.isOpen }
         openedDbs.clear()
+        allCreatedDbs.clear()
         cleanupTestStorage()
+        if (closeFailure != null) {
+            throw AssertionError("Failed closing test-owned RoomDatabase in @After", closeFailure)
+        }
+        assertEquals("Test-owned RoomDatabase still open in @After", 0, stillOpen)
     }
 
     private fun cleanupTestStorage() {
@@ -88,29 +108,43 @@ class BackupRestoreRoundTripAndRollbackTest {
         BackupRestorePaths.pendingStagingDir(context).deleteRecursively()
         BackupRestorePaths.cacheCreateDir(context).deleteRecursively()
         BackupRestorePaths.cacheValidateDir(context).deleteRecursively()
+        File(context.cacheDir, "startup_verify").deleteRecursively()
+        File(context.cacheDir, "startup_rollback_verify").deleteRecursively()
         context.getSharedPreferences("app_settings", Context.MODE_PRIVATE).edit().clear().commit()
         context.getSharedPreferences("nutrient_targets", Context.MODE_PRIVATE).edit().clear().commit()
         context.getSharedPreferences("backup_restore_meta", Context.MODE_PRIVATE).edit().clear().commit()
     }
 
-    private fun openFreshUserDb(): UserDatabase {
+    private fun openFreshUserDb(walMode: Boolean = false): UserDatabase {
         return Room.databaseBuilder(context, UserDatabase::class.java, BackupArchiveSpec.ENTRY_USER_DB)
             .addCallback(UserDatabase.DB_CALLBACK)
+            .apply {
+                if (walMode) setJournalMode(RoomDatabase.JournalMode.WRITE_AHEAD_LOGGING)
+            }
             .allowMainThreadQueries()
             .build()
-            .also { openedDbs.add(it) }
+            .also {
+                openedDbs.add(it)
+                allCreatedDbs.add(it)
+            }
     }
 
-    private fun openFreshCustomDb(): CustomFoodDatabase {
+    private fun openFreshCustomDb(walMode: Boolean = false): CustomFoodDatabase {
         return Room.databaseBuilder(context, CustomFoodDatabase::class.java, BackupArchiveSpec.ENTRY_CUSTOM_FOODS_DB)
             .addCallback(CustomFoodDatabase.DB_CALLBACK)
+            .apply {
+                if (walMode) setJournalMode(RoomDatabase.JournalMode.WRITE_AHEAD_LOGGING)
+            }
             .allowMainThreadQueries()
             .build()
-            .also { openedDbs.add(it) }
+            .also {
+                openedDbs.add(it)
+                allCreatedDbs.add(it)
+            }
     }
 
     private fun closeAllTrackedDbs() {
-        openedDbs.forEach { runCatching { if (it.isOpen) it.close() } }
+        openedDbs.forEach { if (it.isOpen) it.close() }
         openedDbs.clear()
     }
 
@@ -672,6 +706,121 @@ class BackupRestoreRoundTripAndRollbackTest {
         val fullBackupNode = doc2.getElementsByTagName("full-backup-content").item(0)
         assertNotNull(fullBackupNode)
         assertTrue(collectExcludes(fullBackupNode).containsAll(expectedPaths))
+    }
+
+    @Test
+    fun `snapshot copy of explicit WAL-mode database sets header bytes 18 and 19 to 1 and passes integrity_check`() = runBlocking {
+        val userDb = openFreshUserDb(walMode = true)
+        val customDb = openFreshCustomDb(walMode = true)
+        seedSampleUserDb(userDb, labelSuffix = "WalSnapshot")
+        seedSampleCustomDb(customDb, foodId = "wal_cf", foodName = "Wal Food", barcode = null, isSupplement = false)
+
+        // Confirm live DB header reflects WAL mode (write/read version bytes 18 & 19 == 2) when active
+        val liveUserFile = context.getDatabasePath(BackupArchiveSpec.ENTRY_USER_DB)
+        userDb.openHelper.writableDatabase.query("PRAGMA journal_mode").use { c ->
+            assertTrue(c.moveToFirst())
+            assertEquals("wal", c.getString(0).lowercase())
+        }
+        val liveHeader = liveUserFile.inputStream().use { it.readNBytes(20) }
+        assertEquals(2.toByte(), liveHeader[18])
+        assertEquals(2.toByte(), liveHeader[19])
+
+        val backupFile = tempFolder.newFile("wal_snapshot.fitbak")
+        val uri = Uri.fromFile(backupFile)
+        val accessor = FileBackedDocumentAccessor().apply { mapFile(uri, backupFile, "wal_snapshot.fitbak") }
+        val engine = newEngine(docAccessor = accessor, userDb = userDb, customDb = customDb)
+
+        val outcome = engine.createBackup(uri) {}
+        assertTrue("Expected BackupSuccess, got $outcome", outcome is BackupOutcome.BackupSuccess)
+
+        val extractDir = tempFolder.newFolder("wal_snapshot_extracted")
+        BackupZipCodec.extractAndVerifyArchive(backupFile, extractDir, BuildConfig.APPLICATION_ID)
+        val snapshotUserDb = File(extractDir, BackupArchiveSpec.ENTRY_USER_DB)
+        val snapshotHeader = snapshotUserDb.inputStream().use { it.readNBytes(20) }
+        assertEquals(1.toByte(), snapshotHeader[18])
+        assertEquals(1.toByte(), snapshotHeader[19])
+
+        val inspected = com.example.backup.data.SqliteSchemaInspector.inspectCopy(
+            snapshotUserDb,
+            tempFolder.newFolder("wal_inspect_scratch")
+        )
+        assertEquals(1L, inspected.tableRowCounts["diary_entries"])
+        SQLiteDatabase.openDatabase(snapshotUserDb.absolutePath, null, SQLiteDatabase.OPEN_READONLY).use { roDb ->
+            roDb.rawQuery("PRAGMA integrity_check", null).use { c ->
+                assertTrue(c.moveToFirst())
+                assertEquals("ok", c.getString(0).lowercase())
+            }
+        }
+    }
+
+    @Test
+    fun `normalizeCopyToDeleteJournalMode rejects non-SQLite file cleanly`() {
+        val nonSqlite = tempFolder.newFile("not_a_db.db")
+        nonSqlite.writeBytes(ByteArray(256) { 'X'.code.toByte() })
+
+        val err = runCatching {
+            com.example.backup.data.SqliteSchemaInspector.normalizeCopyToDeleteJournalMode(nonSqlite)
+        }.exceptionOrNull() as? BackupRestoreException
+        assertEquals(BackupErrorReason.CORRUPT_OR_TAMPERED, err?.reason)
+
+        val tinyFile = tempFolder.newFile("tiny.db")
+        tinyFile.writeText("SQLite format 3")
+        val tinyErr = runCatching {
+            com.example.backup.data.SqliteSchemaInspector.normalizeCopyToDeleteJournalMode(tinyFile)
+        }.exceptionOrNull() as? BackupRestoreException
+        assertEquals(BackupErrorReason.CORRUPT_OR_TAMPERED, tinyErr?.reason)
+    }
+
+    @Test
+    fun `normalizeCopyToDeleteJournalMode leaves delete-mode copy byte-for-byte unchanged`() {
+        val deleteModeDb = tempFolder.newFile("delete_mode.db")
+        createV1UserDatabase(deleteModeDb)
+        SQLiteDatabase.openDatabase(deleteModeDb.absolutePath, null, SQLiteDatabase.OPEN_READWRITE).use { db ->
+            db.rawQuery("PRAGMA journal_mode = DELETE", null).use { it.moveToFirst() }
+        }
+        val beforeBytes = deleteModeDb.readBytes()
+        assertEquals(1.toByte(), beforeBytes[18])
+        assertEquals(1.toByte(), beforeBytes[19])
+
+        com.example.backup.data.SqliteSchemaInspector.normalizeCopyToDeleteJournalMode(deleteModeDb)
+
+        val afterBytes = deleteModeDb.readBytes()
+        assertTrue(beforeBytes.contentEquals(afterBytes))
+    }
+
+    @Test
+    fun `full round trip passes with explicit WAL-mode source databases`() = runBlocking {
+        val userDb = openFreshUserDb(walMode = true)
+        val customDb = openFreshCustomDb(walMode = true)
+        seedSampleUserDb(userDb, labelSuffix = "WalRT")
+        seedSampleCustomDb(customDb, foodId = "wal_rt", foodName = "WAL Oats", barcode = "9876543210123", isSupplement = true)
+
+        val backupFile = tempFolder.newFile("wal_roundtrip.fitbak")
+        val uri = Uri.fromFile(backupFile)
+        val accessor = FileBackedDocumentAccessor().apply { mapFile(uri, backupFile, "wal_roundtrip.fitbak") }
+        val engine = newEngine(docAccessor = accessor, userDb = userDb, customDb = customDb)
+
+        val outcome = engine.createBackup(uri) {}
+        assertTrue("Expected BackupSuccess, got $outcome", outcome is BackupOutcome.BackupSuccess)
+
+        // Mutate live WAL DBs before restore
+        userDb.openHelper.writableDatabase.execSQL("DELETE FROM diary_entries")
+        customDb.openHelper.writableDatabase.execSQL("DELETE FROM custom_foods")
+
+        val summary = engine.validateBackup(uri, "wal_roundtrip.fitbak") {}
+        assertEquals(1L, summary.diaryEntriesCount)
+        assertEquals(1L, summary.customFoodsCount)
+
+        engine.stageValidatedRestore(summary) {}
+        closeAllTrackedDbs()
+
+        StartupRestoreApplier.applyPendingOrRecoverBeforeDbInit(context)
+        assertEquals(StartupRestoreResult.RESTORED, BackupRestoreMetaStore.consumeStartupRestoreResult(context))
+
+        val reopenedUser = openFreshUserDb(walMode = true)
+        val reopenedCustom = openFreshCustomDb(walMode = true)
+        assertEquals("Food WalRT", readSingleString(reopenedUser.openHelper.readableDatabase, "SELECT food_name FROM diary_entries"))
+        assertEquals("WAL Oats", readSingleString(reopenedCustom.openHelper.readableDatabase, "SELECT name FROM custom_foods"))
     }
 
     private fun seedSampleUserDb(userDb: UserDatabase, labelSuffix: String) {

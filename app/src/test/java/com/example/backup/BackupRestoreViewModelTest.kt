@@ -1,6 +1,9 @@
 package com.example.backup
 
 import android.net.Uri
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.ViewModelStore
 import com.example.backup.data.BackupRestoreGateway
 import com.example.backup.data.CancellationExceptionWithCleanup
 import com.example.backup.domain.BackupErrorReason
@@ -15,7 +18,6 @@ import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.resetMain
@@ -40,22 +42,32 @@ class BackupRestoreViewModelTest {
 
     private val testDispatcher = StandardTestDispatcher()
     private lateinit var fakeGateway: FakeBackupRestoreGateway
+    private lateinit var viewModelStore: ViewModelStore
     private lateinit var viewModel: BackupRestoreViewModel
 
     @Before
     fun setUp() {
         Dispatchers.setMain(testDispatcher)
         fakeGateway = FakeBackupRestoreGateway()
-        viewModel = BackupRestoreViewModel(fakeGateway)
+        viewModelStore = ViewModelStore()
+        @Suppress("UNCHECKED_CAST")
+        val factory = object : ViewModelProvider.Factory {
+            override fun <T : ViewModel> create(modelClass: Class<T>): T {
+                return BackupRestoreViewModel(fakeGateway) as T
+            }
+        }
+        viewModel = ViewModelProvider(viewModelStore, factory)[BackupRestoreViewModel::class.java]
     }
 
     @After
     fun tearDown() {
+        // Cancel viewModelScope (init StateFlow collectors + activeJob) before resetting Main.
+        viewModelStore.clear()
         Dispatchers.resetMain()
     }
 
     @Test
-    fun `initial state reflects gateway lastBackupTimestampMs and hasUndoSafetyCopy`() = runTest {
+    fun `initial state reflects gateway lastBackupTimestampMs and hasUndoSafetyCopy`() = runTest(testDispatcher) {
         fakeGateway.lastBackupTimestampMs.value = 1732800000000L
         fakeGateway.hasUndoSafetyCopy.value = true
         advanceUntilIdle()
@@ -65,7 +77,7 @@ class BackupRestoreViewModelTest {
     }
 
     @Test
-    fun `create document updates progress and emits BackupSuccess`() = runTest {
+    fun `create document updates progress and emits BackupSuccess`() = runTest(testDispatcher) {
         val gate = CompletableDeferred<Unit>()
         fakeGateway.createGate = gate
 
@@ -84,7 +96,7 @@ class BackupRestoreViewModelTest {
     }
 
     @Test
-    fun `cancelling active backup cleans up and emits BackupCancelled`() = runTest {
+    fun `cancelling active backup cleans up and emits BackupCancelled`() = runTest(testDispatcher) {
         fakeGateway.createGate = CompletableDeferred() // stays suspended until cancelled
 
         viewModel.onCreateDocumentResult(Uri.parse("content://docs/cancel.fitbak"))
@@ -99,7 +111,7 @@ class BackupRestoreViewModelTest {
     }
 
     @Test
-    fun `open document validates archive then confirm triggers staging and AppRestarter`() = runTest {
+    fun `open document validates archive then confirm triggers staging and AppRestarter`() = runTest(testDispatcher) {
         viewModel.onOpenDocumentResult(Uri.parse("content://docs/restore.fitbak"))
         advanceUntilIdle()
 
@@ -117,7 +129,7 @@ class BackupRestoreViewModelTest {
     }
 
     @Test
-    fun `open document validation failure exposes typed BackupOutcome Failure`() = runTest {
+    fun `open document validation failure exposes typed BackupOutcome Failure`() = runTest(testDispatcher) {
         fakeGateway.validateException = BackupRestoreException(BackupErrorReason.WRONG_APP, "different app")
 
         viewModel.onOpenDocumentResult(Uri.parse("content://docs/other_app.fitbak"))
@@ -129,7 +141,7 @@ class BackupRestoreViewModelTest {
     }
 
     @Test
-    fun `undo flow shows confirm dialog then stages undo and calls AppRestarter`() = runTest {
+    fun `undo flow shows confirm dialog then stages undo and calls AppRestarter`() = runTest(testDispatcher) {
         fakeGateway.hasUndoSafetyCopy.value = true
         advanceUntilIdle()
 
@@ -145,7 +157,7 @@ class BackupRestoreViewModelTest {
     }
 
     @Test
-    fun `clearUndoSafetyCopy clears safety copy and emits UndoCopyCleared`() = runTest {
+    fun `clearUndoSafetyCopy clears safety copy and emits UndoCopyCleared`() = runTest(testDispatcher) {
         fakeGateway.hasUndoSafetyCopy.value = true
         advanceUntilIdle()
 

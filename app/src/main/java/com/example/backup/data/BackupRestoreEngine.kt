@@ -48,6 +48,7 @@ import java.io.FileOutputStream
 import java.io.IOException
 import java.io.InputStream
 import java.io.OutputStream
+import java.io.RandomAccessFile
 import java.time.Clock
 import java.time.Instant
 import java.time.ZoneId
@@ -151,7 +152,7 @@ internal object SqliteSchemaInspector {
             val sqlite = SQLiteDatabase.openDatabase(
                 scratchFile.absolutePath,
                 null,
-                SQLiteDatabase.OPEN_READWRITE
+                SQLiteDatabase.OPEN_READONLY
             )
             sqlite.use { db ->
                 val integrityOk = db.rawQuery("PRAGMA integrity_check", null).use { c ->
@@ -281,19 +282,65 @@ internal object SqliteSchemaInspector {
             .sorted()
     }
 
+    private val SQLITE_HEADER_MAGIC = "SQLite format 3\u0000".toByteArray(Charsets.US_ASCII)
+    private const val SQLITE_HEADER_MIN_BYTES = 100L
+    private const val OFFSET_WRITE_VERSION = 18
+    private const val OFFSET_READ_VERSION = 19
+    private const val JOURNAL_MODE_DELETE_BYTE: Byte = 1
+    private const val JOURNAL_MODE_WAL_BYTE: Byte = 2
+
+    /**
+     * Normalizes a snapshot copy from WAL mode (`2`) to rollback-journal mode (`1`) via a
+     * byte-level edit at SQLite header offsets 18 and 19 using [RandomAccessFile], avoiding any
+     * SQLite connection or `PRAGMA journal_mode = DELETE` on the copied file.
+     *
+     * This is safe ONLY because [BackupRestoreEngine.snapshotRoomDatabase] has already executed
+     * `PRAGMA wal_checkpoint(TRUNCATE)` and verified under a write-blocking SQLite lock that
+     * the live `-wal` file has size 0, guaranteeing all committed database pages are already
+     * present in the copied main file.
+     */
     fun normalizeCopyToDeleteJournalMode(snapshotFile: File) {
         try {
-            SQLiteDatabase.openDatabase(
-                snapshotFile.absolutePath,
-                null,
-                SQLiteDatabase.OPEN_READWRITE
-            ).use { db ->
-                db.rawQuery("PRAGMA journal_mode = DELETE", null).use { it.moveToFirst() }
+            if (!snapshotFile.isFile || snapshotFile.length() < SQLITE_HEADER_MIN_BYTES) {
+                throw BackupRestoreException(
+                    BackupErrorReason.CORRUPT_OR_TAMPERED,
+                    "Snapshot ${snapshotFile.name} is missing or smaller than a valid SQLite header."
+                )
+            }
+            RandomAccessFile(snapshotFile, "rw").use { raf ->
+                val headerBefore = ByteArray(20)
+                raf.seek(0L)
+                raf.readFully(headerBefore)
+                if (!headerBefore.copyOfRange(0, SQLITE_HEADER_MAGIC.size).contentEquals(SQLITE_HEADER_MAGIC)) {
+                    throw BackupRestoreException(
+                        BackupErrorReason.CORRUPT_OR_TAMPERED,
+                        "Invalid SQLite header magic before normalization for ${snapshotFile.name}."
+                    )
+                }
+
+                val writeVersion = headerBefore[OFFSET_WRITE_VERSION]
+                val readVersion = headerBefore[OFFSET_READ_VERSION]
+                if (writeVersion == JOURNAL_MODE_WAL_BYTE) {
+                    raf.seek(OFFSET_WRITE_VERSION.toLong())
+                    raf.writeByte(JOURNAL_MODE_DELETE_BYTE.toInt())
+                }
+                if (readVersion == JOURNAL_MODE_WAL_BYTE) {
+                    raf.seek(OFFSET_READ_VERSION.toLong())
+                    raf.writeByte(JOURNAL_MODE_DELETE_BYTE.toInt())
+                }
+
+                val headerAfter = ByteArray(20)
+                raf.seek(0L)
+                raf.readFully(headerAfter)
+                if (!headerAfter.copyOfRange(0, SQLITE_HEADER_MAGIC.size).contentEquals(SQLITE_HEADER_MAGIC)) {
+                    throw BackupRestoreException(
+                        BackupErrorReason.CORRUPT_OR_TAMPERED,
+                        "Invalid SQLite header magic after normalization for ${snapshotFile.name}."
+                    )
+                }
             }
         } finally {
-            File(snapshotFile.path + "-wal").delete()
-            File(snapshotFile.path + "-shm").delete()
-            File(snapshotFile.path + "-journal").delete()
+            deleteSidecarsOnly(snapshotFile)
         }
     }
 

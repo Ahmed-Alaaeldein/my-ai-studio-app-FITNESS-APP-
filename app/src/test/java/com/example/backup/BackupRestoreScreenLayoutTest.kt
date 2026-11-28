@@ -30,6 +30,10 @@ import com.example.settings.ui.SettingsViewModel
 import com.example.ui.theme.WorkoutFitnessTheme
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import android.app.Application
+import android.content.Context
+import org.junit.After
+import org.junit.Before
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -38,13 +42,29 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [33])
+@Config(sdk = [33], application = Application::class)
 class BackupRestoreScreenLayoutTest {
 
     @get:Rule
     val composeRule = createComposeRule()
 
-    private val context = ApplicationProvider.getApplicationContext<android.content.Context>()
+    private val context = ApplicationProvider.getApplicationContext<Context>()
+
+    @Before
+    fun setUp() {
+        clearPrefs()
+    }
+
+    @After
+    fun tearDown() {
+        clearPrefs()
+    }
+
+    private fun clearPrefs() {
+        context.getSharedPreferences("app_settings", Context.MODE_PRIVATE).edit().clear().commit()
+        context.getSharedPreferences("nutrient_targets", Context.MODE_PRIVATE).edit().clear().commit()
+        context.getSharedPreferences("backup_restore_meta", Context.MODE_PRIVATE).edit().clear().commit()
+    }
 
     @Test
     @Config(qualifiers = "w360dp-h800dp")
