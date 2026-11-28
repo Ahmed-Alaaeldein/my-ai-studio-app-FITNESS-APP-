@@ -1,0 +1,59 @@
+PHASE 9C — Workout routines (reusable templates)
+
+MODE: Plan mode. STEP 0: list every file you will create, change or delete and how each check passes. Write NO code and touch NO workspace file until I reply APPROVED.
+RULES: no new dependencies, no INTERNET permission, no material-icons-extended (custom vectors only), do not touch signingConfigs, do not change any version in gradle/libs.versions.toml, build.gradle.kts or settings.gradle.kts. FoodDatabase 3, CustomFoodDatabase 2 and ExerciseDatabase 2 stay. UserDatabase goes from version 2 to 3 with a Room @AutoMigration(from = 2, to = 3), NO destructive fallback, exportSchema true, and app/schemas/com.example.diary.data.UserDatabase/3.json must be part of the project (and of the exported ZIP) next to 1.json and 2.json. UserDatabase holds my Diary entries and my logged workouts, which cannot be recreated: nothing in this phase may delete or alter them. Edit existing files at their real paths; never create a duplicate. All user-visible text in strings.xml (exercise and routine names typed by the user are data). Plurals only through plurals resources; units only through R.string.unit_kg / unit_lb. Light and Dark both work. Colors from theme tokens only. Calculations are never rounded, only displayed rounded. Keep everything already built working. Use MY check letters; do not relabel them.
+
+LESSONS FROM 9B THAT APPLY HERE (do not repeat these bugs)
+  L1. Every value a screen shows must be an INPUT of the combine that builds uiState. Never read a MutableStateFlow with .value inside the combine lambda (that caused a delete dialog that appeared only after a long wait). Dialog flags are inputs.
+  L2. Every showSnackbar call with an actionLabel must pass duration = SnackbarDuration.Short, withDismissAction = true, and dismiss the current snackbar first.
+  L3. Repository and ViewModel tests use an in-memory UserDatabase built with UserDatabase.DB_CALLBACK (foreign keys ON), and the real repository, not a fake.
+  L4. The exported ZIP must contain the new schema JSON file.
+
+GOAL
+The user can save a routine (a named, ordered list of exercises with an optional plan per exercise) and start it on any day, which creates the exercise blocks in that day's workout. A routine is a plan, not history: starting a routine creates NO sets. No calorie estimates, no invented numbers.
+
+1. DATA (UserDatabase version 3)
+  New tables:
+   - routines: id PK autogenerate, name TEXT NOT NULL (trimmed, 1 to 60 chars, unique ignoring case: unique index with NOCASE collation), note TEXT NULL, created_at INTEGER NOT NULL, updated_at INTEGER NOT NULL.
+   - routine_exercises: id PK autogenerate, routine_id (FK to routines ON DELETE CASCADE), exercise_key TEXT NOT NULL, exercise_name TEXT NOT NULL (snapshot), position INTEGER NOT NULL, planned_sets INTEGER NULL (1 to 20), planned_reps INTEGER NULL (1 to 999), planned_weight_kg REAL NULL (0 to 1000), planned_duration_seconds INTEGER NULL (1 to 86400), note TEXT NULL. Indexes on routine_id and exercise_key. NO foreign key to the exercise database. The same exercise key may appear only once per routine (unique index on routine_id + exercise_key).
+  Change to an existing table: workout_exercises gets four NULLABLE columns, plan_sets, plan_reps, plan_weight_kg, plan_duration_seconds, so a started routine's plan shows in the day's workout. They must be nullable with no default needed so the AutoMigration works; existing rows get NULL. If Room cannot auto-migrate this, STOP and tell me in Step 0 (do not switch to a destructive fallback).
+  Weights stay in kg unrounded; display unit comes from ProfileSettings.weightUnit.
+  MIGRATION TEST (mandatory): a Robolectric test that creates a real version-2 user_data.db from the exported 2.json (plain SQL), inserts diary rows (including an apostrophe in a food name, fractional grams, a zero value) AND workout rows (a session, two exercises, three sets with weight 45.359237 kg, a NULL weight and a duration set), opens it through the version-3 Room database built with the SAME builder settings and UserDatabase.DB_CALLBACK as production, and asserts: every column of every diary row, session, exercise and set unchanged; ids unchanged; the four new plan columns are NULL on the old exercise rows; a NEW diary row, a NEW session and a NEW routine each get ids higher than the old ones; the new tables exist and are empty; the NOCASE unique name index works ("Push Day" then "push day" is rejected); cascade delete routine -> routine_exercises works.
+
+2. REPOSITORY AND PURE LOGIC (no Android imports in domain)
+  - RoutineRepository (interface + default class, registered in AppContainer): observe all routines (name, exercise count, ordered by name ignoring case); observe one routine with its exercises ordered by position then id; create routine (validated name; returns id or a typed error: EmptyName, TooLong, DuplicateName); rename (same errors, renaming to its own name with different case is allowed); duplicate a routine (name "<name> copy", then "<name> copy 2" and so on, never a clash; strings from strings.xml with placeholders); delete routine; add exercise (same key twice returns the existing row, no duplicate); remove exercise; move up / move down (positions stay contiguous 0,1,2...); set plan for an exercise (validated); set notes.
+  - startRoutine(routineId, epochDay): adds each routine exercise in order to that day's workout through the EXISTING WorkoutLogRepository (creates the session when missing), copies the plan into the four plan columns, creates NO sets. Exercises already present in that day's workout are skipped (their existing plan stays); return how many were added and how many skipped. The whole operation is one database transaction.
+  - saveWorkoutAsRoutine(epochDay, name): builds a routine from a day's workout: same exercises in the same order; plan = number of sets, reps and weight of the LAST set of that exercise (nulls stay null); needs at least one exercise; name validated as above.
+  - Plan validation (pure): same ranges as above; weight accepts "." and "," decimals; errors only after the field was touched or a save was attempted; untouched weight keeps the stored kg exactly (same lesson as the set form).
+  - Suggested values for a new set (change to the existing pure function): 1) if the exercise already has a set today, the weight and reps of the last set today; 2) otherwise the exercise's plan values (weight, reps, duration) if any; 3) otherwise the first set of the previous session; 4) otherwise nothing. Update the existing tests and add one for the plan case.
+  - Plan text for display (pure + strings): for example "Plan: 3 sets x 8 reps x 60 kg" built from placeholders, with variants when parts are missing (only sets, only reps, duration). Test every variant.
+
+3. SCREENS
+  a. The Workouts tab switch becomes three options: Library | Workout | Routines (add ROUTINES to the existing AppSettings enum without breaking a saved LIBRARY or WORKOUT value; unknown saved text falls back to LIBRARY). Do not change the library filter layout.
+  b. Routines list: friendly empty state with a "Create routine" button; each row shows name, exercise count (plural), a "Start" button, and a menu (Rename, Duplicate, Delete with confirmation showing the exercise count). "Start" on this screen starts the routine for TODAY and shows a snackbar ("Started <name>: 3 added, 1 already in today's workout") with an "Open" action (rule L2).
+  c. Routine editor: name field (errors only after touch or save), list of exercises (display name in Title Case via the existing display functions, plan summary, up and down buttons, remove, a "Plan" action opening a small dialog with sets, reps, weight in the user's unit, duration, all optional), note field, an "Add exercise" button that opens the Library in the existing PICK mode and returns to the editor. Orphan exercise keys (no longer in the library) show their stored name and still work.
+  d. Workout screen: in the three-dot menu or the empty state add "Start a routine" (choose from a list of routines, starts it for the day being viewed) and "Save as routine" (name dialog). Exercise blocks show the plan line when a plan exists.
+  e. Every field and button has a testTag; keyboard types for numbers; screens scroll with the keyboard open; Light and Dark; no text clipped at 320 dp width and font scale 1.3.
+  f. Dialog and confirmation flags are inputs of the uiState combine (L1).
+
+4. WHAT MUST NOT CHANGE
+  The Diary, Day Report, Targets, Foods, custom foods, the exercise library and its filters, and the 9B workout logging (units, validation, summaries, delete dialogs) keep working exactly as they do.
+
+TESTS (mandatory; no new dependencies)
+  T1 migration 2 -> 3 with real rows (above). T2 plan and routine-name validation (including NOCASE duplicates, 60 vs 61 characters, trimmed names). T3 repository on a real in-memory UserDatabase with DB_CALLBACK: create, rename, duplicate naming, delete cascade, add exercise twice, move up/down contiguity, remove keeps contiguity, startRoutine into an empty day, startRoutine into a day that already has one of the exercises (skipped, count correct, no sets created), startRoutine twice, saveWorkoutAsRoutine plan values, orphan key. T4 suggested values: the four cases. T5 plan text variants. T6 ViewModels through the real repository: for every dialog flag (delete routine, remove exercise, plan dialog, name dialog), collect uiState in a background job and assert the state updates immediately after the request and after cancel WITHOUT any other state change (the L1 test); routine name error timing; start routine result message data; weight unit switch changes the displayed plan weight and not the stored kg.
+
+CHECKS (for each write "verified by test <name>", "needs phone test" or "needs preview test"; never PASS on compilation alone; paste outputs where asked)
+  A. Migration 2 -> 3 with real rows passes and no destructive fallback exists for UserDatabase (paste the Room builder code and the @Database annotation).
+  B. Data model: NOCASE unique name, unique exercise per routine, foreign keys and cascades.
+  C. Plan and name validation, error timing, exact retention of untouched weights.
+  D. startRoutine and saveWorkoutAsRoutine behaviour (skip, counts, no sets created, last-set plan).
+  E. Suggested values and plan text.
+  F. Screens: routines list, editor, start from list, start from workout screen, save as routine, delete confirmations, orphan exercise. Name the ViewModel test for each or mark "needs phone test".
+  G. L1 and L2: paste the search of every .value read inside any uiState combine in the new and changed ViewModels (expected none), and every showSnackbar call with actionLabel with its final parameters.
+  H. Versions: paste `grep -rn "version = "` for the four @Database annotations (expected FoodDatabase 3, UserDatabase 3, CustomFoodDatabase 2, ExerciseDatabase 2) and `ls -R app/schemas` showing UserDatabase 1.json, 2.json AND 3.json; no Gradle or dependency version changed. 3.json is included in the ZIP.
+  I. No hard-coded user-visible text and no English plural or unit logic in the new ui package: paste the searches (Text(", contentDescription = ", if ( patterns returning quoted text, string literals in Composables, StringBuilder and format( calls, `== 1`, bare "kg"/"lb") and explain each hit.
+  J. Full test run result line (tests run, failed, skipped); no INTERNET permission and no material-icons-extended anywhere in the project (paste both searches over the whole project); Diary, Foods, the library and 9B logging behave as before.
+
+If the work is too large for one reply, stop at a clean boundary (data layer + migration + domain + tests first) and tell me exactly what remains; do not hand me half-wired screens as finished.
+
+Reply first with the STEP 0 checklist only.

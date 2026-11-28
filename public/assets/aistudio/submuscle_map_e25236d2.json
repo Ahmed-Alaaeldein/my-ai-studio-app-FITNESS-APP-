@@ -1,0 +1,6908 @@
+{
+ "version": 2,
+ "scope": "phase12A pilot + 12B arms and shoulders",
+ "note": "Exercise-level muscle groups derived from exercise name, instructions and anatomy (joint action); calf-raise knee-angle rule from Kinoshita 2023 (Front Physiol 14:1272106). 12B: shoulder-press/lateral-raise rules from Campos 2020 (J Hum Kinet 72:81, PMC7706677); curl-variant EMG from PeerJ 5165 (2018); head-level biceps/triceps assignments are anatomical, not EMG-proven.",
+ "groups": {
+  "TIBIALIS_ANTERIOR": {
+   "label": "Tibialis anterior",
+   "meshes": [
+    "Tibialis anterior muscle.l",
+    "Tibialis anterior muscle.r"
+   ]
+  },
+  "ANKLE_TOE_EXTENSORS": {
+   "label": "Toe extensors (leg)",
+   "meshes": [
+    "Extensor digitorum longus-tendon.l",
+    "Extensor digitorum longus-tendon.r",
+    "Extensor digitorum longus.l",
+    "Extensor digitorum longus.r",
+    "Extensor hallucis longus.l",
+    "Extensor hallucis longus.r",
+    "Fibularis tertius muscle.l",
+    "Fibularis tertius muscle.r"
+   ]
+  },
+  "GASTROCNEMIUS": {
+   "label": "Gastrocnemius",
+   "meshes": [
+    "Lateral head of gastrocnemius.l",
+    "Lateral head of gastrocnemius.r",
+    "Medial head of gastrocnemius.l",
+    "Medial head of gastrocnemius.r"
+   ]
+  },
+  "SOLEUS": {
+   "label": "Soleus",
+   "meshes": [
+    "Soleus muscle.l",
+    "Soleus muscle.r"
+   ]
+  },
+  "PERONEALS": {
+   "label": "Peroneals (fibularis)",
+   "meshes": [
+    "Fibularis brevis muscle.l",
+    "Fibularis brevis muscle.r",
+    "Fibularis longus muscle.l",
+    "Fibularis longus muscle.r"
+   ]
+  },
+  "TIBIALIS_POSTERIOR": {
+   "label": "Tibialis posterior",
+   "meshes": [
+    "Tibialis posterior muscle.l",
+    "Tibialis posterior muscle.r"
+   ]
+  },
+  "WRIST_FLEXORS": {
+   "label": "Wrist flexors",
+   "meshes": [
+    "Flexor carpi radialis.l",
+    "Flexor carpi radialis.r",
+    "Humeral head of flexor carpi ulnaris.l",
+    "Humeral head of flexor carpi ulnaris.r",
+    "Palmaris longus muscle.l",
+    "Palmaris longus muscle.r",
+    "Ulnar head of flexor carpi ulnaris.l",
+    "Ulnar head of flexor carpi ulnaris.r"
+   ]
+  },
+  "FINGER_FLEXORS": {
+   "label": "Finger flexors",
+   "meshes": [
+    "Flexor digitorum profundus.l",
+    "Flexor digitorum profundus.r",
+    "Flexor digitorum superficialis.l",
+    "Flexor digitorum superficialis.r",
+    "Flexor pollicis longus",
+    "Flexor pollicis longus.l",
+    "Radial head of flexor digitorum superficialis.l",
+    "Radial head of flexor digitorum superficialis.r"
+   ]
+  },
+  "WRIST_EXTENSORS": {
+   "label": "Wrist extensors",
+   "meshes": [
+    "Extensor carpi radialis brevis.l",
+    "Extensor carpi radialis brevis.r",
+    "Extensor carpi radialis longus.l",
+    "Extensor carpi radialis longus.r",
+    "Humeral head of extensor carpi ulnaris.l",
+    "Humeral head of extensor carpi ulnaris.r",
+    "Ulnar head of extensor carpi ulnaris.l",
+    "Ulnar head of extensor carpi ulnaris.r"
+   ]
+  },
+  "FINGER_EXTENSORS": {
+   "label": "Finger and thumb extensors",
+   "meshes": [
+    "Abductor pollicis longus.l",
+    "Abductor pollicis longus.r",
+    "Extensor digiti minimi.l",
+    "Extensor digiti minimi.r",
+    "Extensor digitorum.l",
+    "Extensor digitorum.r",
+    "Extensor indicis.l",
+    "Extensor indicis.r",
+    "Extensor pollicis brevis.l",
+    "Extensor pollicis brevis.r",
+    "Extensor pollicis longus.l",
+    "Extensor pollicis longus.r"
+   ]
+  },
+  "BRACHIORADIALIS": {
+   "label": "Brachioradialis",
+   "meshes": [
+    "Brachioradialis muscle.l",
+    "Brachioradialis muscle.r"
+   ]
+  },
+  "PRONATORS": {
+   "label": "Pronators",
+   "meshes": [
+    "Deep head of pronator teres.l",
+    "Deep head of pronator teres.r",
+    "Pronator quadratus.l",
+    "Pronator quadratus.r",
+    "Superficial head of pronator teres.l",
+    "Superficial head of pronator teres.r"
+   ]
+  },
+  "SUPINATOR": {
+   "label": "Supinator",
+   "meshes": [
+    "Supinator.l",
+    "Supinator.r"
+   ]
+  },
+  "BICEPS_BRACHII": {
+   "label": "Biceps brachii (both heads)",
+   "meshes": [
+    "Long head of biceps brachii.l",
+    "Long head of biceps brachii.r",
+    "Short head of biceps brachii.l",
+    "Short head of biceps brachii.r"
+   ]
+  },
+  "BRACHIALIS": {
+   "label": "Brachialis",
+   "meshes": [
+    "Brachialis muscle.l",
+    "Brachialis muscle.r"
+   ]
+  },
+  "TRICEPS_BRACHII": {
+   "label": "Triceps brachii (all heads)",
+   "meshes": [
+    "Lateral head of triceps brachii.l",
+    "Lateral head of triceps brachii.r",
+    "Long head of triceps brachii.l",
+    "Long head of triceps brachii.r",
+    "Medial head of triceps brachii.l",
+    "Medial head of triceps brachii.r"
+   ]
+  },
+  "TRICEPS_LONG_HEAD": {
+   "label": "Triceps long head",
+   "meshes": [
+    "Long head of triceps brachii.l",
+    "Long head of triceps brachii.r"
+   ]
+  },
+  "DELT_ANTERIOR": {
+   "label": "Front deltoid",
+   "meshes": [
+    "Clavicular part of deltoid muscle.l",
+    "Clavicular part of deltoid muscle.r"
+   ]
+  },
+  "DELT_LATERAL": {
+   "label": "Side deltoid",
+   "meshes": [
+    "Acromial part of deltoid muscle.l",
+    "Acromial part of deltoid muscle.r"
+   ]
+  },
+  "DELT_POSTERIOR": {
+   "label": "Rear deltoid",
+   "meshes": [
+    "Scapular spinal part of deltoid muscle.l",
+    "Scapular spinal part of deltoid muscle.r"
+   ]
+  },
+  "ROTATOR_EXTERNAL": {
+   "label": "Rotator cuff: external rotators (infraspinatus, teres minor)",
+   "meshes": [
+    "Infraspinatus muscle.l",
+    "Infraspinatus muscle.r",
+    "Teres minor muscle.l",
+    "Teres minor muscle.r"
+   ]
+  },
+  "SUBSCAPULARIS": {
+   "label": "Subscapularis",
+   "meshes": [
+    "Subscapularis muscle.l",
+    "Subscapularis muscle.r"
+   ]
+  },
+  "SUPRASPINATUS": {
+   "label": "Supraspinatus",
+   "meshes": [
+    "Supraspinatus muscle.l",
+    "Supraspinatus muscle.r"
+   ]
+  }
+ },
+ "exercises": {
+  "GIFSET:0018": {
+   "p": [
+    "TRICEPS_LONG_HEAD",
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "medium"
+  },
+  "GIFSET:0019": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [
+    "DELT_ANTERIOR"
+   ],
+   "c": "medium"
+  },
+  "GIFSET:0023": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0030": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "GIFSET:0031": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0035": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "medium"
+  },
+  "GIFSET:0038": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0041": {
+   "p": [
+    "DELT_ANTERIOR"
+   ],
+   "s": [
+    "DELT_LATERAL"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0048": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "medium"
+  },
+  "GIFSET:0052": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "medium"
+  },
+  "GIFSET:0055": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "medium"
+  },
+  "GIFSET:0056": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "medium"
+  },
+  "GIFSET:0057": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "medium"
+  },
+  "GIFSET:0059": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0060": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "medium"
+  },
+  "GIFSET:0061": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "medium"
+  },
+  "GIFSET:0065": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "medium"
+  },
+  "GIFSET:0070": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0072": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0075": {
+   "p": [
+    "DELT_POSTERIOR"
+   ],
+   "s": [
+    "DELT_LATERAL"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0076": {
+   "p": [
+    "DELT_POSTERIOR"
+   ],
+   "s": [
+    "DELT_LATERAL"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0079": {
+   "p": [
+    "WRIST_EXTENSORS"
+   ],
+   "s": [
+    "FINGER_EXTENSORS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0080": {
+   "p": [
+    "BRACHIORADIALIS",
+    "BRACHIALIS"
+   ],
+   "s": [
+    "BICEPS_BRACHII"
+   ],
+   "c": "medium"
+  },
+  "GIFSET:0081": {
+   "p": [
+    "BRACHIORADIALIS",
+    "BRACHIALIS"
+   ],
+   "s": [
+    "BICEPS_BRACHII"
+   ],
+   "c": "medium"
+  },
+  "GIFSET:0082": {
+   "p": [
+    "WRIST_EXTENSORS"
+   ],
+   "s": [
+    "FINGER_EXTENSORS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0086": {
+   "p": [
+    "DELT_ANTERIOR",
+    "DELT_LATERAL"
+   ],
+   "s": [
+    "TRICEPS_BRACHII"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0087": {
+   "p": [
+    "DELT_ANTERIOR",
+    "DELT_LATERAL"
+   ],
+   "s": [
+    "TRICEPS_BRACHII"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0088": {
+   "p": [
+    "SOLEUS"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "GIFSET:0089": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0091": {
+   "p": [
+    "DELT_ANTERIOR",
+    "DELT_LATERAL"
+   ],
+   "s": [
+    "TRICEPS_BRACHII"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0092": {
+   "p": [
+    "TRICEPS_LONG_HEAD",
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "medium"
+  },
+  "GIFSET:0104": {
+   "p": [
+    "WRIST_FLEXORS"
+   ],
+   "s": [
+    "FINGER_FLEXORS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0105": {
+   "p": [
+    "DELT_ANTERIOR",
+    "DELT_LATERAL"
+   ],
+   "s": [
+    "TRICEPS_BRACHII"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0106": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0107": {
+   "p": [
+    "DELT_ANTERIOR"
+   ],
+   "s": [
+    "DELT_LATERAL"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0108": {
+   "p": [
+    "GASTROCNEMIUS"
+   ],
+   "s": [
+    "SOLEUS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0109": {
+   "p": [
+    "TRICEPS_LONG_HEAD",
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "medium"
+  },
+  "GIFSET:0110": {
+   "p": [
+    "BRACHIORADIALIS",
+    "BRACHIALIS"
+   ],
+   "s": [
+    "BICEPS_BRACHII"
+   ],
+   "c": "medium"
+  },
+  "GIFSET:0111": {
+   "p": [
+    "GASTROCNEMIUS"
+   ],
+   "s": [
+    "SOLEUS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0113": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0119": {
+   "p": [
+    "DELT_LATERAL"
+   ],
+   "s": [
+    "DELT_ANTERIOR"
+   ],
+   "c": "medium"
+  },
+  "GIFSET:0120": {
+   "p": [
+    "DELT_LATERAL"
+   ],
+   "s": [
+    "DELT_ANTERIOR"
+   ],
+   "c": "medium"
+  },
+  "GIFSET:0121": {
+   "p": [
+    "DELT_LATERAL"
+   ],
+   "s": [
+    "DELT_ANTERIOR"
+   ],
+   "c": "medium"
+  },
+  "GIFSET:0123": {
+   "p": [
+    "DELT_LATERAL"
+   ],
+   "s": [
+    "DELT_ANTERIOR"
+   ],
+   "c": "medium"
+  },
+  "GIFSET:0125": {
+   "p": [
+    "WRIST_FLEXORS"
+   ],
+   "s": [
+    "FINGER_FLEXORS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0126": {
+   "p": [
+    "WRIST_FLEXORS"
+   ],
+   "s": [
+    "FINGER_FLEXORS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0129": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [
+    "DELT_ANTERIOR"
+   ],
+   "c": "medium"
+  },
+  "GIFSET:0137": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "medium"
+  },
+  "GIFSET:0148": {
+   "p": [
+    "DELT_ANTERIOR",
+    "DELT_LATERAL"
+   ],
+   "s": [
+    "TRICEPS_BRACHII"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0149": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "GIFSET:0152": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "GIFSET:0154": {
+   "p": [
+    "DELT_POSTERIOR"
+   ],
+   "s": [
+    "DELT_LATERAL"
+   ],
+   "c": "medium"
+  },
+  "GIFSET:0161": {
+   "p": [
+    "DELT_ANTERIOR"
+   ],
+   "s": [
+    "DELT_LATERAL"
+   ],
+   "c": "medium"
+  },
+  "GIFSET:0162": {
+   "p": [
+    "DELT_ANTERIOR"
+   ],
+   "s": [
+    "DELT_LATERAL"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0164": {
+   "p": [
+    "DELT_ANTERIOR"
+   ],
+   "s": [
+    "DELT_LATERAL"
+   ],
+   "c": "medium"
+  },
+  "GIFSET:0165": {
+   "p": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "s": [
+    "BICEPS_BRACHII"
+   ],
+   "c": "medium"
+  },
+  "GIFSET:0173": {
+   "p": [
+    "TRICEPS_LONG_HEAD",
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "medium"
+  },
+  "GIFSET:0176": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "GIFSET:0178": {
+   "p": [
+    "DELT_LATERAL"
+   ],
+   "s": [
+    "DELT_ANTERIOR",
+    "DELT_POSTERIOR"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0182": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0186": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "medium"
+  },
+  "GIFSET:0190": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0192": {
+   "p": [
+    "DELT_LATERAL"
+   ],
+   "s": [
+    "DELT_ANTERIOR",
+    "DELT_POSTERIOR"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0194": {
+   "p": [
+    "TRICEPS_LONG_HEAD",
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "medium"
+  },
+  "GIFSET:0195": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0200": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "GIFSET:0201": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "GIFSET:0202": {
+   "p": [
+    "DELT_POSTERIOR"
+   ],
+   "s": [
+    "DELT_LATERAL"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0203": {
+   "p": [
+    "DELT_POSTERIOR"
+   ],
+   "s": [
+    "DELT_LATERAL"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0206": {
+   "p": [
+    "BRACHIORADIALIS",
+    "BRACHIALIS"
+   ],
+   "s": [
+    "BICEPS_BRACHII"
+   ],
+   "c": "medium"
+  },
+  "GIFSET:0207": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "GIFSET:0209": {
+   "p": [
+    "BRACHIORADIALIS",
+    "BRACHIALIS"
+   ],
+   "s": [
+    "BICEPS_BRACHII"
+   ],
+   "c": "medium"
+  },
+  "GIFSET:0210": {
+   "p": [
+    "WRIST_EXTENSORS"
+   ],
+   "s": [
+    "FINGER_EXTENSORS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0215": {
+   "p": [
+    "DELT_POSTERIOR"
+   ],
+   "s": [
+    "DELT_LATERAL"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0216": {
+   "p": [
+    "SUBSCAPULARIS"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "GIFSET:0219": {
+   "p": [
+    "DELT_ANTERIOR",
+    "DELT_LATERAL"
+   ],
+   "s": [
+    "TRICEPS_BRACHII"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0224": {
+   "p": [
+    "WRIST_FLEXORS"
+   ],
+   "s": [
+    "FINGER_FLEXORS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0225": {
+   "p": [
+    "DELT_POSTERIOR"
+   ],
+   "s": [
+    "DELT_LATERAL"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0229": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0231": {
+   "p": [
+    "TRICEPS_LONG_HEAD",
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "medium"
+  },
+  "GIFSET:0233": {
+   "p": [
+    "DELT_POSTERIOR"
+   ],
+   "s": [
+    "DELT_LATERAL"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0235": {
+   "p": [
+    "ROTATOR_EXTERNAL"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "GIFSET:0240": {
+   "p": [
+    "DELT_POSTERIOR"
+   ],
+   "s": [
+    "DELT_LATERAL"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0241": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "GIFSET:0246": {
+   "p": [
+    "DELT_LATERAL"
+   ],
+   "s": [
+    "DELT_ANTERIOR"
+   ],
+   "c": "medium"
+  },
+  "GIFSET:0247": {
+   "p": [
+    "WRIST_FLEXORS"
+   ],
+   "s": [
+    "FINGER_FLEXORS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0259": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "GIFSET:0283": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "GIFSET:0284": {
+   "p": [
+    "GASTROCNEMIUS"
+   ],
+   "s": [
+    "SOLEUS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0285": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0286": {
+   "p": [
+    "DELT_ANTERIOR",
+    "DELT_LATERAL"
+   ],
+   "s": [
+    "TRICEPS_BRACHII"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0287": {
+   "p": [
+    "DELT_ANTERIOR",
+    "DELT_LATERAL"
+   ],
+   "s": [
+    "TRICEPS_BRACHII"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0290": {
+   "p": [
+    "DELT_ANTERIOR",
+    "DELT_LATERAL"
+   ],
+   "s": [
+    "TRICEPS_BRACHII"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0294": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0296": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "GIFSET:0297": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0298": {
+   "p": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "s": [
+    "BICEPS_BRACHII"
+   ],
+   "c": "medium"
+  },
+  "GIFSET:0299": {
+   "p": [
+    "ROTATOR_EXTERNAL",
+    "DELT_LATERAL"
+   ],
+   "s": [
+    "DELT_POSTERIOR"
+   ],
+   "c": "medium"
+  },
+  "GIFSET:0306": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "GIFSET:0309": {
+   "p": [
+    "DELT_ANTERIOR"
+   ],
+   "s": [
+    "DELT_LATERAL"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0310": {
+   "p": [
+    "DELT_ANTERIOR"
+   ],
+   "s": [
+    "DELT_LATERAL"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0311": {
+   "p": [
+    "DELT_LATERAL"
+   ],
+   "s": [
+    "DELT_ANTERIOR",
+    "DELT_POSTERIOR"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0312": {
+   "p": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "s": [
+    "BICEPS_BRACHII"
+   ],
+   "c": "medium"
+  },
+  "GIFSET:0313": {
+   "p": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "s": [
+    "BICEPS_BRACHII"
+   ],
+   "c": "medium"
+  },
+  "GIFSET:0315": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0317": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0318": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0320": {
+   "p": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "s": [
+    "BICEPS_BRACHII"
+   ],
+   "c": "medium"
+  },
+  "GIFSET:0322": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0323": {
+   "p": [
+    "DELT_LATERAL"
+   ],
+   "s": [
+    "DELT_ANTERIOR",
+    "DELT_POSTERIOR"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0325": {
+   "p": [
+    "DELT_ANTERIOR"
+   ],
+   "s": [
+    "DELT_LATERAL"
+   ],
+   "c": "medium"
+  },
+  "GIFSET:0326": {
+   "p": [
+    "DELT_POSTERIOR"
+   ],
+   "s": [
+    "DELT_LATERAL"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0330": {
+   "p": [
+    "TRICEPS_LONG_HEAD",
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "medium"
+  },
+  "GIFSET:0333": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "GIFSET:0334": {
+   "p": [
+    "DELT_LATERAL"
+   ],
+   "s": [
+    "DELT_ANTERIOR",
+    "DELT_POSTERIOR"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0335": {
+   "p": [
+    "DELT_LATERAL"
+   ],
+   "s": [
+    "DELT_ANTERIOR",
+    "DELT_POSTERIOR"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0337": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "medium"
+  },
+  "GIFSET:0338": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "medium"
+  },
+  "GIFSET:0341": {
+   "p": [
+    "DELT_POSTERIOR"
+   ],
+   "s": [
+    "DELT_LATERAL"
+   ],
+   "c": "medium"
+  },
+  "GIFSET:0344": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "medium"
+  },
+  "GIFSET:0345": {
+   "p": [
+    "DELT_POSTERIOR"
+   ],
+   "s": [
+    "DELT_LATERAL"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0346": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "medium"
+  },
+  "GIFSET:0347": {
+   "p": [
+    "PRONATORS"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "GIFSET:0348": {
+   "p": [
+    "DELT_POSTERIOR"
+   ],
+   "s": [
+    "DELT_LATERAL"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0349": {
+   "p": [
+    "SUPINATOR"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "GIFSET:0350": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0351": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "medium"
+  },
+  "GIFSET:0352": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "medium"
+  },
+  "GIFSET:0353": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0354": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "GIFSET:0355": {
+   "p": [
+    "DELT_LATERAL"
+   ],
+   "s": [
+    "DELT_ANTERIOR",
+    "DELT_POSTERIOR"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0356": {
+   "p": [
+    "DELT_LATERAL"
+   ],
+   "s": [
+    "DELT_ANTERIOR",
+    "DELT_POSTERIOR"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0358": {
+   "p": [
+    "WRIST_EXTENSORS"
+   ],
+   "s": [
+    "FINGER_EXTENSORS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0359": {
+   "p": [
+    "DELT_POSTERIOR"
+   ],
+   "s": [
+    "DELT_LATERAL"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0360": {
+   "p": [
+    "DELT_ANTERIOR",
+    "DELT_LATERAL"
+   ],
+   "s": [
+    "TRICEPS_BRACHII"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0361": {
+   "p": [
+    "DELT_ANTERIOR",
+    "DELT_LATERAL"
+   ],
+   "s": [
+    "TRICEPS_BRACHII"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0362": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "GIFSET:0363": {
+   "p": [
+    "DELT_LATERAL"
+   ],
+   "s": [
+    "DELT_ANTERIOR"
+   ],
+   "c": "medium"
+  },
+  "GIFSET:0364": {
+   "p": [
+    "WRIST_FLEXORS"
+   ],
+   "s": [
+    "FINGER_FLEXORS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0365": {
+   "p": [
+    "WRIST_FLEXORS",
+    "WRIST_EXTENSORS"
+   ],
+   "s": [],
+   "c": "medium"
+  },
+  "GIFSET:0366": {
+   "p": [
+    "WRIST_FLEXORS",
+    "WRIST_EXTENSORS"
+   ],
+   "s": [],
+   "c": "medium"
+  },
+  "GIFSET:0367": {
+   "p": [
+    "WRIST_FLEXORS"
+   ],
+   "s": [
+    "FINGER_FLEXORS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0368": {
+   "p": [
+    "WRIST_EXTENSORS"
+   ],
+   "s": [
+    "FINGER_EXTENSORS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0369": {
+   "p": [
+    "WRIST_FLEXORS"
+   ],
+   "s": [
+    "FINGER_FLEXORS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0370": {
+   "p": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "s": [
+    "BICEPS_BRACHII"
+   ],
+   "c": "medium"
+  },
+  "GIFSET:0372": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0373": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "GIFSET:0374": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0376": {
+   "p": [
+    "DELT_ANTERIOR"
+   ],
+   "s": [
+    "DELT_LATERAL"
+   ],
+   "c": "medium"
+  },
+  "GIFSET:0377": {
+   "p": [
+    "DELT_POSTERIOR"
+   ],
+   "s": [
+    "DELT_LATERAL"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0378": {
+   "p": [
+    "DELT_POSTERIOR"
+   ],
+   "s": [
+    "DELT_LATERAL"
+   ],
+   "c": "medium"
+  },
+  "GIFSET:0379": {
+   "p": [
+    "DELT_POSTERIOR"
+   ],
+   "s": [
+    "DELT_LATERAL"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0380": {
+   "p": [
+    "DELT_POSTERIOR"
+   ],
+   "s": [
+    "DELT_LATERAL"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0382": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0383": {
+   "p": [
+    "DELT_POSTERIOR"
+   ],
+   "s": [
+    "DELT_LATERAL"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0384": {
+   "p": [
+    "BRACHIORADIALIS",
+    "BRACHIALIS"
+   ],
+   "s": [
+    "BICEPS_BRACHII"
+   ],
+   "c": "medium"
+  },
+  "GIFSET:0385": {
+   "p": [
+    "WRIST_EXTENSORS"
+   ],
+   "s": [
+    "FINGER_EXTENSORS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0386": {
+   "p": [
+    "DELT_POSTERIOR"
+   ],
+   "s": [
+    "DELT_LATERAL"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0387": {
+   "p": [
+    "DELT_ANTERIOR"
+   ],
+   "s": [
+    "DELT_LATERAL"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0388": {
+   "p": [
+    "DELT_ANTERIOR",
+    "DELT_LATERAL"
+   ],
+   "s": [
+    "TRICEPS_BRACHII"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0389": {
+   "p": [
+    "TRICEPS_LONG_HEAD",
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "medium"
+  },
+  "GIFSET:0390": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0391": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0392": {
+   "p": [
+    "DELT_ANTERIOR"
+   ],
+   "s": [
+    "DELT_LATERAL"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0393": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0394": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "GIFSET:0395": {
+   "p": [
+    "DELT_LATERAL"
+   ],
+   "s": [
+    "DELT_ANTERIOR",
+    "DELT_POSTERIOR"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0396": {
+   "p": [
+    "DELT_LATERAL"
+   ],
+   "s": [
+    "DELT_ANTERIOR",
+    "DELT_POSTERIOR"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0397": {
+   "p": [
+    "WRIST_FLEXORS",
+    "WRIST_EXTENSORS"
+   ],
+   "s": [],
+   "c": "medium"
+  },
+  "GIFSET:0398": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "GIFSET:0400": {
+   "p": [
+    "SOLEUS"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "GIFSET:0401": {
+   "p": [
+    "WRIST_FLEXORS"
+   ],
+   "s": [
+    "FINGER_FLEXORS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0402": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0403": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0404": {
+   "p": [
+    "DELT_ANTERIOR",
+    "DELT_LATERAL"
+   ],
+   "s": [
+    "TRICEPS_BRACHII"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0405": {
+   "p": [
+    "DELT_ANTERIOR",
+    "DELT_LATERAL"
+   ],
+   "s": [
+    "TRICEPS_BRACHII"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0409": {
+   "p": [
+    "GASTROCNEMIUS"
+   ],
+   "s": [
+    "SOLEUS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0414": {
+   "p": [
+    "DELT_ANTERIOR",
+    "DELT_LATERAL"
+   ],
+   "s": [
+    "TRICEPS_BRACHII"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0415": {
+   "p": [
+    "DELT_ANTERIOR"
+   ],
+   "s": [
+    "DELT_LATERAL"
+   ],
+   "c": "medium"
+  },
+  "GIFSET:0416": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0417": {
+   "p": [
+    "GASTROCNEMIUS"
+   ],
+   "s": [
+    "SOLEUS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0418": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0419": {
+   "p": [
+    "DELT_ANTERIOR"
+   ],
+   "s": [
+    "DELT_LATERAL"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0420": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "GIFSET:0421": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0422": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0423": {
+   "p": [
+    "TRICEPS_LONG_HEAD",
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "medium"
+  },
+  "GIFSET:0424": {
+   "p": [
+    "DELT_ANTERIOR",
+    "DELT_LATERAL"
+   ],
+   "s": [
+    "TRICEPS_BRACHII"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0425": {
+   "p": [
+    "BRACHIORADIALIS",
+    "BRACHIALIS"
+   ],
+   "s": [
+    "BICEPS_BRACHII"
+   ],
+   "c": "medium"
+  },
+  "GIFSET:0426": {
+   "p": [
+    "DELT_ANTERIOR",
+    "DELT_LATERAL"
+   ],
+   "s": [
+    "TRICEPS_BRACHII"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0427": {
+   "p": [
+    "DELT_ANTERIOR",
+    "DELT_LATERAL"
+   ],
+   "s": [
+    "TRICEPS_BRACHII"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0428": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0429": {
+   "p": [
+    "BRACHIORADIALIS",
+    "BRACHIALIS"
+   ],
+   "s": [
+    "BICEPS_BRACHII"
+   ],
+   "c": "medium"
+  },
+  "GIFSET:0430": {
+   "p": [
+    "TRICEPS_LONG_HEAD",
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "medium"
+  },
+  "GIFSET:0436": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "medium"
+  },
+  "GIFSET:0437": {
+   "p": [
+    "DELT_LATERAL"
+   ],
+   "s": [
+    "DELT_ANTERIOR"
+   ],
+   "c": "medium"
+  },
+  "GIFSET:0438": {
+   "p": [
+    "DELT_ANTERIOR",
+    "DELT_LATERAL"
+   ],
+   "s": [
+    "TRICEPS_BRACHII"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0439": {
+   "p": [
+    "BICEPS_BRACHII",
+    "BRACHIORADIALIS"
+   ],
+   "s": [
+    "BRACHIALIS"
+   ],
+   "c": "medium"
+  },
+  "GIFSET:0445": {
+   "p": [
+    "DELT_ANTERIOR",
+    "DELT_LATERAL"
+   ],
+   "s": [
+    "TRICEPS_BRACHII"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0446": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0447": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0448": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "GIFSET:0449": {
+   "p": [
+    "TRICEPS_LONG_HEAD",
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "medium"
+  },
+  "GIFSET:0450": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "medium"
+  },
+  "GIFSET:0451": {
+   "p": [
+    "BRACHIORADIALIS",
+    "BRACHIALIS"
+   ],
+   "s": [
+    "BICEPS_BRACHII"
+   ],
+   "c": "medium"
+  },
+  "GIFSET:0452": {
+   "p": [
+    "BRACHIORADIALIS",
+    "BRACHIALIS"
+   ],
+   "s": [
+    "BICEPS_BRACHII"
+   ],
+   "c": "medium"
+  },
+  "GIFSET:0453": {
+   "p": [
+    "TRICEPS_LONG_HEAD",
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "medium"
+  },
+  "GIFSET:0454": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0455": {
+   "p": [
+    "FINGER_FLEXORS"
+   ],
+   "s": [
+    "WRIST_FLEXORS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0471": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "GIFSET:0490": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "GIFSET:0520": {
+   "p": [
+    "DELT_ANTERIOR",
+    "DELT_LATERAL"
+   ],
+   "s": [
+    "TRICEPS_BRACHII"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0523": {
+   "p": [
+    "DELT_ANTERIOR",
+    "DELT_LATERAL"
+   ],
+   "s": [
+    "TRICEPS_BRACHII"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0528": {
+   "p": [
+    "DELT_ANTERIOR",
+    "DELT_LATERAL"
+   ],
+   "s": [
+    "TRICEPS_BRACHII"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0539": {
+   "p": [
+    "DELT_ANTERIOR",
+    "DELT_LATERAL"
+   ],
+   "s": [
+    "TRICEPS_BRACHII"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0540": {
+   "p": [
+    "DELT_ANTERIOR",
+    "DELT_LATERAL"
+   ],
+   "s": [
+    "TRICEPS_BRACHII"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0546": {
+   "p": [
+    "DELT_ANTERIOR",
+    "DELT_LATERAL"
+   ],
+   "s": [
+    "TRICEPS_BRACHII"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0547": {
+   "p": [
+    "DELT_ANTERIOR",
+    "DELT_LATERAL"
+   ],
+   "s": [
+    "TRICEPS_BRACHII"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0553": {
+   "p": [
+    "DELT_ANTERIOR",
+    "DELT_LATERAL"
+   ],
+   "s": [
+    "TRICEPS_BRACHII"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0575": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0584": {
+   "p": [
+    "DELT_LATERAL"
+   ],
+   "s": [
+    "DELT_ANTERIOR",
+    "DELT_POSTERIOR"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0587": {
+   "p": [
+    "DELT_ANTERIOR",
+    "DELT_LATERAL"
+   ],
+   "s": [
+    "TRICEPS_BRACHII"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0590": {
+   "p": [
+    "DELT_ANTERIOR",
+    "DELT_LATERAL"
+   ],
+   "s": [
+    "TRICEPS_BRACHII"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0591": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [
+    "DELT_ANTERIOR"
+   ],
+   "c": "medium"
+  },
+  "GIFSET:0592": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0594": {
+   "p": [
+    "SOLEUS"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "GIFSET:0601": {
+   "p": [
+    "DELT_POSTERIOR"
+   ],
+   "s": [
+    "DELT_LATERAL"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0602": {
+   "p": [
+    "DELT_POSTERIOR"
+   ],
+   "s": [
+    "DELT_LATERAL"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0603": {
+   "p": [
+    "DELT_ANTERIOR",
+    "DELT_LATERAL"
+   ],
+   "s": [
+    "TRICEPS_BRACHII"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0605": {
+   "p": [
+    "GASTROCNEMIUS"
+   ],
+   "s": [
+    "SOLEUS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0607": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "GIFSET:0636": {
+   "p": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "s": [
+    "BICEPS_BRACHII"
+   ],
+   "c": "medium"
+  },
+  "GIFSET:0637": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "GIFSET:0639": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [
+    "DELT_ANTERIOR"
+   ],
+   "c": "medium"
+  },
+  "GIFSET:0643": {
+   "p": [
+    "TRICEPS_LONG_HEAD",
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "medium"
+  },
+  "GIFSET:0660": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "GIFSET:0669": {
+   "p": [
+    "DELT_POSTERIOR"
+   ],
+   "s": [
+    "DELT_LATERAL"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0672": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [
+    "DELT_ANTERIOR"
+   ],
+   "c": "medium"
+  },
+  "GIFSET:0677": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [
+    "DELT_ANTERIOR"
+   ],
+   "c": "medium"
+  },
+  "GIFSET:0717": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "GIFSET:0721": {
+   "p": [
+    "WRIST_FLEXORS",
+    "WRIST_EXTENSORS"
+   ],
+   "s": [],
+   "c": "low"
+  },
+  "GIFSET:0727": {
+   "p": [
+    "GASTROCNEMIUS"
+   ],
+   "s": [
+    "SOLEUS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0738": {
+   "p": [
+    "GASTROCNEMIUS"
+   ],
+   "s": [
+    "SOLEUS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0742": {
+   "p": [
+    "GASTROCNEMIUS"
+   ],
+   "s": [
+    "SOLEUS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0747": {
+   "p": [
+    "DELT_ANTERIOR",
+    "DELT_LATERAL"
+   ],
+   "s": [
+    "TRICEPS_BRACHII"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0751": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "GIFSET:0762": {
+   "p": [
+    "DELT_POSTERIOR"
+   ],
+   "s": [
+    "DELT_LATERAL"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0763": {
+   "p": [
+    "TIBIALIS_ANTERIOR"
+   ],
+   "s": [
+    "ANKLE_TOE_EXTENSORS"
+   ],
+   "c": "low"
+  },
+  "GIFSET:0765": {
+   "p": [
+    "DELT_ANTERIOR",
+    "DELT_LATERAL"
+   ],
+   "s": [
+    "TRICEPS_BRACHII"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0766": {
+   "p": [
+    "DELT_ANTERIOR",
+    "DELT_LATERAL"
+   ],
+   "s": [
+    "TRICEPS_BRACHII"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0771": {
+   "p": [
+    "WRIST_FLEXORS"
+   ],
+   "s": [
+    "FINGER_FLEXORS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0772": {
+   "p": [
+    "DELT_ANTERIOR",
+    "DELT_LATERAL"
+   ],
+   "s": [
+    "TRICEPS_BRACHII"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0773": {
+   "p": [
+    "GASTROCNEMIUS"
+   ],
+   "s": [
+    "SOLEUS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0774": {
+   "p": [
+    "DELT_ANTERIOR",
+    "DELT_LATERAL"
+   ],
+   "s": [
+    "TRICEPS_BRACHII"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0775": {
+   "p": [
+    "DELT_LATERAL"
+   ],
+   "s": [
+    "DELT_ANTERIOR"
+   ],
+   "c": "medium"
+  },
+  "GIFSET:0788": {
+   "p": [
+    "DELT_ANTERIOR",
+    "DELT_LATERAL"
+   ],
+   "s": [
+    "TRICEPS_BRACHII"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0812": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [
+    "DELT_ANTERIOR"
+   ],
+   "c": "medium"
+  },
+  "GIFSET:0813": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [
+    "DELT_ANTERIOR"
+   ],
+   "c": "medium"
+  },
+  "GIFSET:0814": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [
+    "DELT_ANTERIOR"
+   ],
+   "c": "medium"
+  },
+  "GIFSET:0815": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [
+    "DELT_ANTERIOR"
+   ],
+   "c": "medium"
+  },
+  "GIFSET:0816": {
+   "p": [
+    "TRICEPS_LONG_HEAD",
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "medium"
+  },
+  "GIFSET:0817": {
+   "p": [
+    "TRICEPS_LONG_HEAD",
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "medium"
+  },
+  "GIFSET:0830": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [
+    "DELT_ANTERIOR"
+   ],
+   "c": "medium"
+  },
+  "GIFSET:0833": {
+   "p": [
+    "GASTROCNEMIUS"
+   ],
+   "s": [
+    "SOLEUS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0834": {
+   "p": [
+    "DELT_ANTERIOR"
+   ],
+   "s": [
+    "DELT_LATERAL"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0847": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0853": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0854": {
+   "p": [
+    "FINGER_FLEXORS"
+   ],
+   "s": [
+    "WRIST_FLEXORS",
+    "WRIST_EXTENSORS"
+   ],
+   "c": "medium"
+  },
+  "GIFSET:0859": {
+   "p": [
+    "WRIST_FLEXORS",
+    "WRIST_EXTENSORS"
+   ],
+   "s": [
+    "FINGER_FLEXORS"
+   ],
+   "c": "medium"
+  },
+  "GIFSET:0860": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "GIFSET:0863": {
+   "p": [
+    "ROTATOR_EXTERNAL"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "GIFSET:0864": {
+   "p": [
+    "ROTATOR_EXTERNAL"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "GIFSET:0868": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0869": {
+   "p": [
+    "DELT_ANTERIOR",
+    "DELT_LATERAL"
+   ],
+   "s": [
+    "TRICEPS_BRACHII"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0968": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0975": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "GIFSET:0976": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0977": {
+   "p": [
+    "DELT_LATERAL"
+   ],
+   "s": [
+    "DELT_ANTERIOR",
+    "DELT_POSTERIOR"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0978": {
+   "p": [
+    "DELT_ANTERIOR"
+   ],
+   "s": [
+    "DELT_LATERAL"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0986": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0993": {
+   "p": [
+    "DELT_POSTERIOR"
+   ],
+   "s": [
+    "DELT_LATERAL"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0994": {
+   "p": [
+    "WRIST_EXTENSORS"
+   ],
+   "s": [
+    "FINGER_EXTENSORS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0997": {
+   "p": [
+    "DELT_ANTERIOR",
+    "DELT_LATERAL"
+   ],
+   "s": [
+    "TRICEPS_BRACHII"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0998": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "GIFSET:0999": {
+   "p": [
+    "GASTROCNEMIUS"
+   ],
+   "s": [
+    "SOLEUS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:1000": {
+   "p": [
+    "TIBIALIS_ANTERIOR"
+   ],
+   "s": [
+    "ANKLE_TOE_EXTENSORS"
+   ],
+   "c": "low"
+  },
+  "GIFSET:1012": {
+   "p": [
+    "DELT_ANTERIOR",
+    "DELT_LATERAL"
+   ],
+   "s": [
+    "TRICEPS_BRACHII"
+   ],
+   "c": "high"
+  },
+  "GIFSET:1016": {
+   "p": [
+    "WRIST_FLEXORS"
+   ],
+   "s": [
+    "FINGER_FLEXORS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:1017": {
+   "p": [
+    "DELT_ANTERIOR"
+   ],
+   "s": [
+    "DELT_LATERAL"
+   ],
+   "c": "medium"
+  },
+  "GIFSET:1022": {
+   "p": [
+    "DELT_POSTERIOR"
+   ],
+   "s": [
+    "DELT_LATERAL"
+   ],
+   "c": "high"
+  },
+  "GIFSET:1253": {
+   "p": [
+    "GASTROCNEMIUS"
+   ],
+   "s": [
+    "SOLEUS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:1369": {
+   "p": [
+    "GASTROCNEMIUS"
+   ],
+   "s": [
+    "SOLEUS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:1370": {
+   "p": [
+    "GASTROCNEMIUS"
+   ],
+   "s": [
+    "SOLEUS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:1371": {
+   "p": [
+    "SOLEUS"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "GIFSET:1372": {
+   "p": [
+    "GASTROCNEMIUS"
+   ],
+   "s": [
+    "SOLEUS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:1373": {
+   "p": [
+    "GASTROCNEMIUS"
+   ],
+   "s": [
+    "SOLEUS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:1375": {
+   "p": [
+    "GASTROCNEMIUS"
+   ],
+   "s": [
+    "SOLEUS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:1376": {
+   "p": [
+    "GASTROCNEMIUS"
+   ],
+   "s": [
+    "SOLEUS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:1377": {
+   "p": [
+    "GASTROCNEMIUS"
+   ],
+   "s": [
+    "SOLEUS"
+   ],
+   "c": "medium"
+  },
+  "GIFSET:1378": {
+   "p": [
+    "GASTROCNEMIUS"
+   ],
+   "s": [
+    "SOLEUS"
+   ],
+   "c": "medium"
+  },
+  "GIFSET:1379": {
+   "p": [
+    "SOLEUS"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "GIFSET:1380": {
+   "p": [
+    "SOLEUS"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "GIFSET:1381": {
+   "p": [
+    "SOLEUS"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "GIFSET:1382": {
+   "p": [
+    "GASTROCNEMIUS"
+   ],
+   "s": [
+    "SOLEUS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:1383": {
+   "p": [
+    "GASTROCNEMIUS"
+   ],
+   "s": [
+    "SOLEUS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:1384": {
+   "p": [
+    "GASTROCNEMIUS"
+   ],
+   "s": [
+    "SOLEUS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:1385": {
+   "p": [
+    "SOLEUS"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "GIFSET:1386": {
+   "p": [
+    "GASTROCNEMIUS"
+   ],
+   "s": [
+    "SOLEUS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:1387": {
+   "p": [
+    "GASTROCNEMIUS"
+   ],
+   "s": [
+    "SOLEUS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:1388": {
+   "p": [
+    "PERONEALS"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "GIFSET:1389": {
+   "p": [
+    "TIBIALIS_POSTERIOR"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "GIFSET:1390": {
+   "p": [
+    "GASTROCNEMIUS"
+   ],
+   "s": [
+    "SOLEUS"
+   ],
+   "c": "medium"
+  },
+  "GIFSET:1391": {
+   "p": [
+    "GASTROCNEMIUS"
+   ],
+   "s": [
+    "SOLEUS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:1392": {
+   "p": [
+    "GASTROCNEMIUS"
+   ],
+   "s": [
+    "SOLEUS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:1393": {
+   "p": [
+    "GASTROCNEMIUS"
+   ],
+   "s": [
+    "SOLEUS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:1394": {
+   "p": [
+    "TIBIALIS_ANTERIOR"
+   ],
+   "s": [
+    "ANKLE_TOE_EXTENSORS"
+   ],
+   "c": "low"
+  },
+  "GIFSET:1395": {
+   "p": [
+    "SOLEUS"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "GIFSET:1396": {
+   "p": [
+    "TIBIALIS_ANTERIOR"
+   ],
+   "s": [
+    "ANKLE_TOE_EXTENSORS"
+   ],
+   "c": "medium"
+  },
+  "GIFSET:1397": {
+   "p": [
+    "GASTROCNEMIUS"
+   ],
+   "s": [
+    "SOLEUS"
+   ],
+   "c": "medium"
+  },
+  "GIFSET:1398": {
+   "p": [
+    "GASTROCNEMIUS"
+   ],
+   "s": [
+    "SOLEUS"
+   ],
+   "c": "medium"
+  },
+  "GIFSET:1399": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [
+    "DELT_ANTERIOR"
+   ],
+   "c": "medium"
+  },
+  "GIFSET:1407": {
+   "p": [
+    "GASTROCNEMIUS"
+   ],
+   "s": [
+    "SOLEUS"
+   ],
+   "c": "medium"
+  },
+  "GIFSET:1411": {
+   "p": [
+    "WRIST_EXTENSORS"
+   ],
+   "s": [
+    "FINGER_EXTENSORS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:1412": {
+   "p": [
+    "WRIST_FLEXORS"
+   ],
+   "s": [
+    "FINGER_FLEXORS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:1413": {
+   "p": [
+    "BRACHIORADIALIS",
+    "BRACHIALIS"
+   ],
+   "s": [
+    "BICEPS_BRACHII"
+   ],
+   "c": "medium"
+  },
+  "GIFSET:1414": {
+   "p": [
+    "BRACHIORADIALIS",
+    "BRACHIALIS"
+   ],
+   "s": [
+    "BICEPS_BRACHII"
+   ],
+   "c": "medium"
+  },
+  "GIFSET:1415": {
+   "p": [
+    "WRIST_FLEXORS",
+    "WRIST_EXTENSORS"
+   ],
+   "s": [],
+   "c": "medium"
+  },
+  "GIFSET:1426": {
+   "p": [
+    "WRIST_FLEXORS"
+   ],
+   "s": [
+    "FINGER_FLEXORS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:1428": {
+   "p": [
+    "WRIST_FLEXORS",
+    "WRIST_EXTENSORS"
+   ],
+   "s": [],
+   "c": "low"
+  },
+  "GIFSET:1437": {
+   "p": [
+    "FINGER_FLEXORS"
+   ],
+   "s": [
+    "WRIST_FLEXORS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:1438": {
+   "p": [
+    "DELT_ANTERIOR",
+    "DELT_LATERAL"
+   ],
+   "s": [
+    "TRICEPS_BRACHII"
+   ],
+   "c": "high"
+  },
+  "GIFSET:1441": {
+   "p": [
+    "WRIST_EXTENSORS"
+   ],
+   "s": [
+    "FINGER_EXTENSORS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:1451": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [
+    "DELT_ANTERIOR"
+   ],
+   "c": "medium"
+  },
+  "GIFSET:1456": {
+   "p": [
+    "DELT_ANTERIOR",
+    "DELT_LATERAL"
+   ],
+   "s": [
+    "TRICEPS_BRACHII"
+   ],
+   "c": "high"
+  },
+  "GIFSET:1457": {
+   "p": [
+    "DELT_ANTERIOR",
+    "DELT_LATERAL"
+   ],
+   "s": [
+    "TRICEPS_BRACHII"
+   ],
+   "c": "high"
+  },
+  "GIFSET:1458": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:1467": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "GIFSET:1490": {
+   "p": [
+    "GASTROCNEMIUS"
+   ],
+   "s": [
+    "SOLEUS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:1614": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:1615": {
+   "p": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "s": [
+    "BICEPS_BRACHII"
+   ],
+   "c": "medium"
+  },
+  "GIFSET:1616": {
+   "p": [
+    "BRACHIORADIALIS",
+    "BRACHIALIS"
+   ],
+   "s": [
+    "BICEPS_BRACHII"
+   ],
+   "c": "medium"
+  },
+  "GIFSET:1617": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "medium"
+  },
+  "GIFSET:1618": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "medium"
+  },
+  "GIFSET:1619": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "medium"
+  },
+  "GIFSET:1620": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "medium"
+  },
+  "GIFSET:1621": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "medium"
+  },
+  "GIFSET:1623": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "medium"
+  },
+  "GIFSET:1625": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "GIFSET:1627": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:1628": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:1629": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:1630": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:1631": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:1632": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:1633": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:1634": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:1635": {
+   "p": [
+    "BRACHIORADIALIS",
+    "BRACHIALIS"
+   ],
+   "s": [
+    "BICEPS_BRACHII"
+   ],
+   "c": "medium"
+  },
+  "GIFSET:1636": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:1637": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:1638": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:1639": {
+   "p": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "s": [
+    "BICEPS_BRACHII"
+   ],
+   "c": "medium"
+  },
+  "GIFSET:1640": {
+   "p": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "s": [
+    "BICEPS_BRACHII"
+   ],
+   "c": "medium"
+  },
+  "GIFSET:1641": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:1642": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:1643": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:1644": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:1645": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:1646": {
+   "p": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "s": [
+    "BICEPS_BRACHII"
+   ],
+   "c": "medium"
+  },
+  "GIFSET:1647": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:1648": {
+   "p": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "s": [
+    "BICEPS_BRACHII"
+   ],
+   "c": "medium"
+  },
+  "GIFSET:1649": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:1650": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:1651": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:1652": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:1653": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:1654": {
+   "p": [
+    "BRACHIORADIALIS",
+    "BRACHIALIS"
+   ],
+   "s": [
+    "BICEPS_BRACHII"
+   ],
+   "c": "medium"
+  },
+  "GIFSET:1655": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:1656": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:1657": {
+   "p": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "s": [
+    "BICEPS_BRACHII"
+   ],
+   "c": "medium"
+  },
+  "GIFSET:1658": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:1659": {
+   "p": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "s": [
+    "BICEPS_BRACHII"
+   ],
+   "c": "medium"
+  },
+  "GIFSET:1660": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:1661": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:1662": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:1663": {
+   "p": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "s": [
+    "BICEPS_BRACHII"
+   ],
+   "c": "medium"
+  },
+  "GIFSET:1664": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:1665": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:1666": {
+   "p": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "s": [
+    "BICEPS_BRACHII"
+   ],
+   "c": "medium"
+  },
+  "GIFSET:1667": {
+   "p": [
+    "BRACHIORADIALIS",
+    "BRACHIALIS"
+   ],
+   "s": [
+    "BICEPS_BRACHII"
+   ],
+   "c": "medium"
+  },
+  "GIFSET:1668": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:1669": {
+   "p": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "s": [
+    "BICEPS_BRACHII"
+   ],
+   "c": "medium"
+  },
+  "GIFSET:1670": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:1671": {
+   "p": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "s": [
+    "BICEPS_BRACHII"
+   ],
+   "c": "medium"
+  },
+  "GIFSET:1672": {
+   "p": [
+    "BICEPS_BRACHII",
+    "BRACHIORADIALIS"
+   ],
+   "s": [
+    "BRACHIALIS"
+   ],
+   "c": "medium"
+  },
+  "GIFSET:1673": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:1674": {
+   "p": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "s": [
+    "BICEPS_BRACHII"
+   ],
+   "c": "medium"
+  },
+  "GIFSET:1675": {
+   "p": [
+    "BRACHIORADIALIS",
+    "BRACHIALIS"
+   ],
+   "s": [
+    "BICEPS_BRACHII"
+   ],
+   "c": "medium"
+  },
+  "GIFSET:1676": {
+   "p": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "s": [
+    "BICEPS_BRACHII"
+   ],
+   "c": "medium"
+  },
+  "GIFSET:1677": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:1678": {
+   "p": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "s": [
+    "BICEPS_BRACHII"
+   ],
+   "c": "medium"
+  },
+  "GIFSET:1679": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:1680": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:1682": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:1683": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:1684": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:1700": {
+   "p": [
+    "DELT_ANTERIOR",
+    "DELT_LATERAL"
+   ],
+   "s": [
+    "TRICEPS_BRACHII"
+   ],
+   "c": "high"
+  },
+  "GIFSET:1701": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "GIFSET:1708": {
+   "p": [
+    "GASTROCNEMIUS"
+   ],
+   "s": [
+    "SOLEUS"
+   ],
+   "c": "medium"
+  },
+  "GIFSET:1718": {
+   "p": [
+    "TRICEPS_LONG_HEAD",
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "medium"
+  },
+  "GIFSET:1719": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "GIFSET:1720": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "medium"
+  },
+  "GIFSET:1721": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "medium"
+  },
+  "GIFSET:1722": {
+   "p": [
+    "TRICEPS_LONG_HEAD",
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "medium"
+  },
+  "GIFSET:1723": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "GIFSET:1724": {
+   "p": [
+    "TRICEPS_LONG_HEAD",
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "medium"
+  },
+  "GIFSET:1725": {
+   "p": [
+    "TRICEPS_LONG_HEAD",
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "medium"
+  },
+  "GIFSET:1726": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "medium"
+  },
+  "GIFSET:1727": {
+   "p": [
+    "TRICEPS_LONG_HEAD",
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "medium"
+  },
+  "GIFSET:1728": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "GIFSET:1729": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "medium"
+  },
+  "GIFSET:1730": {
+   "p": [
+    "DELT_POSTERIOR"
+   ],
+   "s": [
+    "DELT_LATERAL"
+   ],
+   "c": "high"
+  },
+  "GIFSET:1731": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "GIFSET:1732": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "GIFSET:1733": {
+   "p": [
+    "TRICEPS_LONG_HEAD",
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "medium"
+  },
+  "GIFSET:1734": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "GIFSET:1735": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "medium"
+  },
+  "GIFSET:1736": {
+   "p": [
+    "TRICEPS_LONG_HEAD",
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "medium"
+  },
+  "GIFSET:1737": {
+   "p": [
+    "DELT_POSTERIOR"
+   ],
+   "s": [
+    "DELT_LATERAL"
+   ],
+   "c": "high"
+  },
+  "GIFSET:1738": {
+   "p": [
+    "TRICEPS_LONG_HEAD",
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "medium"
+  },
+  "GIFSET:1739": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "GIFSET:1740": {
+   "p": [
+    "TRICEPS_LONG_HEAD",
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "medium"
+  },
+  "GIFSET:1741": {
+   "p": [
+    "TRICEPS_LONG_HEAD",
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "medium"
+  },
+  "GIFSET:1742": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "GIFSET:1744": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [
+    "DELT_ANTERIOR"
+   ],
+   "c": "medium"
+  },
+  "GIFSET:1745": {
+   "p": [
+    "TRICEPS_LONG_HEAD",
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "medium"
+  },
+  "GIFSET:1746": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "GIFSET:1747": {
+   "p": [
+    "TRICEPS_LONG_HEAD",
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "medium"
+  },
+  "GIFSET:1748": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "medium"
+  },
+  "GIFSET:1749": {
+   "p": [
+    "TRICEPS_LONG_HEAD",
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "medium"
+  },
+  "GIFSET:1751": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "medium"
+  },
+  "GIFSET:1752": {
+   "p": [
+    "TRICEPS_LONG_HEAD",
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "medium"
+  },
+  "GIFSET:1753": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [
+    "DELT_ANTERIOR"
+   ],
+   "c": "medium"
+  },
+  "GIFSET:1754": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [
+    "DELT_ANTERIOR"
+   ],
+   "c": "medium"
+  },
+  "GIFSET:1755": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [
+    "DELT_ANTERIOR"
+   ],
+   "c": "medium"
+  },
+  "GIFSET:1765": {
+   "p": [
+    "DELT_LATERAL"
+   ],
+   "s": [
+    "DELT_ANTERIOR"
+   ],
+   "c": "medium"
+  },
+  "GIFSET:1767": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [
+    "DELT_ANTERIOR"
+   ],
+   "c": "medium"
+  },
+  "GIFSET:1769": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:1770": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:1771": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "GIFSET:2133": {
+   "p": [
+    "FINGER_FLEXORS"
+   ],
+   "s": [
+    "WRIST_FLEXORS",
+    "WRIST_EXTENSORS"
+   ],
+   "c": "medium"
+  },
+  "GIFSET:2136": {
+   "p": [
+    "ROTATOR_EXTERNAL",
+    "DELT_LATERAL"
+   ],
+   "s": [
+    "DELT_POSTERIOR"
+   ],
+   "c": "medium"
+  },
+  "GIFSET:2137": {
+   "p": [
+    "DELT_ANTERIOR",
+    "DELT_LATERAL"
+   ],
+   "s": [
+    "TRICEPS_BRACHII"
+   ],
+   "c": "high"
+  },
+  "GIFSET:2186": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "GIFSET:2187": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "GIFSET:2188": {
+   "p": [
+    "TRICEPS_LONG_HEAD",
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "medium"
+  },
+  "GIFSET:2189": {
+   "p": [
+    "TRICEPS_LONG_HEAD",
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "medium"
+  },
+  "GIFSET:2288": {
+   "p": [
+    "FINGER_FLEXORS"
+   ],
+   "s": [
+    "WRIST_FLEXORS",
+    "WRIST_EXTENSORS"
+   ],
+   "c": "medium"
+  },
+  "GIFSET:2289": {
+   "p": [
+    "GASTROCNEMIUS"
+   ],
+   "s": [
+    "SOLEUS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:2292": {
+   "p": [
+    "DELT_POSTERIOR"
+   ],
+   "s": [
+    "DELT_LATERAL"
+   ],
+   "c": "high"
+  },
+  "GIFSET:2293": {
+   "p": [
+    "BICEPS_BRACHII",
+    "BRACHIORADIALIS"
+   ],
+   "s": [
+    "BRACHIALIS"
+   ],
+   "c": "medium"
+  },
+  "GIFSET:2294": {
+   "p": [
+    "BICEPS_BRACHII",
+    "BRACHIORADIALIS"
+   ],
+   "s": [
+    "BRACHIALIS"
+   ],
+   "c": "medium"
+  },
+  "GIFSET:2315": {
+   "p": [
+    "GASTROCNEMIUS"
+   ],
+   "s": [
+    "SOLEUS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:2317": {
+   "p": [
+    "DELT_LATERAL"
+   ],
+   "s": [
+    "DELT_ANTERIOR",
+    "DELT_POSTERIOR"
+   ],
+   "c": "high"
+  },
+  "GIFSET:2318": {
+   "p": [
+    "DELT_ANTERIOR",
+    "DELT_LATERAL"
+   ],
+   "s": [
+    "TRICEPS_BRACHII"
+   ],
+   "c": "high"
+  },
+  "GIFSET:2321": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:2328": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "GIFSET:2334": {
+   "p": [
+    "GASTROCNEMIUS"
+   ],
+   "s": [
+    "SOLEUS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:2335": {
+   "p": [
+    "SOLEUS"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "GIFSET:2397": {
+   "p": [
+    "DELT_ANTERIOR",
+    "DELT_LATERAL"
+   ],
+   "s": [
+    "TRICEPS_BRACHII"
+   ],
+   "c": "high"
+  },
+  "GIFSET:2398": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "GIFSET:2401": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:2402": {
+   "p": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "s": [
+    "BICEPS_BRACHII"
+   ],
+   "c": "medium"
+  },
+  "GIFSET:2403": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:2404": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:2405": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "GIFSET:2406": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "GIFSET:2407": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:2414": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:2432": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "GIFSET:2470": {
+   "p": [
+    "DELT_POSTERIOR"
+   ],
+   "s": [
+    "DELT_LATERAL"
+   ],
+   "c": "high"
+  },
+  "GIFSET:2705": {
+   "p": [
+    "PRONATORS"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "GIFSET:2706": {
+   "p": [
+    "SUPINATOR"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "GIFSET:2741": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:3122": {
+   "p": [
+    "DELT_ANTERIOR",
+    "DELT_LATERAL"
+   ],
+   "s": [
+    "TRICEPS_BRACHII"
+   ],
+   "c": "high"
+  },
+  "GIFSET:3123": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:3237": {
+   "p": [
+    "DELT_LATERAL"
+   ],
+   "s": [
+    "DELT_ANTERIOR",
+    "DELT_POSTERIOR"
+   ],
+   "c": "high"
+  },
+  "GIFSET:3240": {
+   "p": [
+    "GASTROCNEMIUS"
+   ],
+   "s": [
+    "SOLEUS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:3241": {
+   "p": [
+    "GASTROCNEMIUS"
+   ],
+   "s": [
+    "SOLEUS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:3287": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [
+    "DELT_ANTERIOR"
+   ],
+   "c": "medium"
+  },
+  "GIFSET:3289": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [
+    "DELT_ANTERIOR"
+   ],
+   "c": "medium"
+  },
+  "GIFSET:3542": {
+   "p": [
+    "DELT_POSTERIOR"
+   ],
+   "s": [
+    "DELT_LATERAL"
+   ],
+   "c": "medium"
+  },
+  "GIFSET:3547": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:3560": {
+   "p": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "s": [
+    "BICEPS_BRACHII"
+   ],
+   "c": "medium"
+  },
+  "GIFSET:3697": {
+   "p": [
+    "DELT_POSTERIOR"
+   ],
+   "s": [
+    "DELT_LATERAL"
+   ],
+   "c": "high"
+  },
+  "GIFSET:5201": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Alternate_Hammer_Curl": {
+   "p": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "s": [
+    "BICEPS_BRACHII"
+   ],
+   "c": "medium"
+  },
+  "PHOTOSET:Alternate_Incline_Dumbbell_Curl": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Alternating_Cable_Shoulder_Press": {
+   "p": [
+    "DELT_ANTERIOR",
+    "DELT_LATERAL"
+   ],
+   "s": [
+    "TRICEPS_BRACHII"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Alternating_Deltoid_Raise": {
+   "p": [
+    "DELT_ANTERIOR"
+   ],
+   "s": [
+    "DELT_LATERAL"
+   ],
+   "c": "medium"
+  },
+  "PHOTOSET:Alternating_Kettlebell_Press": {
+   "p": [
+    "DELT_ANTERIOR",
+    "DELT_LATERAL"
+   ],
+   "s": [
+    "TRICEPS_BRACHII"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Anterior_Tibialis-SMR": {
+   "p": [
+    "TIBIALIS_ANTERIOR"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "PHOTOSET:Anti-Gravity_Press": {
+   "p": [
+    "DELT_ANTERIOR",
+    "DELT_LATERAL"
+   ],
+   "s": [
+    "TRICEPS_BRACHII"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Arnold_Dumbbell_Press": {
+   "p": [
+    "DELT_ANTERIOR",
+    "DELT_LATERAL"
+   ],
+   "s": [
+    "TRICEPS_BRACHII"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Back_Flyes_-_With_Bands": {
+   "p": [
+    "DELT_POSTERIOR"
+   ],
+   "s": [
+    "DELT_LATERAL"
+   ],
+   "c": "medium"
+  },
+  "PHOTOSET:Band_Pull_Apart": {
+   "p": [
+    "DELT_POSTERIOR"
+   ],
+   "s": [
+    "DELT_LATERAL"
+   ],
+   "c": "medium"
+  },
+  "PHOTOSET:Band_Skull_Crusher": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "medium"
+  },
+  "PHOTOSET:Barbell_Curl": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Barbell_Curls_Lying_Against_An_Incline": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Barbell_Incline_Shoulder_Raise": {
+   "p": [
+    "DELT_ANTERIOR"
+   ],
+   "s": [
+    "DELT_LATERAL"
+   ],
+   "c": "medium"
+  },
+  "PHOTOSET:Barbell_Rear_Delt_Row": {
+   "p": [
+    "DELT_POSTERIOR"
+   ],
+   "s": [
+    "DELT_LATERAL"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Barbell_Seated_Calf_Raise": {
+   "p": [
+    "SOLEUS"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "PHOTOSET:Barbell_Shoulder_Press": {
+   "p": [
+    "DELT_ANTERIOR",
+    "DELT_LATERAL"
+   ],
+   "s": [
+    "TRICEPS_BRACHII"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Bench_Dips": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [
+    "DELT_ANTERIOR"
+   ],
+   "c": "medium"
+  },
+  "PHOTOSET:Bent_Over_Dumbbell_Rear_Delt_Raise_With_Head_On_Bench": {
+   "p": [
+    "DELT_POSTERIOR"
+   ],
+   "s": [
+    "DELT_LATERAL"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Bent_Over_Low-Pulley_Side_Lateral": {
+   "p": [
+    "DELT_POSTERIOR"
+   ],
+   "s": [
+    "DELT_LATERAL"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Board_Press": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "medium"
+  },
+  "PHOTOSET:Body-Up": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "medium"
+  },
+  "PHOTOSET:Body_Tricep_Press": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "medium"
+  },
+  "PHOTOSET:Brachialis-SMR": {
+   "p": [
+    "BRACHIALIS"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "PHOTOSET:Bradford_Rocky_Presses": {
+   "p": [
+    "DELT_ANTERIOR",
+    "DELT_LATERAL"
+   ],
+   "s": [
+    "TRICEPS_BRACHII"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Cable_Hammer_Curls_-_Rope_Attachment": {
+   "p": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "s": [
+    "BICEPS_BRACHII"
+   ],
+   "c": "medium"
+  },
+  "PHOTOSET:Cable_Incline_Triceps_Extension": {
+   "p": [
+    "TRICEPS_LONG_HEAD",
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "medium"
+  },
+  "PHOTOSET:Cable_Internal_Rotation": {
+   "p": [
+    "SUBSCAPULARIS"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "PHOTOSET:Cable_Lying_Triceps_Extension": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "medium"
+  },
+  "PHOTOSET:Cable_One_Arm_Tricep_Extension": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "PHOTOSET:Cable_Preacher_Curl": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Cable_Rear_Delt_Fly": {
+   "p": [
+    "DELT_POSTERIOR"
+   ],
+   "s": [
+    "DELT_LATERAL"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Cable_Rope_Overhead_Triceps_Extension": {
+   "p": [
+    "TRICEPS_LONG_HEAD",
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "medium"
+  },
+  "PHOTOSET:Cable_Rope_Rear-Delt_Rows": {
+   "p": [
+    "DELT_POSTERIOR"
+   ],
+   "s": [
+    "DELT_LATERAL"
+   ],
+   "c": "medium"
+  },
+  "PHOTOSET:Cable_Seated_Lateral_Raise": {
+   "p": [
+    "DELT_LATERAL"
+   ],
+   "s": [
+    "DELT_ANTERIOR",
+    "DELT_POSTERIOR"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Cable_Shoulder_Press": {
+   "p": [
+    "DELT_ANTERIOR",
+    "DELT_LATERAL"
+   ],
+   "s": [
+    "TRICEPS_BRACHII"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Cable_Wrist_Curl": {
+   "p": [
+    "WRIST_FLEXORS"
+   ],
+   "s": [
+    "FINGER_FLEXORS"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Calf_Press": {
+   "p": [
+    "GASTROCNEMIUS"
+   ],
+   "s": [
+    "SOLEUS"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Calf_Press_On_The_Leg_Press_Machine": {
+   "p": [
+    "GASTROCNEMIUS"
+   ],
+   "s": [
+    "SOLEUS"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Calf_Raise_On_A_Dumbbell": {
+   "p": [
+    "GASTROCNEMIUS"
+   ],
+   "s": [
+    "SOLEUS"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Calf_Raises_-_With_Bands": {
+   "p": [
+    "GASTROCNEMIUS"
+   ],
+   "s": [
+    "SOLEUS"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Calf_Stretch_Elbows_Against_Wall": {
+   "p": [
+    "GASTROCNEMIUS"
+   ],
+   "s": [
+    "SOLEUS"
+   ],
+   "c": "medium"
+  },
+  "PHOTOSET:Calf_Stretch_Hands_Against_Wall": {
+   "p": [
+    "GASTROCNEMIUS"
+   ],
+   "s": [
+    "SOLEUS"
+   ],
+   "c": "medium"
+  },
+  "PHOTOSET:Calves-SMR": {
+   "p": [
+    "GASTROCNEMIUS",
+    "SOLEUS"
+   ],
+   "s": [],
+   "c": "medium"
+  },
+  "PHOTOSET:Chain_Handle_Extension": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "PHOTOSET:Close-Grip_Barbell_Bench_Press": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "PHOTOSET:Close-Grip_Dumbbell_Press": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "PHOTOSET:Close-Grip_EZ-Bar_Curl_with_Band": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Close-Grip_EZ-Bar_Press": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "PHOTOSET:Close-Grip_EZ_Bar_Curl": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Close-Grip_Push-Up_off_of_a_Dumbbell": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "PHOTOSET:Close-Grip_Standing_Barbell_Curl": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Concentration_Curls": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Cross_Body_Hammer_Curl": {
+   "p": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "s": [
+    "BICEPS_BRACHII"
+   ],
+   "c": "medium"
+  },
+  "PHOTOSET:Cuban_Press": {
+   "p": [
+    "ROTATOR_EXTERNAL",
+    "DELT_LATERAL"
+   ],
+   "s": [
+    "DELT_POSTERIOR"
+   ],
+   "c": "medium"
+  },
+  "PHOTOSET:Decline_Close-Grip_Bench_To_Skull_Crusher": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "medium"
+  },
+  "PHOTOSET:Decline_Dumbbell_Triceps_Extension": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "PHOTOSET:Decline_EZ_Bar_Triceps_Extension": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "PHOTOSET:Dip_Machine": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [
+    "DELT_ANTERIOR"
+   ],
+   "c": "medium"
+  },
+  "PHOTOSET:Dips_-_Triceps_Version": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [
+    "DELT_ANTERIOR"
+   ],
+   "c": "medium"
+  },
+  "PHOTOSET:Donkey_Calf_Raises": {
+   "p": [
+    "GASTROCNEMIUS"
+   ],
+   "s": [
+    "SOLEUS"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Double_Kettlebell_Push_Press": {
+   "p": [
+    "DELT_ANTERIOR",
+    "DELT_LATERAL"
+   ],
+   "s": [
+    "TRICEPS_BRACHII"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Drag_Curl": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Dumbbell_Alternate_Bicep_Curl": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Dumbbell_Bicep_Curl": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Dumbbell_Floor_Press": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "medium"
+  },
+  "PHOTOSET:Dumbbell_Incline_Shoulder_Raise": {
+   "p": [
+    "DELT_ANTERIOR"
+   ],
+   "s": [
+    "DELT_LATERAL"
+   ],
+   "c": "medium"
+  },
+  "PHOTOSET:Dumbbell_Lying_One-Arm_Rear_Lateral_Raise": {
+   "p": [
+    "DELT_POSTERIOR"
+   ],
+   "s": [
+    "DELT_LATERAL"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Dumbbell_Lying_Pronation": {
+   "p": [
+    "PRONATORS"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "PHOTOSET:Dumbbell_Lying_Rear_Lateral_Raise": {
+   "p": [
+    "DELT_POSTERIOR"
+   ],
+   "s": [
+    "DELT_LATERAL"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Dumbbell_Lying_Supination": {
+   "p": [
+    "SUPINATOR"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "PHOTOSET:Dumbbell_One-Arm_Shoulder_Press": {
+   "p": [
+    "DELT_ANTERIOR",
+    "DELT_LATERAL"
+   ],
+   "s": [
+    "TRICEPS_BRACHII"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Dumbbell_One-Arm_Triceps_Extension": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "PHOTOSET:Dumbbell_One-Arm_Upright_Row": {
+   "p": [
+    "DELT_LATERAL"
+   ],
+   "s": [
+    "DELT_ANTERIOR"
+   ],
+   "c": "medium"
+  },
+  "PHOTOSET:Dumbbell_Prone_Incline_Curl": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Dumbbell_Raise": {
+   "p": [
+    "DELT_ANTERIOR"
+   ],
+   "s": [
+    "DELT_LATERAL"
+   ],
+   "c": "medium"
+  },
+  "PHOTOSET:Dumbbell_Scaption": {
+   "p": [
+    "DELT_ANTERIOR",
+    "DELT_LATERAL"
+   ],
+   "s": [
+    "SUPRASPINATUS"
+   ],
+   "c": "medium"
+  },
+  "PHOTOSET:Dumbbell_Seated_One-Leg_Calf_Raise": {
+   "p": [
+    "SOLEUS"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "PHOTOSET:Dumbbell_Shoulder_Press": {
+   "p": [
+    "DELT_ANTERIOR",
+    "DELT_LATERAL"
+   ],
+   "s": [
+    "TRICEPS_BRACHII"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Dumbbell_Tricep_Extension_-Pronated_Grip": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "PHOTOSET:EZ-Bar_Curl": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:EZ-Bar_Skullcrusher": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "medium"
+  },
+  "PHOTOSET:External_Rotation": {
+   "p": [
+    "ROTATOR_EXTERNAL"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "PHOTOSET:External_Rotation_with_Band": {
+   "p": [
+    "ROTATOR_EXTERNAL"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "PHOTOSET:External_Rotation_with_Cable": {
+   "p": [
+    "ROTATOR_EXTERNAL"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "PHOTOSET:Face_Pull": {
+   "p": [
+    "DELT_POSTERIOR"
+   ],
+   "s": [
+    "ROTATOR_EXTERNAL",
+    "DELT_LATERAL"
+   ],
+   "c": "medium"
+  },
+  "PHOTOSET:Farmers_Walk": {
+   "p": [
+    "FINGER_FLEXORS"
+   ],
+   "s": [
+    "WRIST_FLEXORS",
+    "WRIST_EXTENSORS"
+   ],
+   "c": "medium"
+  },
+  "PHOTOSET:Finger_Curls": {
+   "p": [
+    "FINGER_FLEXORS"
+   ],
+   "s": [
+    "WRIST_FLEXORS"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Flexor_Incline_Dumbbell_Curls": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Floor_Press": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "medium"
+  },
+  "PHOTOSET:Floor_Press_with_Chains": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "medium"
+  },
+  "PHOTOSET:Front_Cable_Raise": {
+   "p": [
+    "DELT_ANTERIOR"
+   ],
+   "s": [
+    "DELT_LATERAL"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Front_Dumbbell_Raise": {
+   "p": [
+    "DELT_ANTERIOR"
+   ],
+   "s": [
+    "DELT_LATERAL"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Front_Incline_Dumbbell_Raise": {
+   "p": [
+    "DELT_ANTERIOR"
+   ],
+   "s": [
+    "DELT_LATERAL"
+   ],
+   "c": "medium"
+  },
+  "PHOTOSET:Front_Plate_Raise": {
+   "p": [
+    "DELT_ANTERIOR"
+   ],
+   "s": [
+    "DELT_LATERAL"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Front_Two-Dumbbell_Raise": {
+   "p": [
+    "DELT_ANTERIOR"
+   ],
+   "s": [
+    "DELT_LATERAL"
+   ],
+   "c": "medium"
+  },
+  "PHOTOSET:Hammer_Curls": {
+   "p": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "s": [
+    "BICEPS_BRACHII"
+   ],
+   "c": "medium"
+  },
+  "PHOTOSET:High_Cable_Curls": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Incline_Barbell_Triceps_Extension": {
+   "p": [
+    "TRICEPS_LONG_HEAD",
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "medium"
+  },
+  "PHOTOSET:Incline_Dumbbell_Curl": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Incline_Hammer_Curls": {
+   "p": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "s": [
+    "BICEPS_BRACHII"
+   ],
+   "c": "medium"
+  },
+  "PHOTOSET:Incline_Inner_Biceps_Curl": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Incline_Push-Up_Close-Grip": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "PHOTOSET:Internal_Rotation_with_Band": {
+   "p": [
+    "SUBSCAPULARIS"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "PHOTOSET:JM_Press": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "medium"
+  },
+  "PHOTOSET:Kettlebell_Arnold_Press": {
+   "p": [
+    "DELT_ANTERIOR",
+    "DELT_LATERAL"
+   ],
+   "s": [
+    "TRICEPS_BRACHII"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Kettlebell_Halo_With_Overhead_Extension": {
+   "p": [
+    "TRICEPS_LONG_HEAD",
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "medium"
+  },
+  "PHOTOSET:Kettlebell_Overhead_Triceps_Extension": {
+   "p": [
+    "TRICEPS_LONG_HEAD",
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "medium"
+  },
+  "PHOTOSET:Kettlebell_Seated_Press": {
+   "p": [
+    "DELT_ANTERIOR",
+    "DELT_LATERAL"
+   ],
+   "s": [
+    "TRICEPS_BRACHII"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Kettlebell_Seesaw_Press": {
+   "p": [
+    "DELT_ANTERIOR",
+    "DELT_LATERAL"
+   ],
+   "s": [
+    "TRICEPS_BRACHII"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Kneeling_Cable_Triceps_Extension": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "PHOTOSET:Kneeling_Forearm_Stretch": {
+   "p": [
+    "WRIST_FLEXORS",
+    "WRIST_EXTENSORS"
+   ],
+   "s": [],
+   "c": "low"
+  },
+  "PHOTOSET:Lateral_Raise_-_With_Bands": {
+   "p": [
+    "DELT_LATERAL"
+   ],
+   "s": [
+    "DELT_ANTERIOR",
+    "DELT_POSTERIOR"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Leverage_Shoulder_Press": {
+   "p": [
+    "DELT_ANTERIOR",
+    "DELT_LATERAL"
+   ],
+   "s": [
+    "TRICEPS_BRACHII"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Low_Cable_Triceps_Extension": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "PHOTOSET:Low_Pulley_Row_To_Neck": {
+   "p": [
+    "DELT_POSTERIOR"
+   ],
+   "s": [
+    "DELT_LATERAL"
+   ],
+   "c": "medium"
+  },
+  "PHOTOSET:Lying_Cable_Curl": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Lying_Close-Grip_Bar_Curl_On_High_Pulley": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Lying_Close-Grip_Barbell_Triceps_Extension_Behind_The_Head": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "medium"
+  },
+  "PHOTOSET:Lying_Close-Grip_Barbell_Triceps_Press_To_Chin": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "medium"
+  },
+  "PHOTOSET:Lying_Dumbbell_Tricep_Extension": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "medium"
+  },
+  "PHOTOSET:Lying_High_Bench_Barbell_Curl": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Lying_One-Arm_Lateral_Raise": {
+   "p": [
+    "DELT_LATERAL"
+   ],
+   "s": [
+    "DELT_ANTERIOR",
+    "DELT_POSTERIOR"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Lying_Rear_Delt_Raise": {
+   "p": [
+    "DELT_POSTERIOR"
+   ],
+   "s": [
+    "DELT_LATERAL"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Lying_Supine_Dumbbell_Curl": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Lying_Triceps_Press": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "medium"
+  },
+  "PHOTOSET:Machine_Bicep_Curl": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Machine_Preacher_Curls": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Machine_Shoulder_Military_Press": {
+   "p": [
+    "DELT_ANTERIOR",
+    "DELT_LATERAL"
+   ],
+   "s": [
+    "TRICEPS_BRACHII"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Machine_Triceps_Extension": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "PHOTOSET:One-Arm_Incline_Lateral_Raise": {
+   "p": [
+    "DELT_LATERAL"
+   ],
+   "s": [
+    "DELT_ANTERIOR",
+    "DELT_POSTERIOR"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:One-Arm_Kettlebell_Military_Press_To_The_Side": {
+   "p": [
+    "DELT_ANTERIOR",
+    "DELT_LATERAL"
+   ],
+   "s": [
+    "TRICEPS_BRACHII"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:One-Arm_Kettlebell_Para_Press": {
+   "p": [
+    "DELT_ANTERIOR",
+    "DELT_LATERAL"
+   ],
+   "s": [
+    "TRICEPS_BRACHII"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:One-Arm_Kettlebell_Push_Press": {
+   "p": [
+    "DELT_ANTERIOR",
+    "DELT_LATERAL"
+   ],
+   "s": [
+    "TRICEPS_BRACHII"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:One-Arm_Side_Laterals": {
+   "p": [
+    "DELT_LATERAL"
+   ],
+   "s": [
+    "DELT_ANTERIOR",
+    "DELT_POSTERIOR"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:One_Arm_Dumbbell_Preacher_Curl": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:One_Arm_Floor_Press": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "medium"
+  },
+  "PHOTOSET:One_Arm_Pronated_Dumbbell_Triceps_Extension": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "PHOTOSET:One_Arm_Supinated_Dumbbell_Triceps_Extension": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "PHOTOSET:Overhead_Cable_Curl": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Overhead_Triceps": {
+   "p": [
+    "TRICEPS_LONG_HEAD",
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "medium"
+  },
+  "PHOTOSET:Palms-Down_Dumbbell_Wrist_Curl_Over_A_Bench": {
+   "p": [
+    "WRIST_EXTENSORS"
+   ],
+   "s": [
+    "FINGER_EXTENSORS"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Palms-Down_Wrist_Curl_Over_A_Bench": {
+   "p": [
+    "WRIST_EXTENSORS"
+   ],
+   "s": [
+    "FINGER_EXTENSORS"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Palms-Up_Barbell_Wrist_Curl_Over_A_Bench": {
+   "p": [
+    "WRIST_FLEXORS"
+   ],
+   "s": [
+    "FINGER_FLEXORS"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Palms-Up_Dumbbell_Wrist_Curl_Over_A_Bench": {
+   "p": [
+    "WRIST_FLEXORS"
+   ],
+   "s": [
+    "FINGER_FLEXORS"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Parallel_Bar_Dip": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [
+    "DELT_ANTERIOR"
+   ],
+   "c": "medium"
+  },
+  "PHOTOSET:Peroneals-SMR": {
+   "p": [
+    "PERONEALS"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "PHOTOSET:Peroneals_Stretch": {
+   "p": [
+    "PERONEALS"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "PHOTOSET:Pin_Presses": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "medium"
+  },
+  "PHOTOSET:Plate_Pinch": {
+   "p": [
+    "FINGER_FLEXORS"
+   ],
+   "s": [
+    "WRIST_FLEXORS",
+    "WRIST_EXTENSORS"
+   ],
+   "c": "medium"
+  },
+  "PHOTOSET:Posterior_Tibialis_Stretch": {
+   "p": [
+    "TIBIALIS_POSTERIOR"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "PHOTOSET:Preacher_Curl": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Preacher_Hammer_Dumbbell_Curl": {
+   "p": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "s": [
+    "BICEPS_BRACHII"
+   ],
+   "c": "medium"
+  },
+  "PHOTOSET:Push-Ups_-_Close_Triceps_Position": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "PHOTOSET:Push_Press": {
+   "p": [
+    "DELT_ANTERIOR",
+    "DELT_LATERAL"
+   ],
+   "s": [
+    "TRICEPS_BRACHII"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Push_Press_-_Behind_the_Neck": {
+   "p": [
+    "DELT_ANTERIOR",
+    "DELT_LATERAL"
+   ],
+   "s": [
+    "TRICEPS_BRACHII"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Reverse_Barbell_Curl": {
+   "p": [
+    "BRACHIORADIALIS",
+    "BRACHIALIS"
+   ],
+   "s": [
+    "BICEPS_BRACHII"
+   ],
+   "c": "medium"
+  },
+  "PHOTOSET:Reverse_Barbell_Preacher_Curls": {
+   "p": [
+    "BRACHIORADIALIS",
+    "BRACHIALIS"
+   ],
+   "s": [
+    "BICEPS_BRACHII"
+   ],
+   "c": "medium"
+  },
+  "PHOTOSET:Reverse_Cable_Curl": {
+   "p": [
+    "BRACHIORADIALIS",
+    "BRACHIALIS"
+   ],
+   "s": [
+    "BICEPS_BRACHII"
+   ],
+   "c": "medium"
+  },
+  "PHOTOSET:Reverse_Flyes": {
+   "p": [
+    "DELT_POSTERIOR"
+   ],
+   "s": [
+    "DELT_LATERAL"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Reverse_Flyes_With_External_Rotation": {
+   "p": [
+    "ROTATOR_EXTERNAL"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "PHOTOSET:Reverse_Grip_Triceps_Pushdown": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "PHOTOSET:Reverse_Machine_Flyes": {
+   "p": [
+    "DELT_POSTERIOR"
+   ],
+   "s": [
+    "DELT_LATERAL"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Reverse_Plate_Curls": {
+   "p": [
+    "BRACHIORADIALIS",
+    "BRACHIALIS"
+   ],
+   "s": [
+    "BICEPS_BRACHII"
+   ],
+   "c": "medium"
+  },
+  "PHOTOSET:Reverse_Triceps_Bench_Press": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "medium"
+  },
+  "PHOTOSET:Rickshaw_Carry": {
+   "p": [
+    "FINGER_FLEXORS"
+   ],
+   "s": [
+    "WRIST_FLEXORS",
+    "WRIST_EXTENSORS"
+   ],
+   "c": "medium"
+  },
+  "PHOTOSET:Ring_Dips": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [
+    "DELT_ANTERIOR"
+   ],
+   "c": "medium"
+  },
+  "PHOTOSET:Rocking_Standing_Calf_Raise": {
+   "p": [
+    "GASTROCNEMIUS"
+   ],
+   "s": [
+    "SOLEUS"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Seated_Barbell_Military_Press": {
+   "p": [
+    "DELT_ANTERIOR",
+    "DELT_LATERAL"
+   ],
+   "s": [
+    "TRICEPS_BRACHII"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Seated_Bent-Over_One-Arm_Dumbbell_Triceps_Extension": {
+   "p": [
+    "DELT_POSTERIOR"
+   ],
+   "s": [
+    "DELT_LATERAL"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Seated_Bent-Over_Rear_Delt_Raise": {
+   "p": [
+    "DELT_POSTERIOR"
+   ],
+   "s": [
+    "DELT_LATERAL"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Seated_Bent-Over_Two-Arm_Dumbbell_Triceps_Extension": {
+   "p": [
+    "DELT_POSTERIOR"
+   ],
+   "s": [
+    "DELT_LATERAL"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Seated_Biceps": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS"
+   ],
+   "c": "medium"
+  },
+  "PHOTOSET:Seated_Cable_Shoulder_Press": {
+   "p": [
+    "DELT_ANTERIOR",
+    "DELT_LATERAL"
+   ],
+   "s": [
+    "TRICEPS_BRACHII"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Seated_Calf_Raise": {
+   "p": [
+    "SOLEUS"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "PHOTOSET:Seated_Calf_Stretch": {
+   "p": [
+    "GASTROCNEMIUS"
+   ],
+   "s": [
+    "SOLEUS"
+   ],
+   "c": "medium"
+  },
+  "PHOTOSET:Seated_Close-Grip_Concentration_Barbell_Curl": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Seated_Dumbbell_Curl": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Seated_Dumbbell_Inner_Biceps_Curl": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Seated_Dumbbell_Palms-Down_Wrist_Curl": {
+   "p": [
+    "WRIST_EXTENSORS"
+   ],
+   "s": [
+    "FINGER_EXTENSORS"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Seated_Dumbbell_Palms-Up_Wrist_Curl": {
+   "p": [
+    "WRIST_FLEXORS"
+   ],
+   "s": [
+    "FINGER_FLEXORS"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Seated_Dumbbell_Press": {
+   "p": [
+    "DELT_ANTERIOR",
+    "DELT_LATERAL"
+   ],
+   "s": [
+    "TRICEPS_BRACHII"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Seated_Front_Deltoid": {
+   "p": [
+    "DELT_ANTERIOR"
+   ],
+   "s": [
+    "DELT_LATERAL"
+   ],
+   "c": "medium"
+  },
+  "PHOTOSET:Seated_One-Arm_Dumbbell_Palms-Down_Wrist_Curl": {
+   "p": [
+    "WRIST_EXTENSORS"
+   ],
+   "s": [
+    "FINGER_EXTENSORS"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Seated_One-Arm_Dumbbell_Palms-Up_Wrist_Curl": {
+   "p": [
+    "WRIST_FLEXORS"
+   ],
+   "s": [
+    "FINGER_FLEXORS"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Seated_Palm-Up_Barbell_Wrist_Curl": {
+   "p": [
+    "WRIST_FLEXORS"
+   ],
+   "s": [
+    "FINGER_FLEXORS"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Seated_Palms-Down_Barbell_Wrist_Curl": {
+   "p": [
+    "WRIST_EXTENSORS"
+   ],
+   "s": [
+    "FINGER_EXTENSORS"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Seated_Side_Lateral_Raise": {
+   "p": [
+    "DELT_LATERAL"
+   ],
+   "s": [
+    "DELT_ANTERIOR",
+    "DELT_POSTERIOR"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Seated_Triceps_Press": {
+   "p": [
+    "TRICEPS_LONG_HEAD",
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "medium"
+  },
+  "PHOTOSET:Seated_Two-Arm_Palms-Up_Low-Pulley_Wrist_Curl": {
+   "p": [
+    "WRIST_FLEXORS"
+   ],
+   "s": [
+    "FINGER_FLEXORS"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:See-Saw_Press_Alternating_Side_Press": {
+   "p": [
+    "DELT_ANTERIOR",
+    "DELT_LATERAL"
+   ],
+   "s": [
+    "TRICEPS_BRACHII"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Shoulder_Press_-_With_Bands": {
+   "p": [
+    "DELT_ANTERIOR",
+    "DELT_LATERAL"
+   ],
+   "s": [
+    "TRICEPS_BRACHII"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Shoulder_Raise": {
+   "p": [
+    "DELT_ANTERIOR"
+   ],
+   "s": [
+    "DELT_LATERAL"
+   ],
+   "c": "medium"
+  },
+  "PHOTOSET:Side_Lateral_Raise": {
+   "p": [
+    "DELT_LATERAL"
+   ],
+   "s": [
+    "DELT_ANTERIOR",
+    "DELT_POSTERIOR"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Side_Laterals_to_Front_Raise": {
+   "p": [
+    "DELT_LATERAL"
+   ],
+   "s": [
+    "DELT_ANTERIOR",
+    "DELT_POSTERIOR"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Single_Dumbbell_Raise": {
+   "p": [
+    "DELT_ANTERIOR"
+   ],
+   "s": [
+    "DELT_LATERAL"
+   ],
+   "c": "medium"
+  },
+  "PHOTOSET:Sled_Overhead_Triceps_Extension": {
+   "p": [
+    "TRICEPS_LONG_HEAD",
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "medium"
+  },
+  "PHOTOSET:Sled_Reverse_Flye": {
+   "p": [
+    "DELT_POSTERIOR"
+   ],
+   "s": [
+    "DELT_LATERAL"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Smith_Incline_Shoulder_Raise": {
+   "p": [
+    "DELT_ANTERIOR"
+   ],
+   "s": [
+    "DELT_LATERAL"
+   ],
+   "c": "medium"
+  },
+  "PHOTOSET:Smith_Machine_Calf_Raise": {
+   "p": [
+    "GASTROCNEMIUS"
+   ],
+   "s": [
+    "SOLEUS"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Smith_Machine_Close-Grip_Bench_Press": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "PHOTOSET:Smith_Machine_One-Arm_Upright_Row": {
+   "p": [
+    "DELT_LATERAL"
+   ],
+   "s": [
+    "DELT_ANTERIOR"
+   ],
+   "c": "medium"
+  },
+  "PHOTOSET:Smith_Machine_Overhead_Shoulder_Press": {
+   "p": [
+    "DELT_ANTERIOR",
+    "DELT_LATERAL"
+   ],
+   "s": [
+    "TRICEPS_BRACHII"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Smith_Machine_Reverse_Calf_Raises": {
+   "p": [
+    "TIBIALIS_ANTERIOR"
+   ],
+   "s": [
+    "ANKLE_TOE_EXTENSORS"
+   ],
+   "c": "low"
+  },
+  "PHOTOSET:Speed_Band_Overhead_Triceps": {
+   "p": [
+    "TRICEPS_LONG_HEAD",
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "medium"
+  },
+  "PHOTOSET:Spider_Curl": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Standing_Alternating_Dumbbell_Press": {
+   "p": [
+    "DELT_ANTERIOR",
+    "DELT_LATERAL"
+   ],
+   "s": [
+    "TRICEPS_BRACHII"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Standing_Barbell_Calf_Raise": {
+   "p": [
+    "GASTROCNEMIUS"
+   ],
+   "s": [
+    "SOLEUS"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Standing_Barbell_Press_Behind_Neck": {
+   "p": [
+    "DELT_ANTERIOR",
+    "DELT_LATERAL"
+   ],
+   "s": [
+    "TRICEPS_BRACHII"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Standing_Bent-Over_One-Arm_Dumbbell_Triceps_Extension": {
+   "p": [
+    "TRICEPS_LONG_HEAD",
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "medium"
+  },
+  "PHOTOSET:Standing_Bent-Over_Two-Arm_Dumbbell_Triceps_Extension": {
+   "p": [
+    "TRICEPS_LONG_HEAD",
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "medium"
+  },
+  "PHOTOSET:Standing_Biceps_Cable_Curl": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Standing_Biceps_Stretch": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "medium"
+  },
+  "PHOTOSET:Standing_Bradford_Press": {
+   "p": [
+    "DELT_ANTERIOR",
+    "DELT_LATERAL"
+   ],
+   "s": [
+    "TRICEPS_BRACHII"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Standing_Calf_Raises": {
+   "p": [
+    "GASTROCNEMIUS"
+   ],
+   "s": [
+    "SOLEUS"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Standing_Concentration_Curl": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Standing_Dumbbell_Calf_Raise": {
+   "p": [
+    "GASTROCNEMIUS"
+   ],
+   "s": [
+    "SOLEUS"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Standing_Dumbbell_Press": {
+   "p": [
+    "DELT_ANTERIOR",
+    "DELT_LATERAL"
+   ],
+   "s": [
+    "TRICEPS_BRACHII"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Standing_Dumbbell_Reverse_Curl": {
+   "p": [
+    "BRACHIORADIALIS",
+    "BRACHIALIS"
+   ],
+   "s": [
+    "BICEPS_BRACHII"
+   ],
+   "c": "medium"
+  },
+  "PHOTOSET:Standing_Dumbbell_Straight-Arm_Front_Delt_Raise_Above_Head": {
+   "p": [
+    "DELT_ANTERIOR"
+   ],
+   "s": [
+    "DELT_LATERAL"
+   ],
+   "c": "medium"
+  },
+  "PHOTOSET:Standing_Dumbbell_Triceps_Extension": {
+   "p": [
+    "TRICEPS_LONG_HEAD",
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "medium"
+  },
+  "PHOTOSET:Standing_Front_Barbell_Raise_Over_Head": {
+   "p": [
+    "DELT_ANTERIOR"
+   ],
+   "s": [
+    "DELT_LATERAL"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Standing_Gastrocnemius_Calf_Stretch": {
+   "p": [
+    "GASTROCNEMIUS"
+   ],
+   "s": [
+    "SOLEUS"
+   ],
+   "c": "medium"
+  },
+  "PHOTOSET:Standing_Inner-Biceps_Curl": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Standing_Low-Pulley_Deltoid_Raise": {
+   "p": [
+    "DELT_ANTERIOR"
+   ],
+   "s": [
+    "DELT_LATERAL"
+   ],
+   "c": "medium"
+  },
+  "PHOTOSET:Standing_Low-Pulley_One-Arm_Triceps_Extension": {
+   "p": [
+    "TRICEPS_LONG_HEAD",
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "medium"
+  },
+  "PHOTOSET:Standing_Military_Press": {
+   "p": [
+    "DELT_ANTERIOR",
+    "DELT_LATERAL"
+   ],
+   "s": [
+    "TRICEPS_BRACHII"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Standing_Olympic_Plate_Hand_Squeeze": {
+   "p": [
+    "FINGER_FLEXORS"
+   ],
+   "s": [
+    "WRIST_FLEXORS",
+    "WRIST_EXTENSORS"
+   ],
+   "c": "medium"
+  },
+  "PHOTOSET:Standing_One-Arm_Cable_Curl": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Standing_One-Arm_Dumbbell_Curl_Over_Incline_Bench": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Standing_One-Arm_Dumbbell_Triceps_Extension": {
+   "p": [
+    "TRICEPS_LONG_HEAD",
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "medium"
+  },
+  "PHOTOSET:Standing_Overhead_Barbell_Triceps_Extension": {
+   "p": [
+    "TRICEPS_LONG_HEAD",
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "medium"
+  },
+  "PHOTOSET:Standing_Palm-In_One-Arm_Dumbbell_Press": {
+   "p": [
+    "DELT_ANTERIOR",
+    "DELT_LATERAL"
+   ],
+   "s": [
+    "TRICEPS_BRACHII"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Standing_Palms-In_Dumbbell_Press": {
+   "p": [
+    "DELT_ANTERIOR",
+    "DELT_LATERAL"
+   ],
+   "s": [
+    "TRICEPS_BRACHII"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Standing_Palms-Up_Barbell_Behind_The_Back_Wrist_Curl": {
+   "p": [
+    "WRIST_FLEXORS"
+   ],
+   "s": [
+    "FINGER_FLEXORS"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Standing_Soleus_And_Achilles_Stretch": {
+   "p": [
+    "SOLEUS"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "PHOTOSET:Standing_Towel_Triceps_Extension": {
+   "p": [
+    "TRICEPS_LONG_HEAD",
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "medium"
+  },
+  "PHOTOSET:Straight_Raises_on_Incline_Bench": {
+   "p": [
+    "DELT_ANTERIOR"
+   ],
+   "s": [
+    "DELT_LATERAL"
+   ],
+   "c": "medium"
+  },
+  "PHOTOSET:Tate_Press": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "medium"
+  },
+  "PHOTOSET:Tricep_Dumbbell_Kickback": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "PHOTOSET:Tricep_Side_Stretch": {
+   "p": [
+    "TRICEPS_LONG_HEAD",
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "medium"
+  },
+  "PHOTOSET:Triceps_Overhead_Extension_with_Rope": {
+   "p": [
+    "TRICEPS_LONG_HEAD",
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "medium"
+  },
+  "PHOTOSET:Triceps_Pushdown": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "PHOTOSET:Triceps_Pushdown_-_Rope_Attachment": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "PHOTOSET:Triceps_Pushdown_-_V-Bar_Attachment": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "PHOTOSET:Triceps_Stretch": {
+   "p": [
+    "TRICEPS_LONG_HEAD",
+    "TRICEPS_BRACHII"
+   ],
+   "s": [],
+   "c": "medium"
+  },
+  "PHOTOSET:Two-Arm_Dumbbell_Preacher_Curl": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Two-Arm_Kettlebell_Military_Press": {
+   "p": [
+    "DELT_ANTERIOR",
+    "DELT_LATERAL"
+   ],
+   "s": [
+    "TRICEPS_BRACHII"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Upright_Barbell_Row": {
+   "p": [
+    "DELT_LATERAL"
+   ],
+   "s": [
+    "DELT_ANTERIOR"
+   ],
+   "c": "medium"
+  },
+  "PHOTOSET:Weighted_Bench_Dip": {
+   "p": [
+    "TRICEPS_BRACHII"
+   ],
+   "s": [
+    "DELT_ANTERIOR"
+   ],
+   "c": "medium"
+  },
+  "PHOTOSET:Wide-Grip_Standing_Barbell_Curl": {
+   "p": [
+    "BICEPS_BRACHII"
+   ],
+   "s": [
+    "BRACHIALIS",
+    "BRACHIORADIALIS"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Wrist_Circles": {
+   "p": [
+    "WRIST_FLEXORS",
+    "WRIST_EXTENSORS"
+   ],
+   "s": [],
+   "c": "low"
+  },
+  "PHOTOSET:Wrist_Roller": {
+   "p": [
+    "WRIST_FLEXORS",
+    "WRIST_EXTENSORS"
+   ],
+   "s": [
+    "FINGER_FLEXORS"
+   ],
+   "c": "medium"
+  },
+  "PHOTOSET:Wrist_Rotations_with_Straight_Bar": {
+   "p": [
+    "WRIST_FLEXORS",
+    "WRIST_EXTENSORS"
+   ],
+   "s": [
+    "FINGER_FLEXORS"
+   ],
+   "c": "medium"
+  },
+  "PHOTOSET:Zottman_Curl": {
+   "p": [
+    "BICEPS_BRACHII",
+    "BRACHIORADIALIS"
+   ],
+   "s": [
+    "BRACHIALIS"
+   ],
+   "c": "medium"
+  },
+  "PHOTOSET:Zottman_Preacher_Curl": {
+   "p": [
+    "BICEPS_BRACHII",
+    "BRACHIORADIALIS"
+   ],
+   "s": [
+    "BRACHIALIS"
+   ],
+   "c": "medium"
+  }
+ }
+}

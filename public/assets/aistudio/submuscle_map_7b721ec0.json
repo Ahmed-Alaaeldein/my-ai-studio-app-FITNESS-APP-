@@ -1,0 +1,1369 @@
+{
+ "version": 1,
+ "scope": "phase12A pilot: lower leg + forearm",
+ "note": "Exercise-level muscle groups derived from exercise name, instructions and anatomy (joint action); calf-raise knee-angle rule from Kinoshita 2023 (Front Physiol 14:1272106).",
+ "groups": {
+  "TIBIALIS_ANTERIOR": {
+   "label": "Tibialis anterior",
+   "meshes": [
+    "Tibialis anterior muscle.l",
+    "Tibialis anterior muscle.r"
+   ]
+  },
+  "ANKLE_TOE_EXTENSORS": {
+   "label": "Toe extensors (leg)",
+   "meshes": [
+    "Extensor digitorum longus-tendon.l",
+    "Extensor digitorum longus-tendon.r",
+    "Extensor digitorum longus.l",
+    "Extensor digitorum longus.r",
+    "Extensor hallucis longus.l",
+    "Extensor hallucis longus.r",
+    "Fibularis tertius muscle.l",
+    "Fibularis tertius muscle.r"
+   ]
+  },
+  "GASTROCNEMIUS": {
+   "label": "Gastrocnemius",
+   "meshes": [
+    "Lateral head of gastrocnemius.l",
+    "Lateral head of gastrocnemius.r",
+    "Medial head of gastrocnemius.l",
+    "Medial head of gastrocnemius.r"
+   ]
+  },
+  "SOLEUS": {
+   "label": "Soleus",
+   "meshes": [
+    "Soleus muscle.l",
+    "Soleus muscle.r"
+   ]
+  },
+  "PERONEALS": {
+   "label": "Peroneals (fibularis)",
+   "meshes": [
+    "Fibularis brevis muscle.l",
+    "Fibularis brevis muscle.r",
+    "Fibularis longus muscle.l",
+    "Fibularis longus muscle.r"
+   ]
+  },
+  "TIBIALIS_POSTERIOR": {
+   "label": "Tibialis posterior",
+   "meshes": [
+    "Tibialis posterior muscle.l",
+    "Tibialis posterior muscle.r"
+   ]
+  },
+  "WRIST_FLEXORS": {
+   "label": "Wrist flexors",
+   "meshes": [
+    "Flexor carpi radialis.l",
+    "Flexor carpi radialis.r",
+    "Humeral head of flexor carpi ulnaris.l",
+    "Humeral head of flexor carpi ulnaris.r",
+    "Palmaris longus muscle.l",
+    "Palmaris longus muscle.r",
+    "Ulnar head of flexor carpi ulnaris.l",
+    "Ulnar head of flexor carpi ulnaris.r"
+   ]
+  },
+  "FINGER_FLEXORS": {
+   "label": "Finger flexors",
+   "meshes": [
+    "Flexor digitorum profundus.l",
+    "Flexor digitorum profundus.r",
+    "Flexor digitorum superficialis.l",
+    "Flexor digitorum superficialis.r",
+    "Flexor pollicis longus",
+    "Flexor pollicis longus.l",
+    "Radial head of flexor digitorum superficialis.l",
+    "Radial head of flexor digitorum superficialis.r"
+   ]
+  },
+  "WRIST_EXTENSORS": {
+   "label": "Wrist extensors",
+   "meshes": [
+    "Extensor carpi radialis brevis.l",
+    "Extensor carpi radialis brevis.r",
+    "Extensor carpi radialis longus.l",
+    "Extensor carpi radialis longus.r",
+    "Humeral head of extensor carpi ulnaris.l",
+    "Humeral head of extensor carpi ulnaris.r",
+    "Ulnar head of extensor carpi ulnaris.l",
+    "Ulnar head of extensor carpi ulnaris.r"
+   ]
+  },
+  "FINGER_EXTENSORS": {
+   "label": "Finger and thumb extensors",
+   "meshes": [
+    "Abductor pollicis longus.l",
+    "Abductor pollicis longus.r",
+    "Extensor digiti minimi.l",
+    "Extensor digiti minimi.r",
+    "Extensor digitorum.l",
+    "Extensor digitorum.r",
+    "Extensor indicis.l",
+    "Extensor indicis.r",
+    "Extensor pollicis brevis.l",
+    "Extensor pollicis brevis.r",
+    "Extensor pollicis longus.l",
+    "Extensor pollicis longus.r"
+   ]
+  },
+  "BRACHIORADIALIS": {
+   "label": "Brachioradialis",
+   "meshes": [
+    "Brachioradialis muscle.l",
+    "Brachioradialis muscle.r"
+   ]
+  },
+  "PRONATORS": {
+   "label": "Pronators",
+   "meshes": [
+    "Deep head of pronator teres.l",
+    "Deep head of pronator teres.r",
+    "Pronator quadratus.l",
+    "Pronator quadratus.r",
+    "Superficial head of pronator teres.l",
+    "Superficial head of pronator teres.r"
+   ]
+  },
+  "SUPINATOR": {
+   "label": "Supinator",
+   "meshes": [
+    "Supinator.l",
+    "Supinator.r"
+   ]
+  }
+ },
+ "exercises": {
+  "GIFSET:0079": {
+   "p": [
+    "WRIST_EXTENSORS"
+   ],
+   "s": [
+    "FINGER_EXTENSORS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0082": {
+   "p": [
+    "WRIST_EXTENSORS"
+   ],
+   "s": [
+    "FINGER_EXTENSORS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0088": {
+   "p": [
+    "SOLEUS"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "GIFSET:0104": {
+   "p": [
+    "WRIST_FLEXORS"
+   ],
+   "s": [
+    "FINGER_FLEXORS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0108": {
+   "p": [
+    "GASTROCNEMIUS"
+   ],
+   "s": [
+    "SOLEUS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0111": {
+   "p": [
+    "GASTROCNEMIUS"
+   ],
+   "s": [
+    "SOLEUS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0125": {
+   "p": [
+    "WRIST_FLEXORS"
+   ],
+   "s": [
+    "FINGER_FLEXORS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0126": {
+   "p": [
+    "WRIST_FLEXORS"
+   ],
+   "s": [
+    "FINGER_FLEXORS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0210": {
+   "p": [
+    "WRIST_EXTENSORS"
+   ],
+   "s": [
+    "FINGER_EXTENSORS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0224": {
+   "p": [
+    "WRIST_FLEXORS"
+   ],
+   "s": [
+    "FINGER_FLEXORS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0247": {
+   "p": [
+    "WRIST_FLEXORS"
+   ],
+   "s": [
+    "FINGER_FLEXORS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0284": {
+   "p": [
+    "GASTROCNEMIUS"
+   ],
+   "s": [
+    "SOLEUS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0347": {
+   "p": [
+    "PRONATORS"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "GIFSET:0349": {
+   "p": [
+    "SUPINATOR"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "GIFSET:0358": {
+   "p": [
+    "WRIST_EXTENSORS"
+   ],
+   "s": [
+    "FINGER_EXTENSORS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0364": {
+   "p": [
+    "WRIST_FLEXORS"
+   ],
+   "s": [
+    "FINGER_FLEXORS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0365": {
+   "p": [
+    "WRIST_FLEXORS",
+    "WRIST_EXTENSORS"
+   ],
+   "s": [],
+   "c": "medium"
+  },
+  "GIFSET:0366": {
+   "p": [
+    "WRIST_FLEXORS",
+    "WRIST_EXTENSORS"
+   ],
+   "s": [],
+   "c": "medium"
+  },
+  "GIFSET:0367": {
+   "p": [
+    "WRIST_FLEXORS"
+   ],
+   "s": [
+    "FINGER_FLEXORS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0368": {
+   "p": [
+    "WRIST_EXTENSORS"
+   ],
+   "s": [
+    "FINGER_EXTENSORS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0369": {
+   "p": [
+    "WRIST_FLEXORS"
+   ],
+   "s": [
+    "FINGER_FLEXORS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0385": {
+   "p": [
+    "WRIST_EXTENSORS"
+   ],
+   "s": [
+    "FINGER_EXTENSORS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0397": {
+   "p": [
+    "WRIST_FLEXORS",
+    "WRIST_EXTENSORS"
+   ],
+   "s": [],
+   "c": "medium"
+  },
+  "GIFSET:0400": {
+   "p": [
+    "SOLEUS"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "GIFSET:0401": {
+   "p": [
+    "WRIST_FLEXORS"
+   ],
+   "s": [
+    "FINGER_FLEXORS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0409": {
+   "p": [
+    "GASTROCNEMIUS"
+   ],
+   "s": [
+    "SOLEUS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0417": {
+   "p": [
+    "GASTROCNEMIUS"
+   ],
+   "s": [
+    "SOLEUS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0455": {
+   "p": [
+    "FINGER_FLEXORS"
+   ],
+   "s": [
+    "WRIST_FLEXORS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0594": {
+   "p": [
+    "SOLEUS"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "GIFSET:0605": {
+   "p": [
+    "GASTROCNEMIUS"
+   ],
+   "s": [
+    "SOLEUS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0721": {
+   "p": [
+    "WRIST_FLEXORS",
+    "WRIST_EXTENSORS"
+   ],
+   "s": [],
+   "c": "low"
+  },
+  "GIFSET:0727": {
+   "p": [
+    "GASTROCNEMIUS"
+   ],
+   "s": [
+    "SOLEUS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0738": {
+   "p": [
+    "GASTROCNEMIUS"
+   ],
+   "s": [
+    "SOLEUS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0742": {
+   "p": [
+    "GASTROCNEMIUS"
+   ],
+   "s": [
+    "SOLEUS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0763": {
+   "p": [
+    "TIBIALIS_ANTERIOR"
+   ],
+   "s": [
+    "ANKLE_TOE_EXTENSORS"
+   ],
+   "c": "low"
+  },
+  "GIFSET:0771": {
+   "p": [
+    "WRIST_FLEXORS"
+   ],
+   "s": [
+    "FINGER_FLEXORS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0773": {
+   "p": [
+    "GASTROCNEMIUS"
+   ],
+   "s": [
+    "SOLEUS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0833": {
+   "p": [
+    "GASTROCNEMIUS"
+   ],
+   "s": [
+    "SOLEUS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0854": {
+   "p": [
+    "FINGER_FLEXORS"
+   ],
+   "s": [
+    "WRIST_FLEXORS",
+    "WRIST_EXTENSORS"
+   ],
+   "c": "medium"
+  },
+  "GIFSET:0859": {
+   "p": [
+    "WRIST_FLEXORS",
+    "WRIST_EXTENSORS"
+   ],
+   "s": [
+    "FINGER_FLEXORS"
+   ],
+   "c": "medium"
+  },
+  "GIFSET:0994": {
+   "p": [
+    "WRIST_EXTENSORS"
+   ],
+   "s": [
+    "FINGER_EXTENSORS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:0999": {
+   "p": [
+    "GASTROCNEMIUS"
+   ],
+   "s": [
+    "SOLEUS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:1000": {
+   "p": [
+    "TIBIALIS_ANTERIOR"
+   ],
+   "s": [
+    "ANKLE_TOE_EXTENSORS"
+   ],
+   "c": "low"
+  },
+  "GIFSET:1016": {
+   "p": [
+    "WRIST_FLEXORS"
+   ],
+   "s": [
+    "FINGER_FLEXORS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:1253": {
+   "p": [
+    "GASTROCNEMIUS"
+   ],
+   "s": [
+    "SOLEUS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:1369": {
+   "p": [
+    "GASTROCNEMIUS"
+   ],
+   "s": [
+    "SOLEUS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:1370": {
+   "p": [
+    "GASTROCNEMIUS"
+   ],
+   "s": [
+    "SOLEUS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:1371": {
+   "p": [
+    "SOLEUS"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "GIFSET:1372": {
+   "p": [
+    "GASTROCNEMIUS"
+   ],
+   "s": [
+    "SOLEUS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:1373": {
+   "p": [
+    "GASTROCNEMIUS"
+   ],
+   "s": [
+    "SOLEUS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:1375": {
+   "p": [
+    "GASTROCNEMIUS"
+   ],
+   "s": [
+    "SOLEUS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:1376": {
+   "p": [
+    "GASTROCNEMIUS"
+   ],
+   "s": [
+    "SOLEUS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:1377": {
+   "p": [
+    "GASTROCNEMIUS"
+   ],
+   "s": [
+    "SOLEUS"
+   ],
+   "c": "medium"
+  },
+  "GIFSET:1378": {
+   "p": [
+    "GASTROCNEMIUS"
+   ],
+   "s": [
+    "SOLEUS"
+   ],
+   "c": "medium"
+  },
+  "GIFSET:1379": {
+   "p": [
+    "SOLEUS"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "GIFSET:1380": {
+   "p": [
+    "SOLEUS"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "GIFSET:1381": {
+   "p": [
+    "SOLEUS"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "GIFSET:1382": {
+   "p": [
+    "GASTROCNEMIUS"
+   ],
+   "s": [
+    "SOLEUS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:1383": {
+   "p": [
+    "GASTROCNEMIUS"
+   ],
+   "s": [
+    "SOLEUS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:1384": {
+   "p": [
+    "GASTROCNEMIUS"
+   ],
+   "s": [
+    "SOLEUS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:1385": {
+   "p": [
+    "SOLEUS"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "GIFSET:1386": {
+   "p": [
+    "GASTROCNEMIUS"
+   ],
+   "s": [
+    "SOLEUS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:1387": {
+   "p": [
+    "GASTROCNEMIUS"
+   ],
+   "s": [
+    "SOLEUS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:1388": {
+   "p": [
+    "PERONEALS"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "GIFSET:1389": {
+   "p": [
+    "TIBIALIS_POSTERIOR"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "GIFSET:1390": {
+   "p": [
+    "GASTROCNEMIUS"
+   ],
+   "s": [
+    "SOLEUS"
+   ],
+   "c": "medium"
+  },
+  "GIFSET:1391": {
+   "p": [
+    "GASTROCNEMIUS"
+   ],
+   "s": [
+    "SOLEUS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:1392": {
+   "p": [
+    "GASTROCNEMIUS"
+   ],
+   "s": [
+    "SOLEUS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:1393": {
+   "p": [
+    "GASTROCNEMIUS"
+   ],
+   "s": [
+    "SOLEUS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:1394": {
+   "p": [
+    "TIBIALIS_ANTERIOR"
+   ],
+   "s": [
+    "ANKLE_TOE_EXTENSORS"
+   ],
+   "c": "low"
+  },
+  "GIFSET:1395": {
+   "p": [
+    "SOLEUS"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "GIFSET:1396": {
+   "p": [
+    "TIBIALIS_ANTERIOR"
+   ],
+   "s": [
+    "ANKLE_TOE_EXTENSORS"
+   ],
+   "c": "medium"
+  },
+  "GIFSET:1397": {
+   "p": [
+    "GASTROCNEMIUS"
+   ],
+   "s": [
+    "SOLEUS"
+   ],
+   "c": "medium"
+  },
+  "GIFSET:1398": {
+   "p": [
+    "GASTROCNEMIUS"
+   ],
+   "s": [
+    "SOLEUS"
+   ],
+   "c": "medium"
+  },
+  "GIFSET:1407": {
+   "p": [
+    "GASTROCNEMIUS"
+   ],
+   "s": [
+    "SOLEUS"
+   ],
+   "c": "medium"
+  },
+  "GIFSET:1411": {
+   "p": [
+    "WRIST_EXTENSORS"
+   ],
+   "s": [
+    "FINGER_EXTENSORS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:1412": {
+   "p": [
+    "WRIST_FLEXORS"
+   ],
+   "s": [
+    "FINGER_FLEXORS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:1415": {
+   "p": [
+    "WRIST_FLEXORS",
+    "WRIST_EXTENSORS"
+   ],
+   "s": [],
+   "c": "medium"
+  },
+  "GIFSET:1426": {
+   "p": [
+    "WRIST_FLEXORS"
+   ],
+   "s": [
+    "FINGER_FLEXORS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:1428": {
+   "p": [
+    "WRIST_FLEXORS",
+    "WRIST_EXTENSORS"
+   ],
+   "s": [],
+   "c": "low"
+  },
+  "GIFSET:1437": {
+   "p": [
+    "FINGER_FLEXORS"
+   ],
+   "s": [
+    "WRIST_FLEXORS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:1441": {
+   "p": [
+    "WRIST_EXTENSORS"
+   ],
+   "s": [
+    "FINGER_EXTENSORS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:1490": {
+   "p": [
+    "GASTROCNEMIUS"
+   ],
+   "s": [
+    "SOLEUS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:1708": {
+   "p": [
+    "GASTROCNEMIUS"
+   ],
+   "s": [
+    "SOLEUS"
+   ],
+   "c": "medium"
+  },
+  "GIFSET:2133": {
+   "p": [
+    "FINGER_FLEXORS"
+   ],
+   "s": [
+    "WRIST_FLEXORS",
+    "WRIST_EXTENSORS"
+   ],
+   "c": "medium"
+  },
+  "GIFSET:2288": {
+   "p": [
+    "FINGER_FLEXORS"
+   ],
+   "s": [
+    "WRIST_FLEXORS",
+    "WRIST_EXTENSORS"
+   ],
+   "c": "medium"
+  },
+  "GIFSET:2289": {
+   "p": [
+    "GASTROCNEMIUS"
+   ],
+   "s": [
+    "SOLEUS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:2315": {
+   "p": [
+    "GASTROCNEMIUS"
+   ],
+   "s": [
+    "SOLEUS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:2334": {
+   "p": [
+    "GASTROCNEMIUS"
+   ],
+   "s": [
+    "SOLEUS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:2335": {
+   "p": [
+    "SOLEUS"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "GIFSET:2705": {
+   "p": [
+    "PRONATORS"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "GIFSET:2706": {
+   "p": [
+    "SUPINATOR"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "GIFSET:3240": {
+   "p": [
+    "GASTROCNEMIUS"
+   ],
+   "s": [
+    "SOLEUS"
+   ],
+   "c": "high"
+  },
+  "GIFSET:3241": {
+   "p": [
+    "GASTROCNEMIUS"
+   ],
+   "s": [
+    "SOLEUS"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Anterior_Tibialis-SMR": {
+   "p": [
+    "TIBIALIS_ANTERIOR"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "PHOTOSET:Barbell_Seated_Calf_Raise": {
+   "p": [
+    "SOLEUS"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "PHOTOSET:Cable_Wrist_Curl": {
+   "p": [
+    "WRIST_FLEXORS"
+   ],
+   "s": [
+    "FINGER_FLEXORS"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Calf_Press": {
+   "p": [
+    "GASTROCNEMIUS"
+   ],
+   "s": [
+    "SOLEUS"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Calf_Press_On_The_Leg_Press_Machine": {
+   "p": [
+    "GASTROCNEMIUS"
+   ],
+   "s": [
+    "SOLEUS"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Calf_Raise_On_A_Dumbbell": {
+   "p": [
+    "GASTROCNEMIUS"
+   ],
+   "s": [
+    "SOLEUS"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Calf_Raises_-_With_Bands": {
+   "p": [
+    "GASTROCNEMIUS"
+   ],
+   "s": [
+    "SOLEUS"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Calf_Stretch_Elbows_Against_Wall": {
+   "p": [
+    "GASTROCNEMIUS"
+   ],
+   "s": [
+    "SOLEUS"
+   ],
+   "c": "medium"
+  },
+  "PHOTOSET:Calf_Stretch_Hands_Against_Wall": {
+   "p": [
+    "GASTROCNEMIUS"
+   ],
+   "s": [
+    "SOLEUS"
+   ],
+   "c": "medium"
+  },
+  "PHOTOSET:Calves-SMR": {
+   "p": [
+    "GASTROCNEMIUS",
+    "SOLEUS"
+   ],
+   "s": [],
+   "c": "medium"
+  },
+  "PHOTOSET:Donkey_Calf_Raises": {
+   "p": [
+    "GASTROCNEMIUS"
+   ],
+   "s": [
+    "SOLEUS"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Dumbbell_Lying_Pronation": {
+   "p": [
+    "PRONATORS"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "PHOTOSET:Dumbbell_Lying_Supination": {
+   "p": [
+    "SUPINATOR"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "PHOTOSET:Dumbbell_Seated_One-Leg_Calf_Raise": {
+   "p": [
+    "SOLEUS"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "PHOTOSET:Farmers_Walk": {
+   "p": [
+    "FINGER_FLEXORS"
+   ],
+   "s": [
+    "WRIST_FLEXORS",
+    "WRIST_EXTENSORS"
+   ],
+   "c": "medium"
+  },
+  "PHOTOSET:Finger_Curls": {
+   "p": [
+    "FINGER_FLEXORS"
+   ],
+   "s": [
+    "WRIST_FLEXORS"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Kneeling_Forearm_Stretch": {
+   "p": [
+    "WRIST_FLEXORS",
+    "WRIST_EXTENSORS"
+   ],
+   "s": [],
+   "c": "low"
+  },
+  "PHOTOSET:Palms-Down_Dumbbell_Wrist_Curl_Over_A_Bench": {
+   "p": [
+    "WRIST_EXTENSORS"
+   ],
+   "s": [
+    "FINGER_EXTENSORS"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Palms-Down_Wrist_Curl_Over_A_Bench": {
+   "p": [
+    "WRIST_EXTENSORS"
+   ],
+   "s": [
+    "FINGER_EXTENSORS"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Palms-Up_Barbell_Wrist_Curl_Over_A_Bench": {
+   "p": [
+    "WRIST_FLEXORS"
+   ],
+   "s": [
+    "FINGER_FLEXORS"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Palms-Up_Dumbbell_Wrist_Curl_Over_A_Bench": {
+   "p": [
+    "WRIST_FLEXORS"
+   ],
+   "s": [
+    "FINGER_FLEXORS"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Peroneals-SMR": {
+   "p": [
+    "PERONEALS"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "PHOTOSET:Peroneals_Stretch": {
+   "p": [
+    "PERONEALS"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "PHOTOSET:Plate_Pinch": {
+   "p": [
+    "FINGER_FLEXORS"
+   ],
+   "s": [
+    "WRIST_FLEXORS",
+    "WRIST_EXTENSORS"
+   ],
+   "c": "medium"
+  },
+  "PHOTOSET:Posterior_Tibialis_Stretch": {
+   "p": [
+    "TIBIALIS_POSTERIOR"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "PHOTOSET:Rickshaw_Carry": {
+   "p": [
+    "FINGER_FLEXORS"
+   ],
+   "s": [
+    "WRIST_FLEXORS",
+    "WRIST_EXTENSORS"
+   ],
+   "c": "medium"
+  },
+  "PHOTOSET:Rocking_Standing_Calf_Raise": {
+   "p": [
+    "GASTROCNEMIUS"
+   ],
+   "s": [
+    "SOLEUS"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Seated_Calf_Raise": {
+   "p": [
+    "SOLEUS"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "PHOTOSET:Seated_Calf_Stretch": {
+   "p": [
+    "GASTROCNEMIUS"
+   ],
+   "s": [
+    "SOLEUS"
+   ],
+   "c": "medium"
+  },
+  "PHOTOSET:Seated_Dumbbell_Palms-Down_Wrist_Curl": {
+   "p": [
+    "WRIST_EXTENSORS"
+   ],
+   "s": [
+    "FINGER_EXTENSORS"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Seated_Dumbbell_Palms-Up_Wrist_Curl": {
+   "p": [
+    "WRIST_FLEXORS"
+   ],
+   "s": [
+    "FINGER_FLEXORS"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Seated_One-Arm_Dumbbell_Palms-Down_Wrist_Curl": {
+   "p": [
+    "WRIST_EXTENSORS"
+   ],
+   "s": [
+    "FINGER_EXTENSORS"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Seated_One-Arm_Dumbbell_Palms-Up_Wrist_Curl": {
+   "p": [
+    "WRIST_FLEXORS"
+   ],
+   "s": [
+    "FINGER_FLEXORS"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Seated_Palm-Up_Barbell_Wrist_Curl": {
+   "p": [
+    "WRIST_FLEXORS"
+   ],
+   "s": [
+    "FINGER_FLEXORS"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Seated_Palms-Down_Barbell_Wrist_Curl": {
+   "p": [
+    "WRIST_EXTENSORS"
+   ],
+   "s": [
+    "FINGER_EXTENSORS"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Seated_Two-Arm_Palms-Up_Low-Pulley_Wrist_Curl": {
+   "p": [
+    "WRIST_FLEXORS"
+   ],
+   "s": [
+    "FINGER_FLEXORS"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Smith_Machine_Calf_Raise": {
+   "p": [
+    "GASTROCNEMIUS"
+   ],
+   "s": [
+    "SOLEUS"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Smith_Machine_Reverse_Calf_Raises": {
+   "p": [
+    "TIBIALIS_ANTERIOR"
+   ],
+   "s": [
+    "ANKLE_TOE_EXTENSORS"
+   ],
+   "c": "low"
+  },
+  "PHOTOSET:Standing_Barbell_Calf_Raise": {
+   "p": [
+    "GASTROCNEMIUS"
+   ],
+   "s": [
+    "SOLEUS"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Standing_Calf_Raises": {
+   "p": [
+    "GASTROCNEMIUS"
+   ],
+   "s": [
+    "SOLEUS"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Standing_Dumbbell_Calf_Raise": {
+   "p": [
+    "GASTROCNEMIUS"
+   ],
+   "s": [
+    "SOLEUS"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Standing_Gastrocnemius_Calf_Stretch": {
+   "p": [
+    "GASTROCNEMIUS"
+   ],
+   "s": [
+    "SOLEUS"
+   ],
+   "c": "medium"
+  },
+  "PHOTOSET:Standing_Olympic_Plate_Hand_Squeeze": {
+   "p": [
+    "FINGER_FLEXORS"
+   ],
+   "s": [
+    "WRIST_FLEXORS",
+    "WRIST_EXTENSORS"
+   ],
+   "c": "medium"
+  },
+  "PHOTOSET:Standing_Palms-Up_Barbell_Behind_The_Back_Wrist_Curl": {
+   "p": [
+    "WRIST_FLEXORS"
+   ],
+   "s": [
+    "FINGER_FLEXORS"
+   ],
+   "c": "high"
+  },
+  "PHOTOSET:Standing_Soleus_And_Achilles_Stretch": {
+   "p": [
+    "SOLEUS"
+   ],
+   "s": [],
+   "c": "high"
+  },
+  "PHOTOSET:Wrist_Circles": {
+   "p": [
+    "WRIST_FLEXORS",
+    "WRIST_EXTENSORS"
+   ],
+   "s": [],
+   "c": "low"
+  },
+  "PHOTOSET:Wrist_Roller": {
+   "p": [
+    "WRIST_FLEXORS",
+    "WRIST_EXTENSORS"
+   ],
+   "s": [
+    "FINGER_FLEXORS"
+   ],
+   "c": "medium"
+  },
+  "PHOTOSET:Wrist_Rotations_with_Straight_Bar": {
+   "p": [
+    "WRIST_FLEXORS",
+    "WRIST_EXTENSORS"
+   ],
+   "s": [
+    "FINGER_FLEXORS"
+   ],
+   "c": "medium"
+  }
+ }
+}

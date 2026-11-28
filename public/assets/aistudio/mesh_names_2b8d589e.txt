@@ -1,0 +1,476 @@
+(Abdominal part of pectoralis major muscle).l
+(Abdominal part of pectoralis major muscle).r
+(Adductor minimus).l
+(Adductor minimus).r
+(Opponens digiti minimi muscle of foot).l
+(Opponens digiti minimi muscle of foot).r
+Abductor digiti minimi of foot.l
+Abductor digiti minimi of foot.r
+Abductor digiti minimi of hand.l
+Abductor digiti minimi of hand.r
+Abductor hallucis.l
+Abductor hallucis.r
+Abductor pollicis brevis.l
+Abductor pollicis brevis.r
+Abductor pollicis longus.l
+Abductor pollicis longus.r
+Acromial part of deltoid muscle.l
+Acromial part of deltoid muscle.r
+Adductor brevis.l
+Adductor brevis.r
+Adductor longus.l
+Adductor longus.r
+Adductor magnus.l
+Adductor magnus.r
+Anconeus muscle.l
+Anconeus muscle.r
+Anterior belly of digastric muscle.l
+Anterior belly of digastric muscle.r
+Ary-epiglottic part of oblique arytenoid muscle.l
+Ary-epiglottic part of oblique arytenoid muscle.r
+Ascending part of trapezius muscle.l
+Ascending part of trapezius muscle.r
+Brachialis muscle.l
+Brachialis muscle.r
+Brachioradialis muscle.l
+Brachioradialis muscle.r
+Bucinator.l
+Bucinator.r
+Calcaneal tendon.l
+Calcaneal tendon.r
+Clavicular head of pectoralis major muscle.l
+Clavicular head of pectoralis major muscle.r
+Clavicular part of deltoid muscle.l
+Clavicular part of deltoid muscle.r
+Coccygeus muscle.l
+Coccygeus muscle.r
+Common tendinous ring.l
+Common tendinous ring.r
+Coracobrachialis muscle.l
+Coracobrachialis muscle.r
+Corrugator supercilii.l
+Corrugator supercilii.r
+Deep head of flexor pollicis brevis.l
+Deep head of flexor pollicis brevis.r
+Deep head of pronator teres.l
+Deep head of pronator teres.r
+Deep part of masseter.l
+Deep part of masseter.r
+Depressor anguli oris.l
+Depressor anguli oris.r
+Depressor labii inferioris.l
+Depressor labii inferioris.r
+Depressor septi nasi.l
+Depressor septi nasi.r
+Descending part of trapezius muscle.l
+Descending part of trapezius muscle.r
+Diaphragm
+Dorsal interossei muscles of foot.l
+Dorsal interossei muscles of foot.r
+Dorsal interossei muscles of hand.l
+Dorsal interossei muscles of hand.r
+Dorsal parts of lateral intertransversarii lumborum muscles.l
+Dorsal parts of lateral intertransversarii lumborum muscles.r
+Epicranial aponeurosis.l
+Epicranial aponeurosis.r
+Extensor carpi radialis brevis.l
+Extensor carpi radialis brevis.r
+Extensor carpi radialis longus.l
+Extensor carpi radialis longus.r
+Extensor digiti minimi.l
+Extensor digiti minimi.r
+Extensor digitorum brevis.l
+Extensor digitorum brevis.r
+Extensor digitorum longus-tendon.l
+Extensor digitorum longus-tendon.r
+Extensor digitorum longus.l
+Extensor digitorum longus.r
+Extensor digitorum.l
+Extensor digitorum.r
+Extensor hallucis brevis.l
+Extensor hallucis brevis.r
+Extensor hallucis longus.l
+Extensor hallucis longus.r
+Extensor indicis.l
+Extensor indicis.r
+Extensor pollicis brevis.l
+Extensor pollicis brevis.r
+Extensor pollicis longus.l
+Extensor pollicis longus.r
+External abdominal oblique muscle.l
+External abdominal oblique muscle.r
+External anal sphincter.l
+External anal sphincter.r
+External intercostal muscles.l
+External intercostal muscles.r
+External part of thyro-arytenoid muscle.l
+External part of thyro-arytenoid muscle.r
+Fibularis brevis muscle.l
+Fibularis brevis muscle.r
+Fibularis longus muscle.l
+Fibularis longus muscle.r
+Fibularis tertius muscle.l
+Fibularis tertius muscle.r
+Flexor carpi radialis.l
+Flexor carpi radialis.r
+Flexor digiti minimi of foot.l
+Flexor digiti minimi of foot.r
+Flexor digiti minimi of hand.l
+Flexor digiti minimi of hand.r
+Flexor digitorum brevis.l
+Flexor digitorum brevis.r
+Flexor digitorum longus.l
+Flexor digitorum longus.r
+Flexor digitorum profundus.l
+Flexor digitorum profundus.r
+Flexor digitorum superficialis.l
+Flexor digitorum superficialis.r
+Flexor hallucis longus
+Flexor hallucis longus.r
+Flexor pollicis longus
+Flexor pollicis longus.l
+Frontalis muscle.l
+Frontalis muscle.r
+Genioglossus muscle.l
+Genioglossus muscle.r
+Geniohyoid muscle.l
+Geniohyoid muscle.r
+Gluteus maximus muscle.l
+Gluteus maximus muscle.r
+Gluteus medius muscle.l
+Gluteus medius muscle.r
+Gluteus minimus muscle.l
+Gluteus minimus muscle.r
+Gracilis muscle.l
+Gracilis muscle.r
+Humeral head of extensor carpi ulnaris.l
+Humeral head of extensor carpi ulnaris.r
+Humeral head of flexor carpi ulnaris.l
+Humeral head of flexor carpi ulnaris.r
+Hyoglossus muscle.l
+Hyoglossus muscle.r
+Iliacus muscle.l
+Iliacus muscle.r
+Iliococcygeus muscle.l
+Iliococcygeus muscle.r
+Iliocostalis colli muscle
+Iliocostalis colli muscle.r
+Iliocostalis lumborum muscle.l
+Iliocostalis lumborum muscle.r
+Iliocostalis thoracis muscle.l
+Iliocostalis thoracis muscle.r
+Iliotibial tract.l
+Iliotibial tract.r
+Inferior gemellus muscle.l
+Inferior gemellus muscle.r
+Inferior head of lateral pterygoid muscle.l
+Inferior head of lateral pterygoid muscle.r
+Inferior oblique muscle.l
+Inferior oblique muscle.r
+Inferior pharyngeal constrictor.l
+Inferior pharyngeal constrictor.r
+Inferior rectus muscle.l
+Inferior rectus muscle.r
+Infraspinatus muscle.l
+Infraspinatus muscle.r
+Innermost intercostal muscles.l
+Innermost intercostal muscles.r
+Internal abdominal oblique muscle.l
+Internal abdominal oblique muscle.r
+Internal intercostal muscles.l
+Internal intercostal muscles.r
+Interspinales colli muscles.l
+Interspinales colli muscles.r
+Interspinales lumborum muscles.l
+Interspinales lumborum muscles.r
+Interspinales thoracis muscles.l
+Interspinales thoracis muscles.r
+Lateral crico-arytenoid muscle.l
+Lateral crico-arytenoid muscle.r
+Lateral head of flexor hallucis brevis.l
+Lateral head of flexor hallucis brevis.r
+Lateral head of gastrocnemius.l
+Lateral head of gastrocnemius.r
+Lateral head of triceps brachii.l
+Lateral head of triceps brachii.r
+Lateral rectus muscle.l
+Lateral rectus muscle.r
+Latissimus dorsi muscle.l
+Latissimus dorsi muscle.r
+Levator anguli oris.l
+Levator anguli oris.r
+Levator labii superioris.l
+Levator labii superioris.r
+Levator nasolabialis.l
+Levator nasolabialis.r
+Levator palpebrae superioris.l
+Levator palpebrae superioris.r
+Levator scapulae.l
+Levator scapulae.r
+Levatores breves costarum.l
+Levatores breves costarum.r
+Levatores longi costarum.l
+Levatores longi costarum.r
+Long head of biceps brachii.l
+Long head of biceps brachii.r
+Long head of biceps femoris.l
+Long head of biceps femoris.r
+Long head of triceps brachii.l
+Long head of triceps brachii.r
+Longissimus capitis muscle.l
+Longissimus capitis muscle.r
+Longissimus colli muscle.l
+Longissimus colli muscle.r
+Longissimus thoracis muscle.l
+Longissimus thoracis muscle.r
+Longus capitis muscle.l
+Longus capitis muscle.r
+Longus cervicis muscle.l
+Longus cervicis muscle.r
+Lumbrical muscles of foot.l
+Lumbrical muscles of foot.r
+Lumbrical muscles of hand.l
+Lumbrical muscles of hand.r
+Medial head of flexor hallucis brevis.l
+Medial head of flexor hallucis brevis.r
+Medial head of gastrocnemius.l
+Medial head of gastrocnemius.r
+Medial head of triceps brachii.l
+Medial head of triceps brachii.r
+Medial pterygoid muscle.l
+Medial pterygoid muscle.r
+Medial rectus muscle.l
+Medial rectus muscle.r
+Mentalis muscle.l
+Mentalis muscle.r
+Middle pharyngeal constrictor.l
+Middle pharyngeal constrictor.r
+Multifidus colli muscle.l
+Multifidus colli muscle.r
+Multifidus lumborum muscle.l
+Multifidus lumborum muscle.r
+Multifidus thoracis muscle.l
+Multifidus thoracis muscle.r
+Mylohyoid muscle.l
+Mylohyoid muscle.r
+Nasalis muscle.l
+Nasalis muscle.r
+Oblique head of adductor hallucis.l
+Oblique head of adductor hallucis.r
+Oblique head of adductor pollicis.l
+Oblique head of adductor pollicis.r
+Oblique part of cricothyroid muscle.l
+Oblique part of cricothyroid muscle.r
+Obliquus inferior capitis muscle.l
+Obliquus inferior capitis muscle.r
+Obliquus superior capitis muscle.l
+Obliquus superior capitis muscle.r
+Obturator externus.l
+Obturator externus.r
+Obturator internus.l
+Obturator internus.r
+Occipitalis muscle.l
+Occipitalis muscle.r
+Omohyoid muscle.l
+Omohyoid muscle.r
+Opponens digiti minimi muscle of hand.l
+Opponens digiti minimi muscle of hand.r
+Opponens pollicis muscle.l
+Opponens pollicis muscle.r
+Orbicularis oris muscle.l
+Orbicularis oris muscle.r
+Orbital part of orbicularis oculi.l
+Orbital part of orbicularis oculi.r
+Palatopharyngeus muscle.l
+Palatopharyngeus muscle.r
+Palmar interossei muscles.l
+Palmar interossei muscles.r
+Palmaris longus muscle.l
+Palmaris longus muscle.r
+Palpebral part of orbicularis oculi.l
+Palpebral part of orbicularis oculi.r
+Pectineus muscle.l
+Pectineus muscle.r
+Pectoralis minor muscle.l
+Pectoralis minor muscle.r
+Piriformis muscle.l
+Piriformis muscle.r
+Plantar interossei muscles.l
+Plantar interossei muscles.r
+Plantaris muscle.l
+Plantaris muscle.r
+Platysma.l
+Platysma.r
+Popliteus muscle.l
+Popliteus muscle.r
+Posterior belly of digastric muscle.l
+Posterior belly of digastric muscle.r
+Posterior crico-arytenoid muscle.l
+Posterior crico-arytenoid muscle.r
+Procerus muscle.l
+Procerus muscle.r
+Pronator quadratus.l
+Pronator quadratus.r
+Psoas major.l
+Psoas major.r
+Pubo-analis muscle.l
+Pubo-analis muscle.r
+Pubococcygeus muscle.l
+Pubococcygeus muscle.r
+Pyramidalis muscle.l
+Pyramidalis muscle.r
+Quadratus femoris muscle.l
+Quadratus femoris muscle.r
+Quadratus lumborum muscle.l
+Quadratus lumborum muscle.r
+Quadratus plantae muscle.l
+Quadratus plantae muscle.r
+Radial head of flexor digitorum superficialis.l
+Radial head of flexor digitorum superficialis.r
+Rectus abdominis muscle.l
+Rectus abdominis muscle.r
+Rectus anterior capitis muscle.l
+Rectus anterior capitis muscle.r
+Rectus femoris muscle.l
+Rectus femoris muscle.r
+Rectus lateralis capitis muscle.l
+Rectus lateralis capitis muscle.r
+Rectus posterior major capitis muscle.l
+Rectus posterior major capitis muscle.r
+Rectus posterior minor capitis muscle.l
+Rectus posterior minor capitis muscle.r
+Rhomboid major muscle.l
+Rhomboid major muscle.r
+Rhomboid minor muscle.l
+Rhomboid minor muscle.r
+Risorius muscle.l
+Risorius muscle.r
+Rotatores.l
+Rotatores.r
+Sartorius muscle.l
+Sartorius muscle.r
+Scalenus anterior muscle.l
+Scalenus anterior muscle.r
+Scalenus medius muscle.l
+Scalenus medius muscle.r
+Scalenus posterior muscle.l
+Scalenus posterior muscle.r
+Scapular spinal part of deltoid muscle.l
+Scapular spinal part of deltoid muscle.r
+Semimembranosus muscle.l
+Semimembranosus muscle.r
+Semispinalis colli muscle.l
+Semispinalis colli muscle.r
+Semispinalis thoracis muscle.l
+Semispinalis thoracis muscle.r
+Semitendinosus muscle.l
+Semitendinosus muscle.r
+Serratus anterior muscle.l
+Serratus anterior muscle.r
+Serratus posterior inferior muscle.l
+Serratus posterior inferior muscle.r
+Serratus posterior superior muscle.l
+Serratus posterior superior muscle.r
+Short head of biceps brachii.l
+Short head of biceps brachii.r
+Short head of biceps femoris.l
+Short head of biceps femoris.r
+Soleus muscle.l
+Soleus muscle.r
+Spinalis capitis muscle.l
+Spinalis capitis muscle.r
+Spinalis colli muscle.l
+Spinalis colli muscle.r
+Spinalis thoracis muscle.l
+Spinalis thoracis muscle.r
+Splenius capitis muscle.l
+Splenius capitis muscle.r
+Splenius colli muscle.l
+Splenius colli muscle.r
+Sternocleidomastoid muscle.l
+Sternocleidomastoid muscle.r
+Sternocostal head of pectoralis major muscle.l
+Sternocostal head of pectoralis major muscle.r
+Sternohyoid muscle.l
+Sternohyoid muscle.r
+Sternothyroid muscle.l
+Sternothyroid muscle.r
+Straight part of cricothyroid muscle.l
+Straight part of cricothyroid muscle.r
+Stylohyoid muscle.l
+Stylohyoid muscle.r
+Stylopharyngeus muscle.l
+Stylopharyngeus muscle.r
+Subclavius muscle.l
+Subclavius muscle.r
+Subscapularis muscle.l
+Subscapularis muscle.r
+Superficial head of flexor pollicis brevis.l
+Superficial head of flexor pollicis brevis.r
+Superficial head of pronator teres.l
+Superficial head of pronator teres.r
+Superficial part of masseter.l
+Superficial part of masseter.r
+Superior gemellus muscle.l
+Superior gemellus muscle.r
+Superior head of lateral pterygoid muscle.l
+Superior head of lateral pterygoid muscle.r
+Superior oblique muscle.l
+Superior oblique muscle.r
+Superior pharyngeal constrictor.l
+Superior pharyngeal constrictor.r
+Superior rectus muscle.l
+Superior rectus muscle.r
+Supinator.l
+Supinator.r
+Supraspinatus muscle.l
+Supraspinatus muscle.r
+Temporalis muscle.l
+Temporalis muscle.r
+Temporoparietalis muscle.l
+Temporoparietalis muscle.r
+Tendinous arch of levator ani.l
+Tendinous arch of levator ani.r
+Tensor fasciae latae.l
+Tensor fasciae latae.r
+Teres major muscle.l
+Teres major muscle.r
+Teres minor muscle.l
+Teres minor muscle.r
+Thyro-epiglottic part of thyro-arytenoid muscle.l
+Thyro-epiglottic part of thyro-arytenoid muscle.r
+Thyrohyoid muscle.l
+Thyrohyoid muscle.r
+Tibialis anterior muscle.l
+Tibialis anterior muscle.r
+Tibialis posterior muscle.l
+Tibialis posterior muscle.r
+Transverse arytenoid muscle
+Transverse head of adductor hallucis.l
+Transverse head of adductor hallucis.r
+Transverse head of adductor pollicis.l
+Transverse head of adductor pollicis.r
+Transverse part of trapezius muscle.l
+Transverse part of trapezius muscle.r
+Transversus abdominis muscle.l
+Transversus abdominis muscle.r
+Transversus thoracis muscle.l
+Transversus thoracis muscle.r
+Trochlea of superior oblique muscle.l
+Trochlea of superior oblique muscle.r
+Ulnar head of extensor carpi ulnaris.l
+Ulnar head of extensor carpi ulnaris.r
+Ulnar head of flexor carpi ulnaris.l
+Ulnar head of flexor carpi ulnaris.r
+Vastus intermedius muscle.l
+Vastus intermedius muscle.r
+Vastus lateralis muscle.l
+Vastus lateralis muscle.r
+Vastus medialis muscle.l
+Vastus medialis muscle.r
+Ventral parts of lateral intertransversarii lumborum muscles.l
+Ventral parts of lateral intertransversarii lumborum muscles.r
+Zygomaticus major muscle.l
+Zygomaticus major muscle.r
+Zygomaticus minor muscle.l
+Zygomaticus minor muscle.r

@@ -1,0 +1,8 @@
+{
+  "name": "Workout & Fitness",
+  "description": "An offline-first Android fitness application built with Kotlin, Jetpack Compose, Material 3, and Room.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

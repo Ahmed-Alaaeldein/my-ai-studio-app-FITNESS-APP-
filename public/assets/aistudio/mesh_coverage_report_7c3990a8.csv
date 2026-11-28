@@ -1,0 +1,477 @@
+mesh,region,in_detailed_map,groups
+(Abdominal part of pectoralis major muscle).l,CHEST,yes,PEC_STERNAL
+(Abdominal part of pectoralis major muscle).r,CHEST,yes,PEC_STERNAL
+(Adductor minimus).l,ADDUCTORS,yes,ADDUCTORS_GROUP
+(Adductor minimus).r,ADDUCTORS,yes,ADDUCTORS_GROUP
+(Opponens digiti minimi muscle of foot).l,,no,
+(Opponens digiti minimi muscle of foot).r,,no,
+Abductor digiti minimi of foot.l,,no,
+Abductor digiti minimi of foot.r,,no,
+Abductor digiti minimi of hand.l,,no,
+Abductor digiti minimi of hand.r,,no,
+Abductor hallucis.l,,no,
+Abductor hallucis.r,,no,
+Abductor pollicis brevis.l,,no,
+Abductor pollicis brevis.r,,no,
+Abductor pollicis longus.l,FOREARM,yes,FINGER_EXTENSORS
+Abductor pollicis longus.r,FOREARM,yes,FINGER_EXTENSORS
+Acromial part of deltoid muscle.l,DELTOIDS,yes,DELT_LATERAL
+Acromial part of deltoid muscle.r,DELTOIDS,yes,DELT_LATERAL
+Adductor brevis.l,ADDUCTORS,yes,ADDUCTORS_GROUP
+Adductor brevis.r,ADDUCTORS,yes,ADDUCTORS_GROUP
+Adductor longus.l,ADDUCTORS,yes,ADDUCTORS_GROUP
+Adductor longus.r,ADDUCTORS,yes,ADDUCTORS_GROUP
+Adductor magnus.l,ADDUCTORS,yes,ADDUCTORS_GROUP
+Adductor magnus.r,ADDUCTORS,yes,ADDUCTORS_GROUP
+Anconeus muscle.l,TRICEPS,no,
+Anconeus muscle.r,TRICEPS,no,
+Anterior belly of digastric muscle.l,NECK,no,
+Anterior belly of digastric muscle.r,NECK,no,
+Ary-epiglottic part of oblique arytenoid muscle.l,,no,
+Ary-epiglottic part of oblique arytenoid muscle.r,,no,
+Ascending part of trapezius muscle.l,TRAPEZIUS,yes,TRAP_LOWER
+Ascending part of trapezius muscle.r,TRAPEZIUS,yes,TRAP_LOWER
+Brachialis muscle.l,BICEPS,yes,BRACHIALIS
+Brachialis muscle.r,BICEPS,yes,BRACHIALIS
+Brachioradialis muscle.l,FOREARM,yes,BRACHIORADIALIS
+Brachioradialis muscle.r,FOREARM,yes,BRACHIORADIALIS
+Bucinator.l,,no,
+Bucinator.r,,no,
+Calcaneal tendon.l,CALVES,no,
+Calcaneal tendon.r,CALVES,no,
+Clavicular head of pectoralis major muscle.l,CHEST,yes,PEC_CLAVICULAR
+Clavicular head of pectoralis major muscle.r,CHEST,yes,PEC_CLAVICULAR
+Clavicular part of deltoid muscle.l,DELTOIDS,yes,DELT_ANTERIOR
+Clavicular part of deltoid muscle.r,DELTOIDS,yes,DELT_ANTERIOR
+Coccygeus muscle.l,,no,
+Coccygeus muscle.r,,no,
+Common tendinous ring.l,,no,
+Common tendinous ring.r,,no,
+Coracobrachialis muscle.l,BICEPS,no,
+Coracobrachialis muscle.r,BICEPS,no,
+Corrugator supercilii.l,,no,
+Corrugator supercilii.r,,no,
+Deep head of flexor pollicis brevis.l,,no,
+Deep head of flexor pollicis brevis.r,,no,
+Deep head of pronator teres.l,FOREARM,yes,PRONATORS
+Deep head of pronator teres.r,FOREARM,yes,PRONATORS
+Deep part of masseter.l,,no,
+Deep part of masseter.r,,no,
+Depressor anguli oris.l,,no,
+Depressor anguli oris.r,,no,
+Depressor labii inferioris.l,,no,
+Depressor labii inferioris.r,,no,
+Depressor septi nasi.l,,no,
+Depressor septi nasi.r,,no,
+Descending part of trapezius muscle.l,TRAPEZIUS,yes,TRAP_UPPER
+Descending part of trapezius muscle.r,TRAPEZIUS,yes,TRAP_UPPER
+Diaphragm,,no,
+Dorsal interossei muscles of foot.l,,no,
+Dorsal interossei muscles of foot.r,,no,
+Dorsal interossei muscles of hand.l,,no,
+Dorsal interossei muscles of hand.r,,no,
+Dorsal parts of lateral intertransversarii lumborum muscles.l,LOWER_BACK,no,
+Dorsal parts of lateral intertransversarii lumborum muscles.r,LOWER_BACK,no,
+Epicranial aponeurosis.l,,no,
+Epicranial aponeurosis.r,,no,
+Extensor carpi radialis brevis.l,FOREARM,yes,WRIST_EXTENSORS
+Extensor carpi radialis brevis.r,FOREARM,yes,WRIST_EXTENSORS
+Extensor carpi radialis longus.l,FOREARM,yes,WRIST_EXTENSORS
+Extensor carpi radialis longus.r,FOREARM,yes,WRIST_EXTENSORS
+Extensor digiti minimi.l,FOREARM,yes,FINGER_EXTENSORS
+Extensor digiti minimi.r,FOREARM,yes,FINGER_EXTENSORS
+Extensor digitorum brevis.l,,no,
+Extensor digitorum brevis.r,,no,
+Extensor digitorum longus-tendon.l,TIBIALIS,yes,ANKLE_TOE_EXTENSORS
+Extensor digitorum longus-tendon.r,TIBIALIS,yes,ANKLE_TOE_EXTENSORS
+Extensor digitorum longus.l,TIBIALIS,yes,ANKLE_TOE_EXTENSORS
+Extensor digitorum longus.r,TIBIALIS,yes,ANKLE_TOE_EXTENSORS
+Extensor digitorum.l,FOREARM,yes,FINGER_EXTENSORS
+Extensor digitorum.r,FOREARM,yes,FINGER_EXTENSORS
+Extensor hallucis brevis.l,,no,
+Extensor hallucis brevis.r,,no,
+Extensor hallucis longus.l,TIBIALIS,yes,ANKLE_TOE_EXTENSORS
+Extensor hallucis longus.r,TIBIALIS,yes,ANKLE_TOE_EXTENSORS
+Extensor indicis.l,FOREARM,yes,FINGER_EXTENSORS
+Extensor indicis.r,FOREARM,yes,FINGER_EXTENSORS
+Extensor pollicis brevis.l,FOREARM,yes,FINGER_EXTENSORS
+Extensor pollicis brevis.r,FOREARM,yes,FINGER_EXTENSORS
+Extensor pollicis longus.l,FOREARM,yes,FINGER_EXTENSORS
+Extensor pollicis longus.r,FOREARM,yes,FINGER_EXTENSORS
+External abdominal oblique muscle.l,OBLIQUES,yes,OBLIQUES_ABD
+External abdominal oblique muscle.r,OBLIQUES,yes,OBLIQUES_ABD
+External anal sphincter.l,,no,
+External anal sphincter.r,,no,
+External intercostal muscles.l,,no,
+External intercostal muscles.r,,no,
+External part of thyro-arytenoid muscle.l,,no,
+External part of thyro-arytenoid muscle.r,,no,
+Fibularis brevis muscle.l,CALVES,yes,PERONEALS
+Fibularis brevis muscle.r,CALVES,yes,PERONEALS
+Fibularis longus muscle.l,CALVES,yes,PERONEALS
+Fibularis longus muscle.r,CALVES,yes,PERONEALS
+Fibularis tertius muscle.l,TIBIALIS,yes,ANKLE_TOE_EXTENSORS
+Fibularis tertius muscle.r,TIBIALIS,yes,ANKLE_TOE_EXTENSORS
+Flexor carpi radialis.l,FOREARM,yes,WRIST_FLEXORS
+Flexor carpi radialis.r,FOREARM,yes,WRIST_FLEXORS
+Flexor digiti minimi of foot.l,,no,
+Flexor digiti minimi of foot.r,,no,
+Flexor digiti minimi of hand.l,,no,
+Flexor digiti minimi of hand.r,,no,
+Flexor digitorum brevis.l,,no,
+Flexor digitorum brevis.r,,no,
+Flexor digitorum longus.l,CALVES,no,
+Flexor digitorum longus.r,CALVES,no,
+Flexor digitorum profundus.l,FOREARM,yes,FINGER_FLEXORS
+Flexor digitorum profundus.r,FOREARM,yes,FINGER_FLEXORS
+Flexor digitorum superficialis.l,FOREARM,yes,FINGER_FLEXORS
+Flexor digitorum superficialis.r,FOREARM,yes,FINGER_FLEXORS
+Flexor hallucis longus,CALVES,no,
+Flexor hallucis longus.r,CALVES,no,
+Flexor pollicis longus,FOREARM,yes,FINGER_FLEXORS
+Flexor pollicis longus.l,FOREARM,yes,FINGER_FLEXORS
+Frontalis muscle.l,,no,
+Frontalis muscle.r,,no,
+Genioglossus muscle.l,,no,
+Genioglossus muscle.r,,no,
+Geniohyoid muscle.l,NECK,no,
+Geniohyoid muscle.r,NECK,no,
+Gluteus maximus muscle.l,GLUTEAL,yes,GLUTE_MAX
+Gluteus maximus muscle.r,GLUTEAL,yes,GLUTE_MAX
+Gluteus medius muscle.l,GLUTEAL,yes,GLUTE_MED_MIN
+Gluteus medius muscle.r,GLUTEAL,yes,GLUTE_MED_MIN
+Gluteus minimus muscle.l,GLUTEAL,yes,GLUTE_MED_MIN
+Gluteus minimus muscle.r,GLUTEAL,yes,GLUTE_MED_MIN
+Gracilis muscle.l,ADDUCTORS,yes,ADDUCTORS_GROUP
+Gracilis muscle.r,ADDUCTORS,yes,ADDUCTORS_GROUP
+Humeral head of extensor carpi ulnaris.l,FOREARM,yes,WRIST_EXTENSORS
+Humeral head of extensor carpi ulnaris.r,FOREARM,yes,WRIST_EXTENSORS
+Humeral head of flexor carpi ulnaris.l,FOREARM,yes,WRIST_FLEXORS
+Humeral head of flexor carpi ulnaris.r,FOREARM,yes,WRIST_FLEXORS
+Hyoglossus muscle.l,,no,
+Hyoglossus muscle.r,,no,
+Iliacus muscle.l,HIP_FLEXORS,yes,HIP_FLEXORS
+Iliacus muscle.r,HIP_FLEXORS,yes,HIP_FLEXORS
+Iliococcygeus muscle.l,,no,
+Iliococcygeus muscle.r,,no,
+Iliocostalis colli muscle,NECK,no,
+Iliocostalis colli muscle.r,NECK,no,
+Iliocostalis lumborum muscle.l,LOWER_BACK,yes,ERECTOR_SPINAE
+Iliocostalis lumborum muscle.r,LOWER_BACK,yes,ERECTOR_SPINAE
+Iliocostalis thoracis muscle.l,LOWER_BACK,yes,ERECTOR_SPINAE
+Iliocostalis thoracis muscle.r,LOWER_BACK,yes,ERECTOR_SPINAE
+Iliotibial tract.l,GLUTEAL,yes,GLUTE_MED_MIN
+Iliotibial tract.r,GLUTEAL,yes,GLUTE_MED_MIN
+Inferior gemellus muscle.l,GLUTEAL,yes,HIP_ROTATORS_DEEP
+Inferior gemellus muscle.r,GLUTEAL,yes,HIP_ROTATORS_DEEP
+Inferior head of lateral pterygoid muscle.l,,no,
+Inferior head of lateral pterygoid muscle.r,,no,
+Inferior oblique muscle.l,,no,
+Inferior oblique muscle.r,,no,
+Inferior pharyngeal constrictor.l,,no,
+Inferior pharyngeal constrictor.r,,no,
+Inferior rectus muscle.l,,no,
+Inferior rectus muscle.r,,no,
+Infraspinatus muscle.l,DELTOIDS,yes,ROTATOR_EXTERNAL
+Infraspinatus muscle.r,DELTOIDS,yes,ROTATOR_EXTERNAL
+Innermost intercostal muscles.l,,no,
+Innermost intercostal muscles.r,,no,
+Internal abdominal oblique muscle.l,OBLIQUES,yes,OBLIQUES_ABD
+Internal abdominal oblique muscle.r,OBLIQUES,yes,OBLIQUES_ABD
+Internal intercostal muscles.l,,no,
+Internal intercostal muscles.r,,no,
+Interspinales colli muscles.l,NECK,no,
+Interspinales colli muscles.r,NECK,no,
+Interspinales lumborum muscles.l,LOWER_BACK,no,
+Interspinales lumborum muscles.r,LOWER_BACK,no,
+Interspinales thoracis muscles.l,LOWER_BACK,no,
+Interspinales thoracis muscles.r,LOWER_BACK,no,
+Lateral crico-arytenoid muscle.l,,no,
+Lateral crico-arytenoid muscle.r,,no,
+Lateral head of flexor hallucis brevis.l,,no,
+Lateral head of flexor hallucis brevis.r,,no,
+Lateral head of gastrocnemius.l,CALVES,yes,GASTROCNEMIUS
+Lateral head of gastrocnemius.r,CALVES,yes,GASTROCNEMIUS
+Lateral head of triceps brachii.l,TRICEPS,yes,TRICEPS_BRACHII
+Lateral head of triceps brachii.r,TRICEPS,yes,TRICEPS_BRACHII
+Lateral rectus muscle.l,,no,
+Lateral rectus muscle.r,,no,
+Latissimus dorsi muscle.l,UPPER_BACK,yes,LATS
+Latissimus dorsi muscle.r,UPPER_BACK,yes,LATS
+Levator anguli oris.l,,no,
+Levator anguli oris.r,,no,
+Levator labii superioris.l,,no,
+Levator labii superioris.r,,no,
+Levator nasolabialis.l,,no,
+Levator nasolabialis.r,,no,
+Levator palpebrae superioris.l,,no,
+Levator palpebrae superioris.r,,no,
+Levator scapulae.l,NECK,no,
+Levator scapulae.r,NECK,no,
+Levatores breves costarum.l,LOWER_BACK,no,
+Levatores breves costarum.r,LOWER_BACK,no,
+Levatores longi costarum.l,LOWER_BACK,no,
+Levatores longi costarum.r,LOWER_BACK,no,
+Long head of biceps brachii.l,BICEPS,yes,BICEPS_BRACHII
+Long head of biceps brachii.r,BICEPS,yes,BICEPS_BRACHII
+Long head of biceps femoris.l,HAMSTRING,yes,HAMSTRINGS
+Long head of biceps femoris.r,HAMSTRING,yes,HAMSTRINGS
+Long head of triceps brachii.l,TRICEPS,yes,TRICEPS_BRACHII+TRICEPS_LONG_HEAD
+Long head of triceps brachii.r,TRICEPS,yes,TRICEPS_BRACHII+TRICEPS_LONG_HEAD
+Longissimus capitis muscle.l,NECK,no,
+Longissimus capitis muscle.r,NECK,no,
+Longissimus colli muscle.l,NECK,no,
+Longissimus colli muscle.r,NECK,no,
+Longissimus thoracis muscle.l,LOWER_BACK,yes,ERECTOR_SPINAE
+Longissimus thoracis muscle.r,LOWER_BACK,yes,ERECTOR_SPINAE
+Longus capitis muscle.l,NECK,no,
+Longus capitis muscle.r,NECK,no,
+Longus cervicis muscle.l,NECK,no,
+Longus cervicis muscle.r,NECK,no,
+Lumbrical muscles of foot.l,,no,
+Lumbrical muscles of foot.r,,no,
+Lumbrical muscles of hand.l,,no,
+Lumbrical muscles of hand.r,,no,
+Medial head of flexor hallucis brevis.l,,no,
+Medial head of flexor hallucis brevis.r,,no,
+Medial head of gastrocnemius.l,CALVES,yes,GASTROCNEMIUS
+Medial head of gastrocnemius.r,CALVES,yes,GASTROCNEMIUS
+Medial head of triceps brachii.l,TRICEPS,yes,TRICEPS_BRACHII
+Medial head of triceps brachii.r,TRICEPS,yes,TRICEPS_BRACHII
+Medial pterygoid muscle.l,,no,
+Medial pterygoid muscle.r,,no,
+Medial rectus muscle.l,,no,
+Medial rectus muscle.r,,no,
+Mentalis muscle.l,,no,
+Mentalis muscle.r,,no,
+Middle pharyngeal constrictor.l,,no,
+Middle pharyngeal constrictor.r,,no,
+Multifidus colli muscle.l,NECK,no,
+Multifidus colli muscle.r,NECK,no,
+Multifidus lumborum muscle.l,LOWER_BACK,yes,ERECTOR_SPINAE
+Multifidus lumborum muscle.r,LOWER_BACK,yes,ERECTOR_SPINAE
+Multifidus thoracis muscle.l,LOWER_BACK,yes,ERECTOR_SPINAE
+Multifidus thoracis muscle.r,LOWER_BACK,yes,ERECTOR_SPINAE
+Mylohyoid muscle.l,NECK,no,
+Mylohyoid muscle.r,NECK,no,
+Nasalis muscle.l,,no,
+Nasalis muscle.r,,no,
+Oblique head of adductor hallucis.l,,no,
+Oblique head of adductor hallucis.r,,no,
+Oblique head of adductor pollicis.l,,no,
+Oblique head of adductor pollicis.r,,no,
+Oblique part of cricothyroid muscle.l,,no,
+Oblique part of cricothyroid muscle.r,,no,
+Obliquus inferior capitis muscle.l,NECK,no,
+Obliquus inferior capitis muscle.r,NECK,no,
+Obliquus superior capitis muscle.l,NECK,no,
+Obliquus superior capitis muscle.r,NECK,no,
+Obturator externus.l,GLUTEAL,yes,HIP_ROTATORS_DEEP
+Obturator externus.r,GLUTEAL,yes,HIP_ROTATORS_DEEP
+Obturator internus.l,GLUTEAL,yes,HIP_ROTATORS_DEEP
+Obturator internus.r,GLUTEAL,yes,HIP_ROTATORS_DEEP
+Occipitalis muscle.l,,no,
+Occipitalis muscle.r,,no,
+Omohyoid muscle.l,NECK,no,
+Omohyoid muscle.r,NECK,no,
+Opponens digiti minimi muscle of hand.l,,no,
+Opponens digiti minimi muscle of hand.r,,no,
+Opponens pollicis muscle.l,,no,
+Opponens pollicis muscle.r,,no,
+Orbicularis oris muscle.l,,no,
+Orbicularis oris muscle.r,,no,
+Orbital part of orbicularis oculi.l,,no,
+Orbital part of orbicularis oculi.r,,no,
+Palatopharyngeus muscle.l,,no,
+Palatopharyngeus muscle.r,,no,
+Palmar interossei muscles.l,,no,
+Palmar interossei muscles.r,,no,
+Palmaris longus muscle.l,FOREARM,yes,WRIST_FLEXORS
+Palmaris longus muscle.r,FOREARM,yes,WRIST_FLEXORS
+Palpebral part of orbicularis oculi.l,,no,
+Palpebral part of orbicularis oculi.r,,no,
+Pectineus muscle.l,ADDUCTORS,yes,ADDUCTORS_GROUP
+Pectineus muscle.r,ADDUCTORS,yes,ADDUCTORS_GROUP
+Pectoralis minor muscle.l,CHEST,no,
+Pectoralis minor muscle.r,CHEST,no,
+Piriformis muscle.l,GLUTEAL,yes,HIP_ROTATORS_DEEP
+Piriformis muscle.r,GLUTEAL,yes,HIP_ROTATORS_DEEP
+Plantar interossei muscles.l,,no,
+Plantar interossei muscles.r,,no,
+Plantaris muscle.l,CALVES,no,
+Plantaris muscle.r,CALVES,no,
+Platysma.l,NECK,no,
+Platysma.r,NECK,no,
+Popliteus muscle.l,CALVES,no,
+Popliteus muscle.r,CALVES,no,
+Posterior belly of digastric muscle.l,NECK,no,
+Posterior belly of digastric muscle.r,NECK,no,
+Posterior crico-arytenoid muscle.l,,no,
+Posterior crico-arytenoid muscle.r,,no,
+Procerus muscle.l,,no,
+Procerus muscle.r,,no,
+Pronator quadratus.l,FOREARM,yes,PRONATORS
+Pronator quadratus.r,FOREARM,yes,PRONATORS
+Psoas major.l,HIP_FLEXORS,yes,HIP_FLEXORS
+Psoas major.r,HIP_FLEXORS,yes,HIP_FLEXORS
+Pubo-analis muscle.l,,no,
+Pubo-analis muscle.r,,no,
+Pubococcygeus muscle.l,,no,
+Pubococcygeus muscle.r,,no,
+Pyramidalis muscle.l,ABS,yes,RECTUS_ABDOMINIS
+Pyramidalis muscle.r,ABS,yes,RECTUS_ABDOMINIS
+Quadratus femoris muscle.l,GLUTEAL,yes,HIP_ROTATORS_DEEP
+Quadratus femoris muscle.r,GLUTEAL,yes,HIP_ROTATORS_DEEP
+Quadratus lumborum muscle.l,LOWER_BACK,no,
+Quadratus lumborum muscle.r,LOWER_BACK,no,
+Quadratus plantae muscle.l,,no,
+Quadratus plantae muscle.r,,no,
+Radial head of flexor digitorum superficialis.l,FOREARM,yes,FINGER_FLEXORS
+Radial head of flexor digitorum superficialis.r,FOREARM,yes,FINGER_FLEXORS
+Rectus abdominis muscle.l,ABS,yes,RECTUS_ABDOMINIS
+Rectus abdominis muscle.r,ABS,yes,RECTUS_ABDOMINIS
+Rectus anterior capitis muscle.l,NECK,no,
+Rectus anterior capitis muscle.r,NECK,no,
+Rectus femoris muscle.l,QUADRICEPS,yes,RECTUS_FEMORIS
+Rectus femoris muscle.r,QUADRICEPS,yes,RECTUS_FEMORIS
+Rectus lateralis capitis muscle.l,NECK,no,
+Rectus lateralis capitis muscle.r,NECK,no,
+Rectus posterior major capitis muscle.l,NECK,no,
+Rectus posterior major capitis muscle.r,NECK,no,
+Rectus posterior minor capitis muscle.l,NECK,no,
+Rectus posterior minor capitis muscle.r,NECK,no,
+Rhomboid major muscle.l,UPPER_BACK,yes,RHOMBOIDS
+Rhomboid major muscle.r,UPPER_BACK,yes,RHOMBOIDS
+Rhomboid minor muscle.l,UPPER_BACK,yes,RHOMBOIDS
+Rhomboid minor muscle.r,UPPER_BACK,yes,RHOMBOIDS
+Risorius muscle.l,,no,
+Risorius muscle.r,,no,
+Rotatores.l,LOWER_BACK,no,
+Rotatores.r,LOWER_BACK,no,
+Sartorius muscle.l,HIP_FLEXORS,yes,HIP_FLEXORS
+Sartorius muscle.r,HIP_FLEXORS,yes,HIP_FLEXORS
+Scalenus anterior muscle.l,NECK,no,
+Scalenus anterior muscle.r,NECK,no,
+Scalenus medius muscle.l,NECK,no,
+Scalenus medius muscle.r,NECK,no,
+Scalenus posterior muscle.l,NECK,no,
+Scalenus posterior muscle.r,NECK,no,
+Scapular spinal part of deltoid muscle.l,DELTOIDS,yes,DELT_POSTERIOR
+Scapular spinal part of deltoid muscle.r,DELTOIDS,yes,DELT_POSTERIOR
+Semimembranosus muscle.l,HAMSTRING,yes,HAMSTRINGS
+Semimembranosus muscle.r,HAMSTRING,yes,HAMSTRINGS
+Semispinalis colli muscle.l,NECK,no,
+Semispinalis colli muscle.r,NECK,no,
+Semispinalis thoracis muscle.l,LOWER_BACK,no,
+Semispinalis thoracis muscle.r,LOWER_BACK,no,
+Semitendinosus muscle.l,HAMSTRING,yes,HAMSTRINGS
+Semitendinosus muscle.r,HAMSTRING,yes,HAMSTRINGS
+Serratus anterior muscle.l,OBLIQUES,yes,SERRATUS_ANTERIOR
+Serratus anterior muscle.r,OBLIQUES,yes,SERRATUS_ANTERIOR
+Serratus posterior inferior muscle.l,LOWER_BACK,no,
+Serratus posterior inferior muscle.r,LOWER_BACK,no,
+Serratus posterior superior muscle.l,UPPER_BACK,no,
+Serratus posterior superior muscle.r,UPPER_BACK,no,
+Short head of biceps brachii.l,BICEPS,yes,BICEPS_BRACHII
+Short head of biceps brachii.r,BICEPS,yes,BICEPS_BRACHII
+Short head of biceps femoris.l,HAMSTRING,yes,HAMSTRINGS
+Short head of biceps femoris.r,HAMSTRING,yes,HAMSTRINGS
+Soleus muscle.l,CALVES,yes,SOLEUS
+Soleus muscle.r,CALVES,yes,SOLEUS
+Spinalis capitis muscle.l,NECK,no,
+Spinalis capitis muscle.r,NECK,no,
+Spinalis colli muscle.l,NECK,no,
+Spinalis colli muscle.r,NECK,no,
+Spinalis thoracis muscle.l,LOWER_BACK,yes,ERECTOR_SPINAE
+Spinalis thoracis muscle.r,LOWER_BACK,yes,ERECTOR_SPINAE
+Splenius capitis muscle.l,NECK,no,
+Splenius capitis muscle.r,NECK,no,
+Splenius colli muscle.l,NECK,no,
+Splenius colli muscle.r,NECK,no,
+Sternocleidomastoid muscle.l,NECK,no,
+Sternocleidomastoid muscle.r,NECK,no,
+Sternocostal head of pectoralis major muscle.l,CHEST,yes,PEC_STERNAL
+Sternocostal head of pectoralis major muscle.r,CHEST,yes,PEC_STERNAL
+Sternohyoid muscle.l,NECK,no,
+Sternohyoid muscle.r,NECK,no,
+Sternothyroid muscle.l,NECK,no,
+Sternothyroid muscle.r,NECK,no,
+Straight part of cricothyroid muscle.l,,no,
+Straight part of cricothyroid muscle.r,,no,
+Stylohyoid muscle.l,NECK,no,
+Stylohyoid muscle.r,NECK,no,
+Stylopharyngeus muscle.l,,no,
+Stylopharyngeus muscle.r,,no,
+Subclavius muscle.l,CHEST,no,
+Subclavius muscle.r,CHEST,no,
+Subscapularis muscle.l,DELTOIDS,yes,SUBSCAPULARIS
+Subscapularis muscle.r,DELTOIDS,yes,SUBSCAPULARIS
+Superficial head of flexor pollicis brevis.l,,no,
+Superficial head of flexor pollicis brevis.r,,no,
+Superficial head of pronator teres.l,FOREARM,yes,PRONATORS
+Superficial head of pronator teres.r,FOREARM,yes,PRONATORS
+Superficial part of masseter.l,,no,
+Superficial part of masseter.r,,no,
+Superior gemellus muscle.l,GLUTEAL,yes,HIP_ROTATORS_DEEP
+Superior gemellus muscle.r,GLUTEAL,yes,HIP_ROTATORS_DEEP
+Superior head of lateral pterygoid muscle.l,,no,
+Superior head of lateral pterygoid muscle.r,,no,
+Superior oblique muscle.l,,no,
+Superior oblique muscle.r,,no,
+Superior pharyngeal constrictor.l,,no,
+Superior pharyngeal constrictor.r,,no,
+Superior rectus muscle.l,,no,
+Superior rectus muscle.r,,no,
+Supinator.l,FOREARM,yes,SUPINATOR
+Supinator.r,FOREARM,yes,SUPINATOR
+Supraspinatus muscle.l,DELTOIDS,yes,SUPRASPINATUS
+Supraspinatus muscle.r,DELTOIDS,yes,SUPRASPINATUS
+Temporalis muscle.l,,no,
+Temporalis muscle.r,,no,
+Temporoparietalis muscle.l,,no,
+Temporoparietalis muscle.r,,no,
+Tendinous arch of levator ani.l,,no,
+Tendinous arch of levator ani.r,,no,
+Tensor fasciae latae.l,GLUTEAL,yes,GLUTE_MED_MIN
+Tensor fasciae latae.r,GLUTEAL,yes,GLUTE_MED_MIN
+Teres major muscle.l,UPPER_BACK,yes,TERES_MAJOR
+Teres major muscle.r,UPPER_BACK,yes,TERES_MAJOR
+Teres minor muscle.l,DELTOIDS,yes,ROTATOR_EXTERNAL
+Teres minor muscle.r,DELTOIDS,yes,ROTATOR_EXTERNAL
+Thyro-epiglottic part of thyro-arytenoid muscle.l,,no,
+Thyro-epiglottic part of thyro-arytenoid muscle.r,,no,
+Thyrohyoid muscle.l,NECK,no,
+Thyrohyoid muscle.r,NECK,no,
+Tibialis anterior muscle.l,TIBIALIS,yes,TIBIALIS_ANTERIOR
+Tibialis anterior muscle.r,TIBIALIS,yes,TIBIALIS_ANTERIOR
+Tibialis posterior muscle.l,CALVES,yes,TIBIALIS_POSTERIOR
+Tibialis posterior muscle.r,CALVES,yes,TIBIALIS_POSTERIOR
+Transverse arytenoid muscle,,no,
+Transverse head of adductor hallucis.l,,no,
+Transverse head of adductor hallucis.r,,no,
+Transverse head of adductor pollicis.l,,no,
+Transverse head of adductor pollicis.r,,no,
+Transverse part of trapezius muscle.l,TRAPEZIUS,yes,TRAP_MIDDLE
+Transverse part of trapezius muscle.r,TRAPEZIUS,yes,TRAP_MIDDLE
+Transversus abdominis muscle.l,ABS,yes,TRANSVERSUS
+Transversus abdominis muscle.r,ABS,yes,TRANSVERSUS
+Transversus thoracis muscle.l,,no,
+Transversus thoracis muscle.r,,no,
+Trochlea of superior oblique muscle.l,,no,
+Trochlea of superior oblique muscle.r,,no,
+Ulnar head of extensor carpi ulnaris.l,FOREARM,yes,WRIST_EXTENSORS
+Ulnar head of extensor carpi ulnaris.r,FOREARM,yes,WRIST_EXTENSORS
+Ulnar head of flexor carpi ulnaris.l,FOREARM,yes,WRIST_FLEXORS
+Ulnar head of flexor carpi ulnaris.r,FOREARM,yes,WRIST_FLEXORS
+Vastus intermedius muscle.l,QUADRICEPS,yes,QUAD_VASTI
+Vastus intermedius muscle.r,QUADRICEPS,yes,QUAD_VASTI
+Vastus lateralis muscle.l,QUADRICEPS,yes,QUAD_VASTI
+Vastus lateralis muscle.r,QUADRICEPS,yes,QUAD_VASTI
+Vastus medialis muscle.l,QUADRICEPS,yes,QUAD_VASTI
+Vastus medialis muscle.r,QUADRICEPS,yes,QUAD_VASTI
+Ventral parts of lateral intertransversarii lumborum muscles.l,LOWER_BACK,no,
+Ventral parts of lateral intertransversarii lumborum muscles.r,LOWER_BACK,no,
+Zygomaticus major muscle.l,,no,
+Zygomaticus major muscle.r,,no,
+Zygomaticus minor muscle.l,,no,
+Zygomaticus minor muscle.r,,no,
