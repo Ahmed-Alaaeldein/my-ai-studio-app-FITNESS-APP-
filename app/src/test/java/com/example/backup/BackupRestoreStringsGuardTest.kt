@@ -17,7 +17,7 @@ class BackupRestoreStringsGuardTest {
     )
 
     @Test
-    fun `backup ui and modified settings screen contain zero single-line or multi-line hardcoded string literals`() {
+    fun `backup ui and settings have no literals`() {
         val root = resolveProjectRoot()
         val backupUiDir = File(root, "app/src/main/java/com/example/backup")
         val backupKtFiles = backupUiDir.walkTopDown()
@@ -61,7 +61,7 @@ class BackupRestoreStringsGuardTest {
     }
 
     @Test
-    fun `all R string keys referenced in backup package exist in strings xml`() {
+    fun `backup string keys exist in strings xml`() {
         val root = resolveProjectRoot()
         val stringsXml = File(root, "app/src/main/res/values/strings.xml")
         assertTrue(stringsXml.isFile)

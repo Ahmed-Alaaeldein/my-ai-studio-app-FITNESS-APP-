@@ -67,7 +67,7 @@ class BackupRestoreViewModelTest {
     }
 
     @Test
-    fun `initial state reflects gateway lastBackupTimestampMs and hasUndoSafetyCopy`() = runTest(testDispatcher) {
+    fun `initial state exposes timestamp and undo`() = runTest(testDispatcher) {
         fakeGateway.lastBackupTimestampMs.value = 1732800000000L
         fakeGateway.hasUndoSafetyCopy.value = true
         advanceUntilIdle()
@@ -77,7 +77,7 @@ class BackupRestoreViewModelTest {
     }
 
     @Test
-    fun `create document updates progress and emits BackupSuccess`() = runTest(testDispatcher) {
+    fun `create doc updates progress and succeeds`() = runTest(testDispatcher) {
         val gate = CompletableDeferred<Unit>()
         fakeGateway.createGate = gate
 
@@ -96,7 +96,7 @@ class BackupRestoreViewModelTest {
     }
 
     @Test
-    fun `cancelling active backup cleans up and emits BackupCancelled`() = runTest(testDispatcher) {
+    fun `cancel active backup emits cancelled`() = runTest(testDispatcher) {
         fakeGateway.createGate = CompletableDeferred() // stays suspended until cancelled
 
         viewModel.onCreateDocumentResult(Uri.parse("content://docs/cancel.fitbak"))
@@ -111,7 +111,7 @@ class BackupRestoreViewModelTest {
     }
 
     @Test
-    fun `open document validates archive then confirm triggers staging and AppRestarter`() = runTest(testDispatcher) {
+    fun `open doc validates then confirm restarts`() = runTest(testDispatcher) {
         viewModel.onOpenDocumentResult(Uri.parse("content://docs/restore.fitbak"))
         advanceUntilIdle()
 
@@ -129,7 +129,7 @@ class BackupRestoreViewModelTest {
     }
 
     @Test
-    fun `open document validation failure exposes typed BackupOutcome Failure`() = runTest(testDispatcher) {
+    fun `open doc failure emits typed error`() = runTest(testDispatcher) {
         fakeGateway.validateException = BackupRestoreException(BackupErrorReason.WRONG_APP, "different app")
 
         viewModel.onOpenDocumentResult(Uri.parse("content://docs/other_app.fitbak"))
@@ -147,7 +147,7 @@ class BackupRestoreViewModelTest {
     }
 
     @Test
-    fun `undo flow shows confirm dialog then stages undo and calls AppRestarter`() = runTest(testDispatcher) {
+    fun `undo confirm stages undo and restarts`() = runTest(testDispatcher) {
         fakeGateway.hasUndoSafetyCopy.value = true
         advanceUntilIdle()
 
@@ -163,7 +163,7 @@ class BackupRestoreViewModelTest {
     }
 
     @Test
-    fun `clearUndoSafetyCopy clears safety copy and emits UndoCopyCleared`() = runTest(testDispatcher) {
+    fun `clear undo safety emits UndoCopyCleared`() = runTest(testDispatcher) {
         fakeGateway.hasUndoSafetyCopy.value = true
         advanceUntilIdle()
 

@@ -39,7 +39,7 @@ class BackupZipCodecAndValidationTest {
     private val testAppId = "com.workoutfitness.app"
 
     @Test
-    fun `valid 5-entry flat archive extracts cleanly and verifies real hashes and sizes`() {
+    fun `valid 5-entry flat archive extracts ok`() {
         val archive = buildValidArchive()
         val destDir = tempFolder.newFolder("extract_ok")
 
@@ -57,7 +57,7 @@ class BackupZipCodecAndValidationTest {
     }
 
     @Test
-    fun `zip slip and path separator entry names are rejected`() {
+    fun `zip slip and path separators rejected`() {
         val badNames = listOf(
             "../evil.db",
             "sub/user_data.db",
@@ -108,7 +108,7 @@ class BackupZipCodecAndValidationTest {
     }
 
     @Test
-    fun `unknown extra flat zip entries and unknown manifest json keys are safely ignored`() {
+    fun `unknown extra entries safely ignored`() {
         val extraArchive = buildValidArchive(
             extraFlatEntries = mapOf("future_notes.txt" to "v2 metadata".toByteArray()),
             extraManifestField = "futureFeature" to "ignoredValue"
@@ -121,7 +121,7 @@ class BackupZipCodecAndValidationTest {
     }
 
     @Test
-    fun `non-zip file such as renamed jpg is rejected as invalid format`() {
+    fun `non-zip file rejected as invalid format`() {
         val fakeJpg = tempFolder.newFile("photo.fitbak")
         fakeJpg.writeBytes(byteArrayOf(0xFF.toByte(), 0xD8.toByte(), 0xFF.toByte(), 0xE0.toByte(), 0x00, 0x10))
 
@@ -163,7 +163,7 @@ class BackupZipCodecAndValidationTest {
     }
 
     @Test
-    fun `manifest with different appId is rejected with WRONG_APP`() {
+    fun `different appId rejected with WRONG_APP`() {
         val wrongAppArchive = buildValidArchive(appId = "com.other.fitness")
         val err = runCatching {
             BackupZipCodec.extractAndVerifyArchive(wrongAppArchive, tempFolder.newFolder("out_app"), testAppId)
@@ -172,7 +172,7 @@ class BackupZipCodecAndValidationTest {
     }
 
     @Test
-    fun `manifest with newer formatVersion is rejected with NEWER_VERSION`() {
+    fun `newer formatVersion rejected cleanly`() {
         val newerArchive = buildValidArchive(formatVersion = BackupArchiveSpec.FORMAT_VERSION + 1)
         val err = runCatching {
             BackupZipCodec.extractAndVerifyArchive(newerArchive, tempFolder.newFolder("out_fmt"), testAppId)
@@ -190,7 +190,7 @@ class BackupZipCodecAndValidationTest {
     }
 
     @Test
-    fun `zip bomb exceeding declared byteSize aborts mid-stream without writing full overflow`() {
+    fun `zip bomb overflow aborts mid-stream`() {
         val declaredSmallBytes = "small".toByteArray()
         val actualBombBytes = ByteArray(256 * 1024) { 'A'.code.toByte() } // 256 KiB > 5 bytes declared
 
@@ -263,7 +263,7 @@ class BackupZipCodecAndValidationTest {
     }
 
     @Test
-    fun `typed preferences codec preserves allow-listed values and excludes transient keys`() {
+    fun `typed prefs codec filters transient keys`() {
         val raw = mapOf<String, Any?>(
             "theme_mode" to "DARK",
             "profile_saved" to true,
@@ -293,7 +293,7 @@ class BackupZipCodecAndValidationTest {
     }
 
     @Test
-    fun `preferences restore drops unknown keys and wrong-typed values without failing`() {
+    fun `prefs restore drops unknown and bad types`() {
         val maliciousJson = """
             {
               "store": "app_settings",
@@ -314,7 +314,7 @@ class BackupZipCodecAndValidationTest {
     }
 
     @Test
-    fun `every KEY constant in AppSettings and NutrientTargetsRepository is registered in BackupPreferenceRegistry`() {
+    fun `all pref keys registered in registry`() {
         val projectRoot = resolveProjectRoot()
         val appSettingsFile = File(projectRoot, "app/src/main/java/com/example/settings/data/AppSettings.kt")
         val targetsRepoFile = File(projectRoot, "app/src/main/java/com/example/targets/data/NutrientTargetsRepository.kt")

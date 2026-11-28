@@ -68,7 +68,7 @@ class BackupRestoreScreenLayoutTest {
 
     @Test
     @Config(qualifiers = "w360dp-h800dp")
-    fun `portrait light shows unencrypted warning, actions, undo private storage notice and touch targets`() {
+    fun `portrait light shows warning and actions`() {
         var backupClicks = 0
         var restoreClicks = 0
         var undoClicks = 0
@@ -113,7 +113,7 @@ class BackupRestoreScreenLayoutTest {
 
     @Test
     @Config(qualifiers = "w320dp-h640dp")
-    fun `narrow 320dp fontScale 2_0 dark renders actions, warning, and undo card without clipping`() {
+    fun `narrow 320dp 2x dark renders without clip`() {
         composeRule.setContent {
             CompositionLocalProvider(
                 LocalDensity provides Density(density = 1f, fontScale = 2.0f)
@@ -150,7 +150,7 @@ class BackupRestoreScreenLayoutTest {
 
     @Test
     @Config(qualifiers = "w800dp-h360dp")
-    fun `landscape fontScale 1_3 shows summary replacement confirmation dialog cleanly`() {
+    fun `landscape 1_3x shows confirm dialog`() {
         var confirmed = false
         composeRule.setContent {
             CompositionLocalProvider(
@@ -198,7 +198,7 @@ class BackupRestoreScreenLayoutTest {
     }
 
     @Test
-    fun `back arrow during active operation opens confirm stop dialog`() {
+    fun `back arrow while busy opens stop dialog`() {
         var cancelled = false
         var left = false
 
@@ -232,7 +232,7 @@ class BackupRestoreScreenLayoutTest {
     }
 
     @Test
-    fun `settings screen shows Backup & restore row under data section and navigates`() {
+    fun `settings row opens backup screen`() {
         var navigated = false
         val vm = SettingsViewModel(
             appSettings = StubAppSettings(),
