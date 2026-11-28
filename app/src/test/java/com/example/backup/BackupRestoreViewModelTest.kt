@@ -137,7 +137,13 @@ class BackupRestoreViewModelTest {
 
         assertNull(viewModel.uiState.value.pendingConfirmation)
         val failure = viewModel.uiState.value.lastOutcome as BackupOutcome.Failure
-        assertEquals(BackupErrorReason.WRONG_APP, failure.reason)
+        val causeChain = generateSequence(failure.cause) { it.cause }
+            .joinToString(" -> ") { "${it::class.java.name}: ${it.message}" }
+        assertEquals(
+            "Unexpected Failure reason: detail=${failure.detail}, causeChain=[$causeChain]",
+            BackupErrorReason.WRONG_APP,
+            failure.reason
+        )
     }
 
     @Test

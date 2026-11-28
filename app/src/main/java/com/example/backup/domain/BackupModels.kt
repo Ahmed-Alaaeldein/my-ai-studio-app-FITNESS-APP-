@@ -236,5 +236,9 @@ sealed class BackupOutcome {
     data class BackupSuccess(val fileName: String) : BackupOutcome()
     data class BackupCancelled(val cleanedUpPartialFile: Boolean) : BackupOutcome()
     data object UndoCopyCleared : BackupOutcome()
-    data class Failure(val reason: BackupErrorReason, val detail: String? = null) : BackupOutcome()
+    data class Failure(
+        val reason: BackupErrorReason,
+        val detail: String? = null,
+        val cause: Throwable? = null
+    ) : BackupOutcome()
 }

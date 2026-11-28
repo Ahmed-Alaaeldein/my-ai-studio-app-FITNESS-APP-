@@ -197,7 +197,7 @@ class BackupRestoreRoundTripAndRollbackTest {
         val engine = newEngine(docAccessor = accessor, userDb = userDb, customDb = customDb)
 
         val outcome = engine.createBackup(uri) {}
-        assertTrue("Expected BackupSuccess, got $outcome", outcome is BackupOutcome.BackupSuccess)
+        assertBackupSuccess(outcome, "roundtrip createBackup")
         assertTrue(BackupRestoreMetaStore.getLastBackupTimestampMs(context) > 0L)
 
         // Verify archive contains flat 5 entries and manifest matches compiled v3 schema fixture hashes
@@ -222,7 +222,7 @@ class BackupRestoreRoundTripAndRollbackTest {
         appPrefs.edit().putString("theme_mode", "LIGHT").putInt("profile_age", 99).commit()
         targetsPrefs.edit().putString("targets_data", """{"proteinPct":10}""").commit()
 
-        val summary = engine.validateBackup(uri, "roundtrip.fitbak") {}
+        val summary = validateBackupOrFail(engine, uri, "roundtrip.fitbak")
         assertEquals(1L, summary.diaryEntriesCount)
         assertEquals(1L, summary.workoutSessionsCount)
         assertEquals(1L, summary.workoutSetsCount)
@@ -271,9 +271,9 @@ class BackupRestoreRoundTripAndRollbackTest {
         val uri = Uri.fromFile(backupFile)
         val accessor = FileBackedDocumentAccessor().apply { mapFile(uri, backupFile, "clean_backup.fitbak") }
         val engine = newEngine(docAccessor = accessor, userDb = userDb, customDb = customDb)
-        assertTrue(engine.createBackup(uri) {} is BackupOutcome.BackupSuccess)
+        assertBackupSuccess(engine.createBackup(uri) {}, "clean_backup createBackup")
 
-        val summary = engine.validateBackup(uri, "clean_backup.fitbak") {}
+        val summary = validateBackupOrFail(engine, uri, "clean_backup.fitbak")
         engine.stageValidatedRestore(summary) {}
         closeAllTrackedDbs()
 
@@ -379,9 +379,9 @@ class BackupRestoreRoundTripAndRollbackTest {
         )
 
         val outcome = engine.createBackup(uri) {}
-        val failure = outcome as BackupOutcome.Failure
-        assertEquals(BackupErrorReason.DATABASE_BUSY, failure.reason)
+        val failure = assertBackupFailure(outcome, BackupErrorReason.DATABASE_BUSY, "busy checkpoint")
         assertTrue(accessor.deletedUris.contains(uri))
+        assertNotNull(failure.detail)
     }
 
     @Test
@@ -395,12 +395,20 @@ class BackupRestoreRoundTripAndRollbackTest {
 
         val lowEngine = newEngine(docAccessor = accessor, spaceChecker = tinySpaceChecker, userDb = userDb, customDb = customDb)
         val backupOutcome = lowEngine.createBackup(uri) {}
-        assertEquals(BackupErrorReason.INSUFFICIENT_STORAGE, (backupOutcome as BackupOutcome.Failure).reason)
+        assertBackupFailure(backupOutcome, BackupErrorReason.INSUFFICIENT_STORAGE, "lowspace createBackup")
 
         val validateErr = runCatching {
             lowEngine.validateBackup(uri, "lowspace.fitbak") {}
-        }.exceptionOrNull() as? BackupRestoreException
-        assertEquals(BackupErrorReason.INSUFFICIENT_STORAGE, validateErr?.reason)
+        }.exceptionOrNull()
+        assertTrue(
+            "Expected BackupRestoreException for lowspace validateBackup, got detail=${validateErr?.message}, causeChain=[${formatCauseChain(validateErr)}]",
+            validateErr is BackupRestoreException
+        )
+        assertEquals(
+            "Expected INSUFFICIENT_STORAGE for lowspace validateBackup: detail=${validateErr?.message}, causeChain=[${formatCauseChain(validateErr)}]",
+            BackupErrorReason.INSUFFICIENT_STORAGE,
+            (validateErr as BackupRestoreException).reason
+        )
     }
 
     @Test
@@ -421,11 +429,11 @@ class BackupRestoreRoundTripAndRollbackTest {
         val uriA = Uri.fromFile(backupAFile)
         val accessor = FileBackedDocumentAccessor().apply { mapFile(uriA, backupAFile, "state_a.fitbak") }
         val engine = newEngine(docAccessor = accessor, userDb = userDb, customDb = customDb)
-        assertTrue(engine.createBackup(uriA) {} is BackupOutcome.BackupSuccess)
+        assertBackupSuccess(engine.createBackup(uriA) {}, "undo state_a createBackup")
 
         // Mutate live DB to PreRestoreB, then restore StateA -> latest safety copy now holds PreRestoreB
         userDb.openHelper.writableDatabase.execSQL("UPDATE diary_entries SET food_name = 'Food PreRestoreB'")
-        val summaryA = engine.validateBackup(uriA, "state_a.fitbak") {}
+        val summaryA = validateBackupOrFail(engine, uriA, "state_a.fitbak")
         engine.stageValidatedRestore(summaryA) {}
         closeAllTrackedDbs()
         StartupRestoreApplier.applyPendingOrRecoverBeforeDbInit(context)
@@ -477,9 +485,9 @@ class BackupRestoreRoundTripAndRollbackTest {
         val uri = Uri.fromFile(backupFile)
         val accessor = FileBackedDocumentAccessor().apply { mapFile(uri, backupFile, "crash.fitbak") }
         val engine = newEngine(docAccessor = accessor, userDb = userDb, customDb = customDb)
-        assertTrue(engine.createBackup(uri) {} is BackupOutcome.BackupSuccess)
+        assertBackupSuccess(engine.createBackup(uri) {}, "crash createBackup")
 
-        val summary = engine.validateBackup(uri, "crash.fitbak") {}
+        val summary = validateBackupOrFail(engine, uri, "crash.fitbak")
         engine.stageValidatedRestore(summary) {}
         closeAllTrackedDbs()
 
@@ -511,9 +519,9 @@ class BackupRestoreRoundTripAndRollbackTest {
         val uri = Uri.fromFile(backupFile)
         val accessor = FileBackedDocumentAccessor().apply { mapFile(uri, backupFile, "corrupt_safety.fitbak") }
         val engine = newEngine(docAccessor = accessor, userDb = userDb, customDb = customDb)
-        assertTrue(engine.createBackup(uri) {} is BackupOutcome.BackupSuccess)
+        assertBackupSuccess(engine.createBackup(uri) {}, "corrupt_safety createBackup")
 
-        engine.stageValidatedRestore(engine.validateBackup(uri, "corrupt_safety.fitbak") {}) {}
+        engine.stageValidatedRestore(validateBackupOrFail(engine, uri, "corrupt_safety.fitbak")) {}
         closeAllTrackedDbs()
 
         // Corrupt safety copy + simulate swap marker
@@ -533,8 +541,8 @@ class BackupRestoreRoundTripAndRollbackTest {
         val custom2 = openFreshCustomDb()
         seedSampleUserDb(db2, labelSuffix = "IntactLive")
         val engine2 = newEngine(docAccessor = accessor, userDb = db2, customDb = custom2)
-        assertTrue(engine2.createBackup(uri) {} is BackupOutcome.BackupSuccess)
-        engine2.stageValidatedRestore(engine2.validateBackup(uri, "corrupt_safety.fitbak") {}) {}
+        assertBackupSuccess(engine2.createBackup(uri) {}, "corrupt_staged createBackup")
+        engine2.stageValidatedRestore(validateBackupOrFail(engine2, uri, "corrupt_safety.fitbak")) {}
         closeAllTrackedDbs()
         File(BackupRestorePaths.pendingRoot(context), BackupArchiveSpec.ENTRY_USER_DB).writeText("corrupted-staged")
         StartupRestoreApplier.applyPendingOrRecoverBeforeDbInit(context)
@@ -643,7 +651,7 @@ class BackupRestoreRoundTripAndRollbackTest {
         val accessor = FileBackedDocumentAccessor().apply { mapFile(uri, v1Archive, "v1_backup.fitbak") }
         val engine = newEngine(docAccessor = accessor, userDb = liveUser, customDb = liveCustom)
 
-        val summary = engine.validateBackup(uri, "v1_backup.fitbak") {}
+        val summary = validateBackupOrFail(engine, uri, "v1_backup.fitbak")
         assertEquals(1, summary.userDbVersion)
         assertEquals(1, summary.customFoodsDbVersion)
         engine.stageValidatedRestore(summary) {}
@@ -731,7 +739,7 @@ class BackupRestoreRoundTripAndRollbackTest {
         val engine = newEngine(docAccessor = accessor, userDb = userDb, customDb = customDb)
 
         val outcome = engine.createBackup(uri) {}
-        assertTrue("Expected BackupSuccess, got $outcome", outcome is BackupOutcome.BackupSuccess)
+        assertBackupSuccess(outcome, "wal_snapshot createBackup")
 
         val extractDir = tempFolder.newFolder("wal_snapshot_extracted")
         BackupZipCodec.extractAndVerifyArchive(backupFile, extractDir, BuildConfig.APPLICATION_ID)
@@ -801,13 +809,13 @@ class BackupRestoreRoundTripAndRollbackTest {
         val engine = newEngine(docAccessor = accessor, userDb = userDb, customDb = customDb)
 
         val outcome = engine.createBackup(uri) {}
-        assertTrue("Expected BackupSuccess, got $outcome", outcome is BackupOutcome.BackupSuccess)
+        assertBackupSuccess(outcome, "wal_roundtrip createBackup")
 
         // Mutate live WAL DBs before restore
         userDb.openHelper.writableDatabase.execSQL("DELETE FROM diary_entries")
         customDb.openHelper.writableDatabase.execSQL("DELETE FROM custom_foods")
 
-        val summary = engine.validateBackup(uri, "wal_roundtrip.fitbak") {}
+        val summary = validateBackupOrFail(engine, uri, "wal_roundtrip.fitbak")
         assertEquals(1L, summary.diaryEntriesCount)
         assertEquals(1L, summary.customFoodsCount)
 
@@ -821,6 +829,145 @@ class BackupRestoreRoundTripAndRollbackTest {
         val reopenedCustom = openFreshCustomDb(walMode = true)
         assertEquals("Food WalRT", readSingleString(reopenedUser.openHelper.readableDatabase, "SELECT food_name FROM diary_entries"))
         assertEquals("WAL Oats", readSingleString(reopenedCustom.openHelper.readableDatabase, "SELECT name FROM custom_foods"))
+    }
+
+    @Test
+    fun `inspectCopy and normalizeCopyToDeleteJournalMode report failing stage cause chain and snapshot dump`() {
+        val dir = tempFolder.newFolder("diag_inspect")
+        val liveDb = File(dir, "live.db").apply { writeBytes(ByteArray(4096) { 0x11 }) }
+        val copyDb = File(dir, "corrupt_copy.db")
+        val magic = "SQLite format 3\u0000".toByteArray(Charsets.US_ASCII)
+        val body = ByteArray(256) { 0x7A }
+        System.arraycopy(magic, 0, body, 0, magic.size)
+        copyDb.writeBytes(body)
+        File("${copyDb.path}-wal").writeBytes(ByteArray(64) { 0x02 })
+        File("${copyDb.path}-shm").writeBytes(ByteArray(32) { 0x03 })
+
+        val err = runCatching {
+            com.example.backup.data.SqliteSchemaInspector.inspectCopy(
+                dbFile = copyDb,
+                scratchDir = tempFolder.newFolder("diag_scratch"),
+                liveDbFile = liveDb
+            )
+        }.exceptionOrNull() as? BackupRestoreException
+
+        assertNotNull("Expected BackupRestoreException on corrupt SQLite copy", err)
+        assertEquals(BackupErrorReason.CORRUPT_OR_TAMPERED, err?.reason)
+        assertNotNull("Original Throwable cause must be preserved", err?.cause)
+        val msg = err?.message.orEmpty()
+        assertTrue(
+            "Expected failing stage in detail: $msg",
+            msg.contains("stage=open-readonly, cause=") || msg.contains("stage=integrity_check, cause=")
+        )
+        assertTrue("Expected liveDbBytes=4096 in dump: $msg", msg.contains("liveDbBytes=4096"))
+        assertTrue("Expected copyBytes=256 in dump: $msg", msg.contains("copyBytes=256"))
+        val expectedHexPrefix = body.copyOf(100).joinToString("") { "%02x".format(it) }
+        assertTrue("Expected 100-byte hex header in dump: $msg", msg.contains("copyHeaderHex=$expectedHexPrefix"))
+        assertTrue("Expected -wal sidecar info in dump: $msg", msg.contains("-wal{exists=true,bytes=64}"))
+        assertTrue("Expected -shm sidecar info in dump: $msg", msg.contains("-shm{exists=true,bytes=32}"))
+        assertTrue("Expected -journal sidecar info in dump: $msg", msg.contains("-journal{exists=false,bytes=-1}"))
+
+        val nonSqlite = File(dir, "bad_header.db").apply { writeBytes(ByteArray(150) { 0x55 }) }
+        val normErr = runCatching {
+            com.example.backup.data.SqliteSchemaInspector.normalizeCopyToDeleteJournalMode(nonSqlite, liveDb)
+        }.exceptionOrNull() as? BackupRestoreException
+        assertNotNull(normErr)
+        assertNotNull(normErr?.cause)
+        val normMsg = normErr?.message.orEmpty()
+        assertTrue("Expected header patch stage in detail: $normMsg", normMsg.contains("stage=header patch, cause="))
+        assertTrue("Expected 100-byte hex header in normalize dump: $normMsg", normMsg.contains("copyHeaderHex=" + "55".repeat(100)))
+    }
+
+    @Test
+    fun `createBackup Failure includes stage cause chain and snapshot dump when snapshot fails`() = runBlocking {
+        val userDb = openFreshUserDb()
+        val customDb = openFreshCustomDb()
+        seedSampleUserDb(userDb, labelSuffix = "Diag")
+        val backupFile = tempFolder.newFile("diag_fail.fitbak")
+        val uri = Uri.fromFile(backupFile)
+        val accessor = FileBackedDocumentAccessor().apply { mapFile(uri, backupFile, "diag_fail.fitbak") }
+        val engine = newEngine(
+            docAccessor = accessor,
+            checkpointOverride = { roomDb, dbName ->
+                if (dbName == BackupArchiveSpec.ENTRY_USER_DB) {
+                    roomDb.openHelper.writableDatabase
+                        .query("PRAGMA wal_checkpoint(TRUNCATE)")
+                        .use { it.moveToFirst() }
+                    context.getDatabasePath(dbName).delete()
+                }
+                true
+            },
+            userDb = userDb,
+            customDb = customDb
+        )
+
+        val outcome = engine.createBackup(uri) {}
+        val failure = assertBackupFailure(outcome, BackupErrorReason.IO_ERROR, "missing live db snapshot failure")
+        val detail = failure.detail.orEmpty()
+        assertTrue("Expected stage=copy-live in detail: $detail", detail.contains("stage=copy-live, cause="))
+        assertTrue("Expected snapshotDump in detail: $detail", detail.contains("snapshotDump["))
+        assertTrue("Expected liveDbExists=false in detail: $detail", detail.contains("liveDbExists=false"))
+        assertNotNull("Expected failure.cause to preserve underlying exception", failure.cause)
+    }
+
+    private fun formatCauseChain(throwable: Throwable?): String {
+        if (throwable == null) return "none"
+        return generateSequence(throwable) { it.cause }
+            .take(16)
+            .joinToString(" -> ") { t ->
+                val cls = t::class.java.name
+                val msg = t.message?.replace('\n', ' ')?.trim().orEmpty()
+                if (msg.isEmpty()) cls else "$cls: $msg"
+            }
+    }
+
+    private fun formatOutcomeFailure(outcome: BackupOutcome): String {
+        return when (outcome) {
+            is BackupOutcome.Failure -> {
+                "Failure(reason=${outcome.reason}, detail=${outcome.detail}, causeChain=[${formatCauseChain(outcome.cause)}])"
+            }
+            else -> outcome.toString()
+        }
+    }
+
+    private fun assertBackupSuccess(outcome: BackupOutcome, label: String): BackupOutcome.BackupSuccess {
+        if (outcome !is BackupOutcome.BackupSuccess) {
+            throw AssertionError(
+                "createBackup failed ($label): ${formatOutcomeFailure(outcome)}",
+                (outcome as? BackupOutcome.Failure)?.cause
+            )
+        }
+        return outcome
+    }
+
+    private fun assertBackupFailure(
+        outcome: BackupOutcome,
+        expectedReason: BackupErrorReason,
+        label: String
+    ): BackupOutcome.Failure {
+        val failure = outcome as? BackupOutcome.Failure
+            ?: throw AssertionError("Expected BackupOutcome.Failure($expectedReason) for $label, got $outcome")
+        assertEquals(
+            "Unexpected BackupOutcome.Failure reason ($label): ${formatOutcomeFailure(failure)}",
+            expectedReason,
+            failure.reason
+        )
+        return failure
+    }
+
+    private suspend fun validateBackupOrFail(
+        engine: BackupRestoreEngine,
+        uri: Uri,
+        displayName: String
+    ): com.example.backup.domain.BackupSummary {
+        return try {
+            engine.validateBackup(uri, displayName) {}
+        } catch (t: Throwable) {
+            throw AssertionError(
+                "validateBackup failed for '$displayName': detail=${t.message}, causeChain=[${formatCauseChain(t)}]",
+                t
+            )
+        }
     }
 
     private fun seedSampleUserDb(userDb: UserDatabase, labelSuffix: String) {

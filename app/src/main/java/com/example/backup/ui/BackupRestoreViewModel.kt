@@ -131,7 +131,7 @@ class BackupRestoreViewModel(
                     it.copy(
                         activeProgress = null,
                         pendingConfirmation = null,
-                        lastOutcome = BackupOutcome.Failure(bre.reason, bre.message)
+                        lastOutcome = BackupOutcome.Failure(bre.reason, bre.message, bre)
                     )
                 }
             } catch (e: Exception) {
@@ -139,7 +139,7 @@ class BackupRestoreViewModel(
                     it.copy(
                         activeProgress = null,
                         pendingConfirmation = null,
-                        lastOutcome = BackupOutcome.Failure(BackupErrorReason.IO_ERROR, e.message)
+                        lastOutcome = BackupOutcome.Failure(BackupErrorReason.IO_ERROR, e.message, e)
                     )
                 }
             }
@@ -174,14 +174,14 @@ class BackupRestoreViewModel(
                 _uiState.update {
                     it.copy(
                         activeProgress = null,
-                        lastOutcome = BackupOutcome.Failure(bre.reason, bre.message)
+                        lastOutcome = BackupOutcome.Failure(bre.reason, bre.message, bre)
                     )
                 }
             } catch (e: Exception) {
                 _uiState.update {
                     it.copy(
                         activeProgress = null,
-                        lastOutcome = BackupOutcome.Failure(BackupErrorReason.IO_ERROR, e.message)
+                        lastOutcome = BackupOutcome.Failure(BackupErrorReason.IO_ERROR, e.message, e)
                     )
                 }
             }
@@ -220,14 +220,14 @@ class BackupRestoreViewModel(
                 _uiState.update {
                     it.copy(
                         activeProgress = null,
-                        lastOutcome = BackupOutcome.Failure(bre.reason, bre.message)
+                        lastOutcome = BackupOutcome.Failure(bre.reason, bre.message, bre)
                     )
                 }
             } catch (e: Exception) {
                 _uiState.update {
                     it.copy(
                         activeProgress = null,
-                        lastOutcome = BackupOutcome.Failure(BackupErrorReason.IO_ERROR, e.message)
+                        lastOutcome = BackupOutcome.Failure(BackupErrorReason.IO_ERROR, e.message, e)
                     )
                 }
             }

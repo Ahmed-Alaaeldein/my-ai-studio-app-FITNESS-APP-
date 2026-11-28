@@ -141,32 +141,122 @@ internal data class InspectedSqliteSchema(
     val tableRowCounts: Map<String, Long>
 )
 
+internal object SnapshotDiagnosticDumper {
+
+    fun formatCauseChain(throwable: Throwable?): String {
+        if (throwable == null) return "none"
+        return generateSequence(throwable) { it.cause }
+            .take(16)
+            .joinToString(" -> ") { t ->
+                val cls = t::class.java.name
+                val msg = t.message?.replace('\n', ' ')?.trim().orEmpty()
+                if (msg.isEmpty()) cls else "$cls: $msg"
+            }
+    }
+
+    fun buildStageFailureMessage(
+        prefix: String,
+        stage: String,
+        cause: Throwable,
+        copyFile: File,
+        liveDbFile: File? = null
+    ): String {
+        val causeClass = cause::class.java.name
+        val causeMessage = cause.message?.replace('\n', ' ')?.trim().orEmpty()
+        val causeChain = formatCauseChain(cause)
+        val dump = dumpSnapshotDiagnostics(copyFile = copyFile, liveDbFile = liveDbFile)
+        return "$prefix: stage=$stage, cause=$causeClass: $causeMessage; causeChain=[$causeChain]; $dump"
+    }
+
+    fun dumpSnapshotDiagnostics(
+        copyFile: File,
+        liveDbFile: File? = null
+    ): String {
+        val liveDesc = if (liveDbFile == null) {
+            "liveDb=n/a"
+        } else {
+            val liveExists = runCatching { liveDbFile.exists() }.getOrDefault(false)
+            val liveBytes = if (liveExists) runCatching { liveDbFile.length() }.getOrDefault(-1L) else -1L
+            "liveDbExists=$liveExists, liveDbBytes=$liveBytes"
+        }
+
+        val copyExists = runCatching { copyFile.exists() }.getOrDefault(false)
+        val copyBytes = if (copyExists) runCatching { copyFile.length() }.getOrDefault(-1L) else -1L
+        val headerHex = if (copyExists && copyFile.isFile) {
+            runCatching {
+                val buf = ByteArray(100)
+                FileInputStream(copyFile).use { fis ->
+                    var total = 0
+                    while (total < buf.size) {
+                        val read = fis.read(buf, total, buf.size - total)
+                        if (read <= 0) break
+                        total += read
+                    }
+                    if (total == 0) {
+                        "<empty>"
+                    } else {
+                        buf.copyOf(total).joinToString("") { "%02x".format(Locale.US, it) }
+                    }
+                }
+            }.getOrElse { err -> "<read-error:${err::class.java.name}:${err.message}>" }
+        } else {
+            "<missing>"
+        }
+
+        fun sidecarDesc(suffix: String): String {
+            val f = File(copyFile.path + suffix)
+            val exists = runCatching { f.exists() }.getOrDefault(false)
+            val len = if (exists) runCatching { f.length() }.getOrDefault(-1L) else -1L
+            return "$suffix{exists=$exists,bytes=$len}"
+        }
+
+        return "snapshotDump[$liveDesc, copyPath=${copyFile.absolutePath}, copyExists=$copyExists, copyBytes=$copyBytes, " +
+            "copyHeaderHex=$headerHex, sidecars=[${sidecarDesc("-wal")}, ${sidecarDesc("-shm")}, ${sidecarDesc("-journal")}]]"
+    }
+}
+
 internal object SqliteSchemaInspector {
 
-    fun inspectCopy(dbFile: File, scratchDir: File): InspectedSqliteSchema {
-        scratchDir.mkdirs()
+    fun inspectCopy(
+        dbFile: File,
+        scratchDir: File,
+        liveDbFile: File? = null
+    ): InspectedSqliteSchema {
         val scratchFile = File(scratchDir, "inspect_${dbFile.name}")
-        deleteDbAndSidecars(scratchFile)
-        dbFile.copyTo(scratchFile, overwrite = true)
+        var stage = "copy-to-scratch"
+        var primaryFailure: Throwable? = null
         return try {
+            scratchDir.mkdirs()
+            deleteDbAndSidecars(scratchFile)
+            dbFile.copyTo(scratchFile, overwrite = true)
+
+            stage = "open-readonly"
             val sqlite = SQLiteDatabase.openDatabase(
                 scratchFile.absolutePath,
                 null,
                 SQLiteDatabase.OPEN_READONLY
             )
             sqlite.use { db ->
-                val integrityOk = db.rawQuery("PRAGMA integrity_check", null).use { c ->
-                    c.moveToFirst() && c.getString(0).equals("ok", ignoreCase = true)
+                stage = "integrity_check"
+                val integrityRows = ArrayList<String>()
+                db.rawQuery("PRAGMA integrity_check", null).use { c ->
+                    while (c.moveToNext()) {
+                        integrityRows.add(c.getString(0) ?: "<null>")
+                    }
                 }
+                val integrityOk = integrityRows.firstOrNull()?.equals("ok", ignoreCase = true) == true
                 if (!integrityOk) {
-                    throw BackupRestoreException(
-                        BackupErrorReason.CORRUPT_OR_TAMPERED,
-                        "SQLite integrity check failed for ${dbFile.name}."
+                    throw IllegalStateException(
+                        "PRAGMA integrity_check returned: ${integrityRows.joinToString(" | ").ifBlank { "<empty>" }}"
                     )
                 }
+
+                stage = "user_version"
                 val version = db.rawQuery("PRAGMA user_version", null).use { c ->
                     if (c.moveToFirst()) c.getInt(0) else 0
                 }
+
+                stage = "room_master_table"
                 val hasMasterTable = db.rawQuery(
                     "SELECT 1 FROM sqlite_master WHERE type='table' AND name='room_master_table'",
                     null
@@ -179,6 +269,7 @@ internal object SqliteSchemaInspector {
                     null
                 }
 
+                stage = "table list"
                 val tableNames = collectUserTableNames { sql ->
                     val list = ArrayList<Pair<String, String?>>()
                     db.rawQuery(sql, null).use { c ->
@@ -191,6 +282,7 @@ internal object SqliteSchemaInspector {
 
                 val counts = LinkedHashMap<String, Long>()
                 for (table in tableNames) {
+                    stage = "row count ($table)"
                     val quoted = table.replace("\"", "\"\"")
                     val count = db.rawQuery("SELECT COUNT(*) FROM \"$quoted\"", null).use { c ->
                         if (c.moveToFirst()) c.getLong(0) else 0L
@@ -204,15 +296,42 @@ internal object SqliteSchemaInspector {
                 )
             }
         } catch (e: BackupRestoreException) {
+            primaryFailure = e
             throw e
         } catch (e: Exception) {
+            primaryFailure = e
             throw BackupRestoreException(
                 BackupErrorReason.CORRUPT_OR_TAMPERED,
-                "Failed inspecting SQLite database ${dbFile.name}.",
+                SnapshotDiagnosticDumper.buildStageFailureMessage(
+                    prefix = "Failed inspecting SQLite database ${dbFile.name}",
+                    stage = stage,
+                    cause = e,
+                    copyFile = dbFile,
+                    liveDbFile = liveDbFile
+                ),
                 e
             )
         } finally {
-            deleteDbAndSidecars(scratchFile)
+            if (primaryFailure == null) {
+                try {
+                    stage = "delete sidecars"
+                    deleteDbAndSidecars(scratchFile)
+                } catch (e: Exception) {
+                    throw BackupRestoreException(
+                        BackupErrorReason.IO_ERROR,
+                        SnapshotDiagnosticDumper.buildStageFailureMessage(
+                            prefix = "Failed inspecting SQLite database ${dbFile.name}",
+                            stage = "delete sidecars",
+                            cause = e,
+                            copyFile = dbFile,
+                            liveDbFile = liveDbFile
+                        ),
+                        e
+                    )
+                }
+            } else {
+                runCatching { deleteDbAndSidecars(scratchFile) }
+            }
         }
     }
 
@@ -299,12 +418,27 @@ internal object SqliteSchemaInspector {
      * the live `-wal` file has size 0, guaranteeing all committed database pages are already
      * present in the copied main file.
      */
-    fun normalizeCopyToDeleteJournalMode(snapshotFile: File) {
+    fun normalizeCopyToDeleteJournalMode(
+        snapshotFile: File,
+        liveDbFile: File? = null
+    ) {
+        var stage = "header patch"
+        var primaryFailure: Throwable? = null
         try {
             if (!snapshotFile.isFile || snapshotFile.length() < SQLITE_HEADER_MIN_BYTES) {
+                val cause = IllegalStateException(
+                    "Snapshot ${snapshotFile.name} is missing or smaller than $SQLITE_HEADER_MIN_BYTES bytes (length=${snapshotFile.length()})."
+                )
                 throw BackupRestoreException(
                     BackupErrorReason.CORRUPT_OR_TAMPERED,
-                    "Snapshot ${snapshotFile.name} is missing or smaller than a valid SQLite header."
+                    SnapshotDiagnosticDumper.buildStageFailureMessage(
+                        prefix = "Failed normalizing SQLite header for ${snapshotFile.name}",
+                        stage = stage,
+                        cause = cause,
+                        copyFile = snapshotFile,
+                        liveDbFile = liveDbFile
+                    ),
+                    cause
                 )
             }
             RandomAccessFile(snapshotFile, "rw").use { raf ->
@@ -312,9 +446,17 @@ internal object SqliteSchemaInspector {
                 raf.seek(0L)
                 raf.readFully(headerBefore)
                 if (!headerBefore.copyOfRange(0, SQLITE_HEADER_MAGIC.size).contentEquals(SQLITE_HEADER_MAGIC)) {
+                    val cause = IllegalStateException("Invalid SQLite header magic before normalization.")
                     throw BackupRestoreException(
                         BackupErrorReason.CORRUPT_OR_TAMPERED,
-                        "Invalid SQLite header magic before normalization for ${snapshotFile.name}."
+                        SnapshotDiagnosticDumper.buildStageFailureMessage(
+                            prefix = "Failed normalizing SQLite header for ${snapshotFile.name}",
+                            stage = stage,
+                            cause = cause,
+                            copyFile = snapshotFile,
+                            liveDbFile = liveDbFile
+                        ),
+                        cause
                     )
                 }
 
@@ -333,14 +475,58 @@ internal object SqliteSchemaInspector {
                 raf.seek(0L)
                 raf.readFully(headerAfter)
                 if (!headerAfter.copyOfRange(0, SQLITE_HEADER_MAGIC.size).contentEquals(SQLITE_HEADER_MAGIC)) {
+                    val cause = IllegalStateException("Invalid SQLite header magic after normalization.")
                     throw BackupRestoreException(
                         BackupErrorReason.CORRUPT_OR_TAMPERED,
-                        "Invalid SQLite header magic after normalization for ${snapshotFile.name}."
+                        SnapshotDiagnosticDumper.buildStageFailureMessage(
+                            prefix = "Failed normalizing SQLite header for ${snapshotFile.name}",
+                            stage = stage,
+                            cause = cause,
+                            copyFile = snapshotFile,
+                            liveDbFile = liveDbFile
+                        ),
+                        cause
                     )
                 }
             }
+        } catch (e: BackupRestoreException) {
+            primaryFailure = e
+            throw e
+        } catch (e: Exception) {
+            primaryFailure = e
+            val reason = if (e is IOException) BackupErrorReason.IO_ERROR else BackupErrorReason.CORRUPT_OR_TAMPERED
+            throw BackupRestoreException(
+                reason,
+                SnapshotDiagnosticDumper.buildStageFailureMessage(
+                    prefix = "Failed normalizing SQLite header for ${snapshotFile.name}",
+                    stage = stage,
+                    cause = e,
+                    copyFile = snapshotFile,
+                    liveDbFile = liveDbFile
+                ),
+                e
+            )
         } finally {
-            deleteSidecarsOnly(snapshotFile)
+            if (primaryFailure == null) {
+                try {
+                    stage = "delete sidecars"
+                    deleteSidecarsOnly(snapshotFile)
+                } catch (e: Exception) {
+                    throw BackupRestoreException(
+                        BackupErrorReason.IO_ERROR,
+                        SnapshotDiagnosticDumper.buildStageFailureMessage(
+                            prefix = "Failed normalizing SQLite header for ${snapshotFile.name}",
+                            stage = "delete sidecars",
+                            cause = e,
+                            copyFile = snapshotFile,
+                            liveDbFile = liveDbFile
+                        ),
+                        e
+                    )
+                }
+            } else {
+                runCatching { deleteSidecarsOnly(snapshotFile) }
+            }
         }
     }
 
@@ -783,8 +969,16 @@ class BackupRestoreEngine(
                     destFile = customDbCopy
                 )
 
-                val userSchema = SqliteSchemaInspector.inspectCopy(userDbCopy, File(workDir, "inspect"))
-                val customSchema = SqliteSchemaInspector.inspectCopy(customDbCopy, File(workDir, "inspect"))
+                val userSchema = SqliteSchemaInspector.inspectCopy(
+                    dbFile = userDbCopy,
+                    scratchDir = File(workDir, "inspect"),
+                    liveDbFile = context.getDatabasePath(BackupArchiveSpec.ENTRY_USER_DB)
+                )
+                val customSchema = SqliteSchemaInspector.inspectCopy(
+                    dbFile = customDbCopy,
+                    scratchDir = File(workDir, "inspect"),
+                    liveDbFile = context.getDatabasePath(BackupArchiveSpec.ENTRY_CUSTOM_FOODS_DB)
+                )
 
                 val appSettingsFile = File(workDir, BackupArchiveSpec.ENTRY_APP_SETTINGS)
                 val (appSettingsJson, appSettingsKeys) = exportPrefsJson(PrefStore.APP_SETTINGS)
@@ -898,14 +1092,18 @@ class BackupRestoreEngine(
                 openedOut = null
                 documentAccessor.deletePartialFile(uri)
             }
-            BackupOutcome.Failure(reason = bre.reason, detail = bre.message)
+            BackupOutcome.Failure(reason = bre.reason, detail = bre.message, cause = bre)
         } catch (e: Exception) {
             withContext(NonCancellable + ioDispatcher) {
                 runCatching { openedOut?.close() }
                 openedOut = null
                 documentAccessor.deletePartialFile(uri)
             }
-            BackupOutcome.Failure(reason = BackupErrorReason.IO_ERROR, detail = e.message)
+            BackupOutcome.Failure(
+                reason = BackupErrorReason.IO_ERROR,
+                detail = "Backup failed: cause=${SnapshotDiagnosticDumper.formatCauseChain(e)}",
+                cause = e
+            )
         } finally {
             if (!completed) {
                 withContext(NonCancellable + ioDispatcher) {
@@ -1269,53 +1467,91 @@ class BackupRestoreEngine(
         dbFileName: String,
         destFile: File
     ) {
-        val sqliteDb = roomDb.openHelper.writableDatabase
         val liveFile = context.getDatabasePath(dbFileName)
         val liveWalFile = File(liveFile.path + "-wal")
-
-        var copied = false
-        for (attempt in 1..MAX_CHECKPOINT_RETRIES) {
-            val checkpointOk = checkpointOverride?.invoke(roomDb, dbFileName) ?: run {
-                sqliteDb.query("PRAGMA wal_checkpoint(TRUNCATE)").use { c ->
-                    if (c.moveToFirst()) c.getInt(0) == 0 else true
-                }
-            }
-            if (!checkpointOk) {
-                delay(CHECKPOINT_RETRY_DELAY_MS)
-                continue
-            }
-
-            // Acquire write-blocking SQLite lock ONLY during fast file verification + local copy.
-            var walEmptyDuringLock = false
-            sqliteDb.beginTransaction()
-            try {
-                val walLength = if (liveWalFile.exists()) liveWalFile.length() else 0L
-                if (walLength == 0L) {
-                    if (!liveFile.exists()) {
-                        throw BackupRestoreException(
-                            BackupErrorReason.IO_ERROR,
-                            "Live database $dbFileName does not exist on disk."
-                        )
+        var stage = "open-writable"
+        try {
+            val sqliteDb = roomDb.openHelper.writableDatabase
+            var copied = false
+            for (attempt in 1..MAX_CHECKPOINT_RETRIES) {
+                stage = "checkpoint"
+                val checkpointOk = checkpointOverride?.invoke(roomDb, dbFileName) ?: run {
+                    sqliteDb.query("PRAGMA wal_checkpoint(TRUNCATE)").use { c ->
+                        if (c.moveToFirst()) c.getInt(0) == 0 else true
                     }
-                    liveFile.copyTo(destFile, overwrite = true)
-                    walEmptyDuringLock = true
                 }
-            } finally {
-                sqliteDb.endTransaction()
+                if (!checkpointOk) {
+                    delay(CHECKPOINT_RETRY_DELAY_MS)
+                    continue
+                }
+
+                // Acquire write-blocking SQLite lock ONLY during fast file verification + local copy.
+                var walEmptyDuringLock = false
+                stage = "lock-db"
+                sqliteDb.beginTransaction()
+                try {
+                    stage = "copy-live"
+                    val walLength = if (liveWalFile.exists()) liveWalFile.length() else 0L
+                    if (walLength == 0L) {
+                        if (!liveFile.exists()) {
+                            val cause = IOException("Live database $dbFileName does not exist on disk.")
+                            throw BackupRestoreException(
+                                BackupErrorReason.IO_ERROR,
+                                SnapshotDiagnosticDumper.buildStageFailureMessage(
+                                    prefix = "Snapshot failed for $dbFileName",
+                                    stage = stage,
+                                    cause = cause,
+                                    copyFile = destFile,
+                                    liveDbFile = liveFile
+                                ),
+                                cause
+                            )
+                        }
+                        liveFile.copyTo(destFile, overwrite = true)
+                        walEmptyDuringLock = true
+                    }
+                } finally {
+                    sqliteDb.endTransaction()
+                }
+
+                if (walEmptyDuringLock) {
+                    stage = "header patch"
+                    SqliteSchemaInspector.normalizeCopyToDeleteJournalMode(destFile, liveFile)
+                    copied = true
+                    break
+                }
+                delay(CHECKPOINT_RETRY_DELAY_MS)
             }
 
-            if (walEmptyDuringLock) {
-                SqliteSchemaInspector.normalizeCopyToDeleteJournalMode(destFile)
-                copied = true
-                break
+            if (!copied) {
+                val cause = IllegalStateException(
+                    "Could not cleanly checkpoint $dbFileName after $MAX_CHECKPOINT_RETRIES attempts."
+                )
+                throw BackupRestoreException(
+                    BackupErrorReason.DATABASE_BUSY,
+                    SnapshotDiagnosticDumper.buildStageFailureMessage(
+                        prefix = "Snapshot failed for $dbFileName",
+                        stage = "checkpoint",
+                        cause = cause,
+                        copyFile = destFile,
+                        liveDbFile = liveFile
+                    ),
+                    cause
+                )
             }
-            delay(CHECKPOINT_RETRY_DELAY_MS)
-        }
-
-        if (!copied) {
+        } catch (bre: BackupRestoreException) {
+            throw bre
+        } catch (e: Exception) {
             throw BackupRestoreException(
-                BackupErrorReason.DATABASE_BUSY,
-                "Could not cleanly checkpoint $dbFileName after $MAX_CHECKPOINT_RETRIES attempts."
+                BackupErrorReason.IO_ERROR,
+                SnapshotDiagnosticDumper.buildStageFailureMessage(
+                    prefix = "Snapshot failed for $dbFileName",
+                    stage = stage,
+                    cause = e,
+                    copyFile = destFile,
+                    liveDbFile = liveFile
+                ),
+                e
             )
         }
     }
