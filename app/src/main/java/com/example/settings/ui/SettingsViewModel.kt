@@ -10,7 +10,8 @@ import com.example.settings.domain.WeightUnit
 import kotlinx.coroutines.flow.StateFlow
 
 class SettingsViewModel(
-    private val appSettings: AppSettings
+    private val appSettings: AppSettings,
+    val lastBackupTimestampMs: StateFlow<Long> = kotlinx.coroutines.flow.MutableStateFlow(0L)
 ) : ViewModel() {
 
     val themeMode: StateFlow<ThemeMode> = appSettings.themeMode

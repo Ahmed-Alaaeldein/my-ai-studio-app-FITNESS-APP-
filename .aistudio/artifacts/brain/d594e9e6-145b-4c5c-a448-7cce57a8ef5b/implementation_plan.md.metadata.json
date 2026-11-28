@@ -1,0 +1,6 @@
+{
+  "summary":  "Revised Phase 15A Backup & Restore Step 0 implementation plan incorporating all P1-P11 conditions: startup pending-restore apply & rollback, stale WAL cleanup test, strict WAL-empty snapshot verification, appId/identityHash/streaming byteSize checks, flat 5-entry ZIP manifest, typed prefs allow-list, free-space checks, approved Auto Backup XML exclusions, fresh-install flow, and safety-copy lifecycle.",
+  "updatedAt":  "2026-11-28T06:32:26.564840712Z",
+  "requestFeedback":  true,
+  "userFacing":  true
+}

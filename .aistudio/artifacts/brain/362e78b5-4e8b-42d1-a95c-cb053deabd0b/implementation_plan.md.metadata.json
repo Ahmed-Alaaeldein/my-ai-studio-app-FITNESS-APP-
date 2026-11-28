@@ -1,0 +1,6 @@
+{
+  "summary":  "Revised Phase 12G plan split into 12G-A (immediate scope under conditions A1-A9: landscape-only consumeWindowInsets, adaptive-fit MainNavigationRail at maxHeight < 480dp && maxWidth >= 480dp with single NavHost call site, Foods pinned search + single LazyColumn, all non-two-pane screen/dialog scroll fixes, lean matrix test plan, zero ViewModel edits, zero existing test edits) and 12G-B (deferred two-pane Exercise Detail & Muscle 3D Lab).",
+  "updatedAt":  "2026-11-24T05:58:21.557980058Z",
+  "requestFeedback":  true,
+  "userFacing":  true
+}

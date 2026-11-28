@@ -15,6 +15,7 @@ class WorkoutFitnessApplication : Application() {
 
     override fun onCreate() {
         super.onCreate()
+        com.example.backup.data.StartupRestoreApplier.applyPendingOrRecoverBeforeDbInit(this)
         container = DefaultAppContainer(this)
 
         // Initialize food reference database (USDA import if needed, or fallback seeding)

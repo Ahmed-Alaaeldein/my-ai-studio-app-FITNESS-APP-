@@ -6,8 +6,13 @@
    See https://developer.android.com/about/versions/12/backup-restore
 -->
 <full-backup-content>
-    <!--
-   <include domain="sharedpref" path="."/>
-   <exclude domain="sharedpref" path="device.xml"/>
--->
+    <!-- Cache directories (cacheDir) are automatically excluded by Android OS Auto Backup. -->
+    <exclude domain="database" path="food_reference.db" />
+    <exclude domain="database" path="food_reference.db-wal" />
+    <exclude domain="database" path="food_reference.db-shm" />
+    <exclude domain="database" path="exercise_reference.db" />
+    <exclude domain="database" path="exercise_reference.db-wal" />
+    <exclude domain="database" path="exercise_reference.db-shm" />
+    <exclude domain="file" path="restore_safety" />
+    <exclude domain="file" path="pending_restore" />
 </full-backup-content>

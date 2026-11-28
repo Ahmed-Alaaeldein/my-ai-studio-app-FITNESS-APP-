@@ -77,6 +77,7 @@ fun SettingsScreen(
     onNavigateToLicenses: () -> Unit = {},
     onNavigateToMuscle3dLab: () -> Unit = {},
     onNavigateToExportData: () -> Unit = {},
+    onNavigateToBackupRestore: () -> Unit = {},
     onNavigateToHealthConnect: () -> Unit = {},
     onNavigateToDiagnostics: () -> Unit = {},
     modifier: Modifier = Modifier
@@ -87,6 +88,7 @@ fun SettingsScreen(
     val calorieTarget by viewModel.calorieTargetKcal.collectAsStateWithLifecycle()
     val onlineBarcodeLookupEnabled by viewModel.onlineBarcodeLookupEnabled.collectAsStateWithLifecycle()
     val muscleMappingMode by viewModel.muscleMappingMode.collectAsStateWithLifecycle()
+    val lastBackupTimestampMs by viewModel.lastBackupTimestampMs.collectAsStateWithLifecycle()
 
     Column(
         modifier = modifier
@@ -652,6 +654,20 @@ fun SettingsScreen(
                         value = "",
                         onClick = onNavigateToExportData,
                         testTag = "settings_row_export_data"
+                    )
+                    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                    val formattedLastBackup = com.example.backup.ui.formatTimestampForDisplay(lastBackupTimestampMs)
+                    val backupSubtitle = if (formattedLastBackup != null) {
+                        stringResource(R.string.settings_row_backup_restore_last_backup, formattedLastBackup)
+                    } else {
+                        stringResource(R.string.settings_row_backup_restore_no_backup)
+                    }
+                    SettingsNavigationRow(
+                        title = stringResource(R.string.settings_row_backup_restore),
+                        subtitle = backupSubtitle,
+                        value = "",
+                        onClick = onNavigateToBackupRestore,
+                        testTag = "settings_row_backup_restore"
                     )
                     HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
                     SettingsNavigationRow(

@@ -43,6 +43,7 @@ interface AppContainer {
     val muscleInfoProvider: com.example.muscle3d.domain.MuscleInfoProvider
     val exportDataGatherer: com.example.export.domain.ExportDataGatherer
     val healthConnectGateway: com.example.healthconnect.domain.HealthConnectGateway
+    val backupRestoreRepository: com.example.backup.data.BackupRestoreGateway
 }
 
 class DefaultAppContainer(private val context: Context) : AppContainer {
@@ -169,5 +170,9 @@ class DefaultAppContainer(private val context: Context) : AppContainer {
 
     override val healthConnectGateway: com.example.healthconnect.domain.HealthConnectGateway by lazy {
         com.example.healthconnect.domain.RealHealthConnectGateway(context = context)
+    }
+
+    override val backupRestoreRepository: com.example.backup.data.BackupRestoreGateway by lazy {
+        com.example.backup.data.BackupRestoreEngine(context = context)
     }
 }

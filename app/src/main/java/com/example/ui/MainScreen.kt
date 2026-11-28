@@ -146,6 +146,25 @@ fun MainScreen(
     val snackbarHostState = remember { SnackbarHostState() }
     val coroutineScope = rememberCoroutineScope()
 
+    LaunchedEffect(Unit) {
+        val startupResult = app.container.backupRestoreRepository.consumeStartupRestoreResult()
+        if (startupResult != null) {
+            val messageRes = when (startupResult) {
+                com.example.backup.domain.StartupRestoreResult.RESTORED ->
+                    R.string.backup_restore_result_restored
+                com.example.backup.domain.StartupRestoreResult.UNDONE ->
+                    R.string.backup_restore_result_undone
+                com.example.backup.domain.StartupRestoreResult.RESTORED_AFTER_INTERRUPTION ->
+                    R.string.backup_restore_result_interrupted_recovered
+                com.example.backup.domain.StartupRestoreResult.ROLLED_BACK_ERROR ->
+                    R.string.backup_restore_result_rolled_back
+                com.example.backup.domain.StartupRestoreResult.ROLLBACK_FAILED ->
+                    R.string.backup_restore_result_rollback_failed
+            }
+            snackbarHostState.showSnackbar(context.getString(messageRes))
+        }
+    }
+
     val lifecycleOwner = androidx.lifecycle.compose.LocalLifecycleOwner.current
     DisposableEffect(context, lifecycleOwner) {
         val window = (context as? Activity)?.window
@@ -200,7 +219,8 @@ fun MainScreen(
 
     val hideBottomBar = navBackStackEntry?.destination?.route == Screen.BarcodeScanner.route ||
         navBackStackEntry?.destination?.route == Screen.Muscle3dLab.route ||
-        navBackStackEntry?.destination?.route == Screen.ExportData.route
+        navBackStackEntry?.destination?.route == Screen.ExportData.route ||
+        navBackStackEntry?.destination?.route == Screen.BackupRestore.route
 
     MainShell(
         navController = navController,
@@ -288,6 +308,9 @@ fun MainScreen(
                     onNavigateToExportData = {
                         navController.navigate(Screen.ExportData.route)
                     },
+                    onNavigateToBackupRestore = {
+                        navController.navigate(Screen.BackupRestore.route)
+                    },
                     onNavigateToHealthConnect = {
                         navController.navigate(Screen.HealthConnect.route)
                     },
@@ -314,6 +337,20 @@ fun MainScreen(
                 val viewModel: com.example.export.ui.ExportViewModel =
                     viewModel(factory = AppViewModelProvider.Factory)
                 com.example.export.ui.ExportScreen(
+                    viewModel = viewModel,
+                    onNavigateBack = {
+                        navController.popBackStack()
+                    },
+                    onShowMessage = { message ->
+                        snackbarHostState.currentSnackbarData?.dismiss()
+                        snackbarHostState.showSnackbar(message)
+                    }
+                )
+            }
+            composable(Screen.BackupRestore.route) {
+                val viewModel: com.example.backup.ui.BackupRestoreViewModel =
+                    viewModel(factory = AppViewModelProvider.Factory)
+                com.example.backup.ui.BackupRestoreScreen(
                     viewModel = viewModel,
                     onNavigateBack = {
                         navController.popBackStack()

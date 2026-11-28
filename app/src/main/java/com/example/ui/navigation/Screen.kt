@@ -217,6 +217,10 @@ sealed class Screen(
         const val route = "export_data"
     }
 
+    object BackupRestore {
+        const val route = "backup_restore"
+    }
+
     object HealthConnect {
         const val route = "health_connect"
     }

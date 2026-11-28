@@ -21,7 +21,8 @@ object AppViewModelProvider {
         initializer {
             val app = workoutFitnessApplication()
             SettingsViewModel(
-                appSettings = app.container.appSettings
+                appSettings = app.container.appSettings,
+                lastBackupTimestampMs = app.container.backupRestoreRepository.lastBackupTimestampMs
             )
         }
         initializer {
@@ -212,6 +213,12 @@ object AppViewModelProvider {
             val app = workoutFitnessApplication()
             com.example.healthconnect.ui.HealthConnectViewModel(
                 gateway = app.container.healthConnectGateway
+            )
+        }
+        initializer {
+            val app = workoutFitnessApplication()
+            com.example.backup.ui.BackupRestoreViewModel(
+                gateway = app.container.backupRestoreRepository
             )
         }
     }
