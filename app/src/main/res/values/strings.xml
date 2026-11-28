@@ -1,0 +1,1019 @@
+<resources>
+    <string name="app_name">Workout &amp; Fitness</string>
+
+    <!-- Navigation Tabs -->
+    <string name="tab_diary">Diary</string>
+    <string name="tab_foods">Foods</string>
+    <string name="tab_workouts">Workouts</string>
+    <string name="tab_progress">Progress</string>
+
+    <!-- Screen Titles & Section Headers -->
+    <string name="title_diary">Daily Summary</string>
+    <string name="title_foods">Foods Library</string>
+    <string name="title_food_detail">Food Details</string>
+    <string name="title_workouts">Exercise Workouts</string>
+    <string name="title_progress">Body &amp; Progress</string>
+    <string name="title_settings">Settings</string>
+    <string name="section_theme">Theme</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="action_settings">Settings</string>
+    <string name="section_nutrition_facts">Nutrition Facts</string>
+    <string name="section_daily_summary">Daily Nutrition Summary</string>
+
+    <!-- Foods Search & Results -->
+    <string name="foods_search_placeholder">Search foods (e.g. egg, salmon, oats)...</string>
+    <string name="foods_empty_search">No Foods Found</string>
+    <string name="foods_empty_search_desc">Try searching for a different food or ingredient.</string>
+    <string name="foods_search_prompt">Search reference foods to view nutrients and add to your daily diary.</string>
+    <string name="foods_search_hint">Type to search foods</string>
+    <string name="foods_recent_header">Recent foods</string>
+    <string name="foods_updating_database">Updating food database…</string>
+    <string name="food_import_error">Failed to update food database</string>
+    <string name="action_retry">Retry</string>
+    <string name="food_no_longer_available">Food no longer available</string>
+    <string name="attribution_usda">Nutrition data: USDA FoodData Central (CC0)</string>
+    <string name="badge_sample">SAMPLE</string>
+    <string name="source_sr_legacy">USDA SR Legacy</string>
+    <string name="source_foundation">Foundation</string>
+    <string name="source_sample">Sample</string>
+
+    <!-- Food Detail Screen -->
+    <string name="badge_sample_data">SAMPLE DATA</string>
+    <string name="label_amount">Amount</string>
+    <string name="label_amount_with_unit">Amount (%1$s)</string>
+    <string name="label_unit">Unit</string>
+    <string name="label_meal">Meal</string>
+    <string name="label_date">Date</string>
+    <string name="action_add_to_diary">Add to Diary</string>
+    <string name="msg_added_to_diary">Added %1$s to %2$s!</string>
+    <string name="error_invalid_amount">Please enter a valid amount (minimum 0.1)</string>
+    <string name="unit_grams">g</string>
+    <string name="unit_ounces">oz</string>
+
+    <!-- Format Strings -->
+    <string name="format_equals_grams">= %1$s g</string>
+    <string name="format_kcal">%1$s kcal</string>
+    <string name="format_calorie_ratio">/ %1$s kcal</string>
+    <string name="format_over_budget_kcal">Over by %1$s kcal</string>
+    <string name="calorie_ring_content_desc">%1$s of %2$s kilocalories, protein %3$d percent, carbs %4$d percent, fat %5$d percent</string>
+    <string name="format_macro_ratio">%1$s / %2$s g</string>
+    <string name="format_nutrient_value">%1$s %2$s</string>
+    <string name="format_serving_detail">%1$s %2$s (%3$s g)</string>
+    <string name="format_meal_calories">%1$s kcal</string>
+    <string name="format_selected_body_part">Selected Body Part: %1$s</string>
+
+    <!-- Nutrient Categories -->
+    <string name="category_general">General</string>
+    <string name="category_vitamins">Vitamins</string>
+    <string name="category_minerals">Minerals</string>
+    <string name="category_carbohydrates">Carbohydrates</string>
+    <string name="category_lipids">Lipids</string>
+    <string name="category_protein">Protein</string>
+    <string name="format_category_nutrient_count">%1$d</string>
+    <string name="foods_preparing_database_progress">Preparing food database… %1$d%%</string>
+    <string name="foods_preparing_database">Preparing food database…</string>
+
+    <!-- Legacy / Alternate Nutrient Groups -->
+    <string name="nutrient_group_macros">Macronutrients</string>
+    <string name="nutrient_group_minerals">Minerals</string>
+    <string name="nutrient_group_vitamins">Vitamins</string>
+
+    <!-- Diary Date Navigation & Calorie Summary -->
+    <string name="label_today">Today</string>
+    <string name="label_calories">Calories</string>
+    <string name="label_target">Target</string>
+    <string name="label_consumed">Consumed</string>
+    <string name="label_remaining">Remaining</string>
+    <string name="label_over_budget">Over by</string>
+    <string name="label_protein">Protein</string>
+    <string name="label_carbs">Carbs</string>
+    <string name="label_fat">Fat</string>
+    <string name="label_kcal">kcal</string>
+    <string name="label_g">g</string>
+
+    <!-- Meals -->
+    <string name="meal_breakfast">Breakfast</string>
+    <string name="meal_lunch">Lunch</string>
+    <string name="meal_dinner">Dinner</string>
+    <string name="meal_snacks">Snacks</string>
+    <string name="empty_meal">No food logged for this meal</string>
+
+    <!-- Entry Actions Dialog -->
+    <string name="title_edit_entry">Edit Entry</string>
+    <string name="action_edit_entry">Edit</string>
+    <string name="action_delete_entry">Delete</string>
+    <string name="action_save">Save</string>
+    <string name="action_cancel">Cancel</string>
+
+    <!-- General Empty States -->
+    <string name="empty_diary_title">No Summary for Selected Day</string>
+    <string name="empty_diary_subtitle">Log your meals, calories, and completed workout sessions for today to view your daily tracking summary.</string>
+    <string name="empty_workouts_title">Workouts &amp; Exercises</string>
+    <string name="empty_workouts_subtitle">Browse exercises by body part or target muscle. The interactive muscle map will be available in the next phase.</string>
+    <string name="empty_progress_title">No Progress Recorded</string>
+    <string name="empty_progress_subtitle">Log body weight, circumference measurements, and personal records to visualize your fitness journey.</string>
+
+    <!-- Workouts Screen State Labels -->
+    <string name="label_selected_body_part">Selected Body Part</string>
+    <string name="label_selected_target">Selected Target</string>
+    <string name="label_all_body_parts">All</string>
+    <string name="label_all_targets">All</string>
+
+    <!-- Body Part Enum Labels -->
+    <string name="body_part_chest">Chest</string>
+    <string name="body_part_back">Back</string>
+    <string name="body_part_upper_arms">Upper Arms</string>
+    <string name="body_part_upper_legs">Upper Legs</string>
+    <string name="body_part_shoulders">Shoulders</string>
+    <string name="body_part_waist">Waist</string>
+    <string name="body_part_lower_arms">Lower Arms</string>
+    <string name="body_part_lower_legs">Lower Legs</string>
+    <string name="body_part_cardio">Cardio</string>
+    <string name="body_part_neck">Neck</string>
+
+    <!-- Accessibility / Actions -->
+    <string name="action_clear_filter">Clear Filter</string>
+    <string name="icon_empty_state_desc">Empty state graphic</string>
+    <string name="action_prev_day">Previous day</string>
+    <string name="action_next_day">Next day</string>
+    <string name="action_back">Back</string>
+
+    <!-- Phase 5B Profile & Energy Strings -->
+    <string name="title_profile_energy">Profile and Energy</string>
+    <string name="label_about_you">About you</string>
+    <string name="label_sex">Sex</string>
+    <string name="label_male">Male</string>
+    <string name="label_female">Female</string>
+    <string name="sex_reason_note">Used by the energy formula</string>
+    <string name="label_age">Age</string>
+    <string name="label_height">Height</string>
+    <string name="label_height_feet">Feet</string>
+    <string name="label_height_inches">Inches</string>
+    <string name="label_weight">Weight</string>
+    <string name="label_body_fat">Body fat % (optional)</string>
+    <string name="note_body_fat_accuracy">Body fat percent from scales or estimates is often inaccurate; a wrong value gives a wrong BMR</string>
+    <string name="error_age_range">Estimates here are for adults (18–100 years)</string>
+    <string name="error_height_range">Height must be between 120 and 230 cm</string>
+    <string name="error_weight_range">Weight must be between 30 and 300 kg</string>
+    <string name="error_body_fat_range">Body fat must be between 3% and 60%</string>
+    <string name="error_custom_activity_range">Custom activity must be between 0 and 5,000 kcal</string>
+    <string name="error_katch_requires_body_fat">Katch-McArdle requires a valid body fat percentage (3–60%)</string>
+    <string name="label_bmr_formula">BMR formula</string>
+    <string name="formula_mifflin">Mifflin-St Jeor</string>
+    <string name="formula_katch">Katch-McArdle</string>
+    <string name="label_activity_level">Activity level</string>
+    <string name="activity_no_activity">No Activity</string>
+    <string name="activity_no_activity_desc">BMR only. Recommended if you wear a tracker all day to prevent double-counting.</string>
+    <string name="activity_sedentary">Sedentary</string>
+    <string name="activity_sedentary_desc">Basic daily living (sitting, eating, working a desk job).</string>
+    <string name="activity_light">Lightly Active</string>
+    <string name="activity_light_desc">On your feet part of the day (e.g., teacher, retail salesman).</string>
+    <string name="activity_moderate">Moderately Active</string>
+    <string name="activity_moderate_desc">Moving frequently through the day (e.g., waiter, nurse, cleaning staff).</string>
+    <string name="activity_very">Very Active</string>
+    <string name="activity_very_desc">Intense daily activity or heavy physical labor (e.g., construction worker, pro athlete).</string>
+    <string name="activity_custom">Custom</string>
+    <string name="activity_custom_desc">Set your own fixed daily value for calories burned from activity.</string>
+    <string name="label_custom_activity_kcal">Calories burned by activity per day (added to your BMR)</string>
+    <string name="snackbar_target_set">Daily target set to %1$s kcal</string>
+    <string name="snackbar_target_reset">Daily target reset to 2,000 kcal</string>
+    <string name="label_weight_goal">Weight goal</string>
+    <string name="goal_maintain">Maintain</string>
+    <string name="goal_gain">Gain</string>
+    <string name="goal_lose">Lose</string>
+    <string name="format_kg_per_week">%1$s kg/week</string>
+    <string name="format_lb_per_week">%1$s lb/week</string>
+    <string name="label_how_calculated">How this is calculated</string>
+    <string name="how_calculated_explanation">BMR is the energy your body burns at rest to stay alive. Activity energy is added on top. Results are estimates, often varying by 10% or more for an individual.</string>
+    <string name="label_energy_maintain">Energy to maintain</string>
+    <string name="label_goal_adjustment">Goal adjustment</string>
+    <string name="label_daily_target">Daily target</string>
+    <string name="goal_estimate_note">Based on the common estimate of about 7,700 kcal per kg of body weight. It works as a short-term guide; real weight change slows over time as the body adapts.</string>
+    <string name="warning_below_bmr">This target is below your resting energy. Not recommended without medical supervision.</string>
+    <string name="action_confirm_below_bmr">I understand, use this target anyway</string>
+    <string name="action_use_target">Use %1$s kcal as my daily target</string>
+    <string name="action_reset_target">Reset to default (2,000 kcal)</string>
+    <string name="profile_footer_disclaimer">Not adjusted for pregnancy or breastfeeding. Estimates are not medical advice.</string>
+    <string name="dialog_update_target_title">Update your daily target?</string>
+    <string name="dialog_update_target_message">Update your daily target to %1$s kcal?</string>
+    <string name="action_update">Update</string>
+    <string name="action_keep_current">Keep current</string>
+
+    <!-- Settings Sections -->
+    <string name="settings_section_appearance">Appearance</string>
+    <string name="settings_section_profile">Profile</string>
+    <string name="settings_section_activity_goal">Activity and goal</string>
+    <string name="settings_section_daily_target">Daily calorie target</string>
+    <string name="settings_section_units">Units</string>
+    <string name="settings_section_about">About</string>
+    <string name="settings_target_calculated">Calculated from your profile</string>
+    <string name="settings_target_default">Default goal (2,000 kcal)</string>
+    <string name="action_recalculate">Recalculate</string>
+    <string name="settings_units_weight">Weight unit</string>
+    <string name="settings_units_height">Height unit</string>
+    <string name="unit_kg">kg</string>
+    <string name="unit_lb">lb</string>
+    <string name="unit_cm">cm</string>
+    <string name="unit_ft_in">ft / in</string>
+    <string name="about_app_version">Version 1.0.0</string>
+    <string name="about_nutrition_source">Nutrition data: USDA FoodData Central (CC0)</string>
+
+    <!-- First Run & Diary Prompts -->
+    <string name="title_initial_setup">Set up your profile</string>
+    <string name="initial_setup_subtitle">Enter your body details to calculate your daily energy target.</string>
+    <string name="action_calculate_my_target">Calculate my target</string>
+    <string name="action_skip_for_now">Skip for now</string>
+    <string name="diary_prompt_title">Set your daily target</string>
+    <string name="diary_prompt_subtitle">Enter your body details to calculate your calories.</string>
+    <string name="action_enter_details">Enter details</string>
+    <string name="action_not_now">Not now</string>
+    <string name="label_default_goal">default goal</string>
+
+    <!-- Day Report Strings -->
+    <string name="title_day_report">Day Report</string>
+    <string name="action_open_day_report">Open full day report</string>
+    <string name="action_full_day_report">Full day report</string>
+    <string name="format_category_nutrients_count">%1$d nutrients</string>
+    <string name="format_partial_coverage">from %1$d of %2$d foods</string>
+    <string name="format_food_contribution">%1$s: %2$s %3$s</string>
+    <string name="format_no_data_food">no data: %1$s</string>
+    <string name="day_report_orphan_notice">%1$d entry could not be included: food no longer available</string>
+    <string name="day_report_orphans_notice">%1$d entries could not be included: foods no longer available</string>
+    <string name="day_report_disclaimer">Totals add only the values USDA reports for each food. A missing value is unknown, not zero.</string>
+    <string name="day_report_empty">No food logged for this day</string>
+    <string name="format_remaining_budget_kcal">%1$s kcal left</string>
+
+    <!-- Phase 6 Step A: Nutrient Targets Strings -->
+    <string name="title_nutrient_targets">Nutrient Targets</string>
+    <string name="settings_section_targets">Nutrition &amp; Targets</string>
+    <string name="settings_nutrient_targets_title">Nutrient targets</string>
+    <string name="settings_nutrient_targets_subtitle">Daily targets, maximum thresholds, and macros</string>
+    <string name="targets_banner_missing_profile">Enter your profile to load recommended targets</string>
+    <string name="action_profile_and_energy">Profile &amp; Energy</string>
+    <string name="targets_reference_missing">Reference targets are currently unavailable.</string>
+    <string name="targets_section_macro">Macro targets</string>
+    <string name="macro_mode_percent">Percent</string>
+    <string name="macro_mode_grams">Grams</string>
+    <string name="macro_custom_protein">Custom protein</string>
+    <string name="macro_total_kcal_format">Total: %1$s kcal (target: %2$s kcal)</string>
+    <string name="macro_source_note">Ranges: NASEM DRI (AMDR)</string>
+    <string name="macro_edit_in_macro_card">Edit in Macro targets</string>
+    <string name="action_set_in_profile">Set in Profile and Energy</string>
+    <string name="targets_section_highlighted">Highlighted nutrients</string>
+    <string name="action_edit_highlighted">Edit</string>
+    <string name="highlighted_limit_reached">Maximum 8 nutrients can be highlighted.</string>
+    <string name="highlighted_dialog_title">Choose Highlighted Nutrients</string>
+    <string name="highlighted_count_format">%1$d of 8 selected</string>
+    <string name="nutrient_no_database_values">No database values: totals will not include this</string>
+    <string name="nutrient_no_published_reference">No published daily reference. Set your own.</string>
+    <string name="label_max_threshold">Max threshold</string>
+    <string name="label_custom">Custom</string>
+    <string name="label_visible">Visible</string>
+    <string name="label_ul_max">Upper limit (UL)</string>
+    <string name="label_cdrr_max">Reduction level (CDRR)</string>
+    <string name="help_type_rda">Recommended Dietary Allowance (RDA)</string>
+    <string name="help_type_ai">Adequate Intake (AI)</string>
+    <string name="help_type_none">No published daily reference</string>
+    <string name="help_supplement_only_note">This upper limit applies to supplements, not food.</string>
+    <string name="help_preformed_vitamin_a_note">This upper limit applies to preformed vitamin A (retinol), not carotenoids.</string>
+    <string name="help_band_format">Reference band: %1$s (%2$s)</string>
+    <string name="help_sheet_title">Nutrient Information</string>
+    <string name="action_reset_all_targets">Reset all targets to defaults</string>
+    <string name="action_reset">Reset</string>
+    <string name="reset_targets_confirm_title">Reset all targets?</string>
+    <string name="reset_targets_confirm_message">This will reset all nutrient targets, maximum thresholds, and macro targets to recommended defaults.</string>
+    <string name="targets_reset_all_success">All targets reset to recommended defaults</string>
+    <string name="targets_highlight_limit_reached">Maximum 8 nutrients can be highlighted.</string>
+    <string name="amdr_warning_below">%1$s %2$.0f%% is below the recommended %3$.0f–%4$.0f%%</string>
+    <string name="amdr_warning_above">%1$s %2$.0f%% is above the recommended %3$.0f–%4$.0f%%</string>
+    <string name="amdr_warning_carbs_below_rda">Carbs %1$.0f g is below the recommended %2$.0f g RDA</string>
+    <string name="action_edit_targets">Edit targets</string>
+    <string name="day_report_reference_footer">Reference values: NASEM Dietary Reference Intakes. Individual needs vary; these are not medical advice.</string>
+    <string name="day_report_over_max">Over upper limit</string>
+    <string name="day_report_above_cdrr">Above the recommended limit</string>
+    <string name="day_report_supplement_only_ul">Upper limit applies to supplements only</string>
+    <string name="day_report_water_note">Reference is total water including drinks</string>
+    <string name="day_report_some_foods_no_data">Some foods do not report this nutrient</string>
+    <string name="day_report_percent_of_target">%1$d%% of %2$s %3$s</string>
+    <string name="day_report_at_least_percent_of_target">at least %1$d%% of %2$s %3$s</string>
+
+    <!-- Nutrient Radar Chart -->
+    <string name="radar_title">Nutrient balance</string>
+    <string name="radar_fallback_message">Choose at least 3 highlighted nutrients to see the radar</string>
+    <string name="radar_action_choose_nutrients">Choose nutrients</string>
+    <string name="radar_empty_day_message">Log food to see your nutrient balance</string>
+    <string name="radar_target_ring_legend">100% Target</string>
+    <string name="radar_status_not_reported">Not reported</string>
+    <string name="radar_status_partial">Partial data</string>
+    <string name="radar_status_no_target">No target set</string>
+    <string name="radar_status_over_max">Over limit</string>
+    <string name="radar_status_over_cdrr">Over recommended limit (CDRR)</string>
+    <string name="radar_chart_content_desc">Nutrient radar chart showing highlighted nutrient targets and intake</string>
+
+    <!-- Custom Foods -->
+    <string name="badge_custom">CUSTOM</string>
+    <string name="source_custom">Custom</string>
+    <string name="custom_food_validation_empty_name">Food name cannot be empty</string>
+    <string name="custom_food_validation_missing_energy">Energy is required</string>
+    <string name="custom_food_validation_negative_value">Values cannot be negative</string>
+    <string name="custom_food_validation_energy_exceeds_max">Energy cannot exceed 900 kcal per 100g</string>
+    <string name="custom_food_validation_macros_exceed_100g">Total macros (protein, carbs, fat) cannot exceed 100g per 100g</string>
+    <string name="custom_food_validation_invalid_portion">Portions must have a name and gram weight greater than 0</string>
+    <string name="custom_food_validation_duplicate_portion">Duplicate portion name</string>
+    <string name="custom_food_validation_invalid_serving">Serving size must be greater than 0g</string>
+    <string name="custom_food_warning_energy_mismatch">Calculated calories from macros (%1$.0f kcal) differ from entered calories (%2$.0f kcal)</string>
+    <string name="custom_food_default_portion_100g">100 g</string>
+    <string name="custom_food_default_portion_serving">1 serving</string>
+
+    <!-- Phase 8B Custom Food Screens -->
+    <string name="title_my_foods">My foods</string>
+    <string name="title_new_custom_food">Create custom food</string>
+    <string name="title_edit_custom_food">Edit custom food</string>
+    <string name="action_create_food">Create food</string>
+    <string name="my_foods_row_label">My foods (%1$d)</string>
+    <string name="my_foods_empty_hint">Create your own foods, such as local dishes</string>
+    <string name="action_create_custom_from_this">Create custom food from this food</string>
+    <string name="action_edit_food">Edit</string>
+    <string name="source_custom_food">Custom food</string>
+    <string name="section_basics">Basics</string>
+    <string name="section_nutrition">Key nutrition</string>
+    <string name="section_micronutrients">Micronutrients (optional)</string>
+    <string name="section_portions">Portions</string>
+    <string name="label_custom_food_name">Food name</string>
+    <string name="label_custom_food_category">Category</string>
+    <string name="default_custom_category">Custom</string>
+    <string name="label_custom_food_note">Note (optional)</string>
+    <string name="label_serving_basis">Nutrient values are</string>
+    <string name="label_serving_basis_100g">Per 100 g</string>
+    <string name="label_serving_basis_serving">Per serving</string>
+    <string name="label_serving_size_g">Serving size (g)</string>
+    <string name="action_calculate_energy_from_macros">Calculate energy from macros</string>
+    <string name="warn_editing_past_days">Changes also apply to past days where you logged this food.</string>
+    <string name="dialog_delete_custom_food_title">Delete custom food?</string>
+    <string name="dialog_delete_custom_food_message">%1$d diary entries use this food. They will show a dash instead of their values.</string>
+    <string name="dialog_delete_custom_food_confirm">Delete</string>
+    <string name="dialog_discard_custom_food_title">Discard changes?</string>
+    <string name="dialog_discard_custom_food_message">You have unsaved changes. Are you sure you want to discard them?</string>
+    <string name="action_discard">Discard</string>
+    <string name="action_keep_editing">Keep editing</string>
+    <string name="action_add_portion">Add portion</string>
+    <string name="label_portion_name">Portion name</string>
+    <string name="label_portion_grams">Weight (g)</string>
+    <string name="search_micronutrients_placeholder">Filter micronutrients</string>
+    <string name="empty_my_foods_message">No custom foods yet</string>
+    <string name="msg_food_saved">Food saved</string>
+    <string name="msg_food_updated">Food updated</string>
+    <string name="msg_food_deleted">Food deleted</string>
+    <string name="custom_food_clone_name_format">%1$s (custom)</string>
+    <string name="content_desc_delete_food">Delete food</string>
+    <string name="content_desc_delete_portion">Delete portion</string>
+    <string name="label_macro_energy_kcal">Energy (kcal)</string>
+    <string name="label_macro_protein_g">Protein (g)</string>
+    <string name="label_macro_carbs_g">Carbs (g)</string>
+    <string name="label_macro_fat_g">Fat (g)</string>
+    <string name="error_enter_valid_number">Enter a valid number (0 or more)</string>
+    <string name="action_collapse">Collapse</string>
+    <string name="action_expand">Expand</string>
+    <string name="format_kcal_per_100g">%1$s kcal / 100g</string>
+    <string name="source_filter_prefix">Source: %1$s</string>
+    <string name="source_filter_all">All</string>
+    <string name="source_menu_all_sources">All sources</string>
+    <string name="source_foundation_foods">USDA Foundation Foods</string>
+    <string name="source_custom_foods_menu">My custom foods</string>
+    <string name="source_item_with_count">%1$s (%2$s)</string>
+    <string name="hint_search_in_source">Type to search in %1$s</string>
+    <string name="empty_search_in_source">No results in %1$s</string>
+    <string name="action_search_all_sources">Search all sources</string>
+    <string name="content_desc_source_filter">Filter foods by source</string>
+    <string name="label_is_supplement">This food is a dietary supplement (capsule, tablet, powder, drops)</string>
+    <string name="label_serving_weight_supplement">Serving weight (grams)</string>
+    <string name="helper_serving_weight_supplement">Weight of 1 capsule/tablet/scoop in grams. If unknown, 1 g is a reasonable default</string>
+    <string name="label_supplement_form">Supplement form</string>
+    <string name="hint_supplement_form">e.g. magnesium glycinate</string>
+    <string name="helper_supplement_micronutrients">Enter the amounts listed on the Supplement Facts panel. Nutrients you leave blank will not be reported</string>
+    <string name="default_supplement_category">Supplement</string>
+    <string name="default_supplement_portion_label">1 serving</string>
+    <string name="badge_supplement">Supplement</string>
+    <string name="food_detail_source_supplement_format">Custom food · Supplement · %1$s</string>
+    <string name="food_detail_source_supplement_no_form">Custom food · Supplement</string>
+    <string name="filter_all_foods">All</string>
+    <string name="filter_supplements_only">Supplements</string>
+    <string name="day_report_supplement_subtotal_with_ul">Supplements: %1$s %2$s (%3$d%% of supplement limit %4$s %2$s)</string>
+    <string name="day_report_supplement_above_ul">Above the supplement upper limit</string>
+    <string name="day_report_folate_supplement_note">Folate limit applies to synthetic folic acid from supplements and fortified foods, not naturally occurring food folate.</string>
+    <string name="day_report_supplement_subtotal_plain">Supplements: %1$s %2$s</string>
+    <string name="day_report_supplement_no_supplements_note">Upper limit applies to supplements only: no supplements logged today</string>
+    <string name="day_report_breakdown_portion_multiplier">%1$s &#215; %2$s (%3$s g)</string>
+    <string name="day_report_breakdown_portion_standard">%1$s %2$s (%3$s g)</string>
+
+    <!-- Phase 9A Exercise Library Strings -->
+    <string name="search_exercises_placeholder">Search exercises</string>
+    <string name="filter_source_label">Source: %1$s</string>
+    <string name="filter_source_label_with_count">Source: %1$s (%2$d)</string>
+    <string name="filter_source_button_all">Source: All</string>
+    <string name="filter_source_all_with_count">Source: All (%1$d)</string>
+    <string name="filter_source_all">All</string>
+    <string name="filter_muscle_label">Muscle: %1$s</string>
+    <string name="filter_muscle_button_all">Muscle: All</string>
+    <string name="filter_muscle_all">All muscles</string>
+    <string name="filter_equipment_label">Equipment: %1$s</string>
+    <string name="filter_equipment_button_all">Equipment: All</string>
+    <string name="filter_equipment_all">All equipment</string>
+    <string name="action_clear_filters">Clear filters</string>
+    <string name="action_clear_search">Clear search</string>
+    <string name="exercise_count_plural">%1$d exercises</string>
+    <string name="exercise_count_singular">%1$d exercise</string>
+    <string name="exercise_empty_matches">No exercises match</string>
+    <string name="exercise_importing_title">Preparing exercises…</string>
+    <string name="exercise_import_error">Failed to prepare exercise library</string>
+    <string name="exercise_not_found">Exercise not found</string>
+    <string name="exercise_no_animation">No animation available</string>
+    <string name="exercise_detail_primary_muscles">Primary: %1$s</string>
+    <string name="exercise_detail_secondary_muscles">Secondary: %1$s</string>
+    <string name="exercise_detail_equipment">Equipment: %1$s</string>
+    <string name="exercise_detail_equipment_raw">Equipment (as reported): %1$s</string>
+    <string name="exercise_detail_category">Category: %1$s</string>
+    <string name="exercise_detail_level">Level: %1$s</string>
+    <string name="exercise_detail_instructions_header">Instructions</string>
+    <string name="exercise_detail_footer_notice">Exercise media comes from third-party sets and is for personal use only.</string>
+    <string name="content_desc_exercise_media">Exercise animation</string>
+    <string name="content_desc_exercise_thumbnail">Exercise thumbnail</string>
+
+    <!-- Phase 9B Workout Logging Strings & Plurals -->
+    <string name="tab_mode_library">Library</string>
+    <string name="tab_mode_workout">Workout</string>
+    <string name="workout_empty_title">No exercises logged today</string>
+    <string name="workout_empty_subtitle">Add exercises to record your sets, weights, and reps.</string>
+    <string name="action_add_exercise">Add exercise</string>
+    <string name="action_add_set">Add set</string>
+    <string name="action_delete_workout">Delete workout</string>
+    <string name="action_remove_exercise">Remove exercise</string>
+    <string name="action_use_duration">Use duration</string>
+    <string name="label_set_number">Set</string>
+    <string name="label_set_row_number">%1$d</string>
+    <string name="label_reps_input">Reps</string>
+    <string name="label_duration_sec">Sec</string>
+    <string name="label_exercise_note">Exercise note (optional)</string>
+    <string name="label_workout_note">Workout note (optional)</string>
+    <string name="dialog_delete_workout_title">Delete workout?</string>
+    <string name="dialog_delete_workout_confirm">Delete</string>
+    <string name="dialog_delete_exercise_title">Remove exercise?</string>
+    <string name="dialog_delete_exercise_confirm">Remove</string>
+    <string name="action_add_to_workout">Add to today\'s workout</string>
+    <string name="msg_added_to_today_workout">Added to today\'s workout</string>
+    <string name="msg_already_in_today_workout">Already in today\'s workout</string>
+    <string name="action_open">Open</string>
+    <string name="action_view_exercise_details">View details</string>
+    <string name="workout_summary_line">%1$s · %2$s · %3$s %4$s</string>
+    <string name="workout_summary_no_volume">%1$s · %2$s</string>
+    <string name="workout_last_time_format">Last time: %1$s · %2$s · first %3$s</string>
+    <string name="workout_last_time_weight_reps">%1$s %2$s &#215; %3$d</string>
+    <string name="workout_last_time_reps_only">%1$d reps</string>
+    <string name="workout_last_time_duration_only">%1$d s</string>
+    <string name="workout_last_time_weight_duration">%1$s %2$s · %3$d s</string>
+    <string name="error_weight_range_1000">Weight must be between 0 and 1,000</string>
+    <string name="error_reps_range_999">Reps must be between 1 and 999</string>
+    <string name="error_duration_range_86400">Duration must be between 1 and 86,400 seconds</string>
+    <string name="error_set_needs_reps_or_duration">Enter reps or duration</string>
+    <string name="content_desc_delete_set">Delete set</string>
+    <string name="content_desc_exercise_menu">Exercise options</string>
+
+    <plurals name="workout_exercise_count">
+        <item quantity="one">%1$d exercise</item>
+        <item quantity="other">%1$d exercises</item>
+    </plurals>
+    <plurals name="workout_set_count">
+        <item quantity="one">%1$d set</item>
+        <item quantity="other">%1$d sets</item>
+    </plurals>
+    <plurals name="workout_rep_count">
+        <item quantity="one">%1$d rep</item>
+        <item quantity="other">%1$d reps</item>
+    </plurals>
+    <plurals name="dialog_delete_workout_message">
+        <item quantity="one">This will delete %1$d exercise and %2$d sets.</item>
+        <item quantity="other">This will delete %1$d exercises and %2$d sets.</item>
+    </plurals>
+
+    <!-- Phase 9C: Workout Routines -->
+    <string name="tab_mode_routines">Routines</string>
+    <string name="routines_empty_title">No routines yet</string>
+    <string name="routines_empty_subtitle">Create reusable workout templates with your favorite exercises and planned sets.</string>
+    <string name="action_create_routine">Create routine</string>
+    <string name="action_start_routine">Start</string>
+    <string name="action_start_a_routine">Start a routine</string>
+    <string name="action_save_as_routine">Save as routine</string>
+    <string name="action_rename_routine">Rename</string>
+    <string name="action_duplicate_routine">Duplicate</string>
+    <string name="action_delete_routine">Delete</string>
+    <string name="action_plan">Plan</string>
+    <string name="action_clear">Clear</string>
+    <string name="action_move_up">Move up</string>
+    <string name="action_move_down">Move down</string>
+    <string name="dialog_create_routine_title">New routine</string>
+    <string name="dialog_rename_routine_title">Rename routine</string>
+    <string name="dialog_delete_routine_title">Delete routine?</string>
+    <string name="dialog_save_workout_routine_title">Save workout as routine</string>
+    <string name="dialog_select_routine_title">Select a routine</string>
+    <string name="dialog_plan_title">Exercise plan</string>
+    <string name="label_routine_name">Routine name</string>
+    <string name="label_routine_note">Routine note (optional)</string>
+    <string name="label_plan_prefix">Plan: %1$s</string>
+    <string name="label_planned_sets">Planned sets (1–20)</string>
+    <string name="label_planned_reps">Planned reps (1–999)</string>
+    <string name="label_planned_weight">Planned weight (%1$s)</string>
+    <string name="label_planned_duration">Planned duration (seconds)</string>
+    <string name="error_routine_name_empty">Enter a routine name</string>
+    <string name="error_routine_name_too_long">Name must be 60 characters or fewer</string>
+    <string name="error_routine_name_duplicate">A routine with this name already exists</string>
+    <string name="error_routine_empty_workout">Workout has no exercises to save</string>
+    <string name="error_plan_sets_range">Sets must be between 1 and 20</string>
+    <string name="error_plan_reps_range">Reps must be between 1 and 999</string>
+    <string name="error_plan_weight_range">Weight must be between 0 and 1,000</string>
+    <string name="error_plan_duration_range">Duration must be between 1 and 86,400 seconds</string>
+    <string name="format_routine_copy_suffix">copy</string>
+    <string name="msg_routine_started_today">Started %1$s: %2$d added, %3$d already in today\'s workout</string>
+    <string name="msg_routine_started_day">Started %1$s: %2$d added, %3$d already in workout</string>
+    <string name="msg_routine_started_result">Started %1$s: %2$s, %3$s, %4$s</string>
+    <string name="content_desc_routine_menu">Routine options</string>
+
+    <string name="dialog_create_routine_confirm">Create</string>
+    <string name="dialog_start_routine_conflict_title">Add routine to workout?</string>
+    <string name="action_start_routine_add">Add to this workout</string>
+    <string name="action_start_routine_replace_unlogged">Replace unlogged exercises</string>
+
+    <plurals name="routines_exercise_count">
+        <item quantity="one">%1$d exercise</item>
+        <item quantity="other">%1$d exercises</item>
+    </plurals>
+    <plurals name="dialog_delete_routine_message">
+        <item quantity="one">Delete routine \"%1$s\" with %2$d exercise?</item>
+        <item quantity="other">Delete routine \"%1$s\" with %2$d exercises?</item>
+    </plurals>
+    <plurals name="dialog_start_routine_conflict_message">
+        <item quantity="one">This workout already has %1$d exercise. Replace will remove %2$d unlogged exercise and keep %3$d with logged sets.</item>
+        <item quantity="other">This workout already has %1$d exercises. Replace will remove %2$d unlogged exercises and keep %3$d with logged sets.</item>
+    </plurals>
+    <plurals name="start_routine_added">
+        <item quantity="one">%1$d added</item>
+        <item quantity="other">%1$d added</item>
+    </plurals>
+    <plurals name="start_routine_updated">
+        <item quantity="one">%1$d updated</item>
+        <item quantity="other">%1$d updated</item>
+    </plurals>
+    <plurals name="start_routine_unchanged">
+        <item quantity="one">%1$d unchanged</item>
+        <item quantity="other">%1$d unchanged</item>
+    </plurals>
+
+    <!-- Phase 9D: Muscle Map & Licenses Strings -->
+    <string name="muscle_region_chest">Chest</string>
+    <string name="muscle_region_abs">Abs</string>
+    <string name="muscle_region_obliques">Obliques</string>
+    <string name="muscle_region_biceps">Biceps</string>
+    <string name="muscle_region_triceps">Triceps</string>
+    <string name="muscle_region_deltoids">Shoulders</string>
+    <string name="muscle_region_forearm">Forearms</string>
+    <string name="muscle_region_trapezius">Traps</string>
+    <string name="muscle_region_upper_back">Upper Back</string>
+    <string name="muscle_region_lower_back">Lower Back</string>
+    <string name="muscle_region_gluteal">Glutes</string>
+    <string name="muscle_region_quadriceps">Quads</string>
+    <string name="muscle_region_hamstring">Hamstrings</string>
+    <string name="muscle_region_calves">Calves</string>
+    <string name="muscle_region_adductors">Adductors</string>
+    <string name="muscle_region_tibialis">Tibialis</string>
+    <string name="muscle_region_neck">Neck</string>
+    <string name="muscle_region_hip_flexors">Hip Flexors</string>
+
+    <string name="title_muscle_map">Muscle map</string>
+    <string name="action_toggle_front">Front</string>
+    <string name="action_toggle_back">Back</string>
+    <string name="action_include_secondary_muscles">Include secondary muscles</string>
+    <string name="action_clear_region">Clear muscle selection</string>
+    <string name="content_desc_muscle_map_front">Muscle map, front view</string>
+    <string name="content_desc_muscle_map_back">Muscle map, back view</string>
+    <string name="content_desc_muscle_map_selected">%1$s, %2$s selected</string>
+    <string name="content_desc_expand_muscle_map">Expand muscle map</string>
+    <string name="content_desc_collapse_muscle_map">Collapse muscle map</string>
+    <string name="legend_primary_muscles">Primary</string>
+    <string name="legend_secondary_muscles">Secondary</string>
+    <string name="title_trained_muscles">Trained muscles</string>
+    <string name="error_figure_load_fallback">Body map unavailable</string>
+
+    <string name="settings_row_licenses">Open-source licenses</string>
+    <string name="title_licenses">Open-source licenses</string>
+    <string name="license_body_highlighter_name">react-native-body-highlighter</string>
+    <string name="license_body_highlighter_author">Copyright (c) 2022 ELABBASSI Hicham</string>
+
+    <!-- Phase 10A Item 1 & Item 2 Strings -->
+    <string name="format_label_with_unit">%1$s (%2$s)</string>
+    <string name="format_total_bmr_multiplier">Total = BMR &#215; %1$s</string>
+    <string name="format_total_bmr_plus">Total = BMR + %1$d</string>
+    <string name="format_total_bmr_plus_custom">Total = BMR + custom</string>
+    <string name="format_kcal_per_day">%1$d kcal/day</string>
+    <string name="label_rate_per_week">Rate per week</string>
+    <string name="format_kcal_int">%1$d kcal</string>
+    <string name="format_goal_adjustment_plus_kcal">+%1$d kcal</string>
+    <string name="breakdown_bmr_mifflin">BMR = (10 &#215; %1$s) + (6.25 &#215; %2$s) - (5 &#215; %3$d) %4$s = %5$s kcal</string>
+    <string name="breakdown_lbm_katch">LBM = %1$s &#215; (1 - %2$s/100) = %3$s kg</string>
+    <string name="breakdown_bmr_katch">BMR = 370 + (21.6 &#215; %1$s) = %2$s kcal</string>
+    <string name="breakdown_total_custom">Total = BMR + %1$d = %2$d kcal</string>
+    <string name="breakdown_total_multiplier">Total = BMR &#215; %1$s = %2$d kcal</string>
+    <string name="breakdown_goal_maintain">Goal: Maintain (no adjustment)</string>
+    <string name="breakdown_goal_gain">Goal adjustment: +%1$d kcal</string>
+    <string name="breakdown_goal_lose">Goal adjustment: %1$d kcal</string>
+    <string name="breakdown_daily_target">Daily target = %1$d kcal</string>
+    <string name="action_add_food_meal">+ Add food</string>
+    <string name="foods_add_mode_meal_only">Adding to %1$s</string>
+    <string name="foods_add_mode_banner">Adding to %1$s &#183; %2$s</string>
+
+    <!-- Phase 10A Item 3: Bottom-bar Quick Add button & ModalBottomSheet -->
+    <string name="action_quick_add">Quick add</string>
+    <string name="quick_add_sheet_title">Quick add</string>
+    <string name="quick_add_log_food">Log food</string>
+    <string name="quick_add_log_food_subtitle">To %1$s &#183; %2$s</string>
+    <string name="quick_add_log_exercise">Log exercise</string>
+    <string name="quick_add_log_exercise_subtitle">Add to workout &#183; %1$s</string>
+    <string name="quick_add_create_food">Create custom food</string>
+    <string name="quick_add_create_food_subtitle">Save a personal food or supplement</string>
+    <string name="quick_add_start_routine">Start a routine</string>
+    <string name="quick_add_start_routine_subtitle">Open your saved workout templates</string>
+    <string name="label_quick_add_today">Today</string>
+
+    <!-- Phase 10B Step 1: Custom Food Barcode Field & Error Strings -->
+    <string name="label_custom_food_barcode">Barcode (optional)</string>
+    <string name="hint_custom_food_barcode">EAN-13, UPC-A, EAN-8, UPC-E, or QR</string>
+    <string name="action_scan_barcode">Scan</string>
+    <string name="action_clear_barcode">Clear barcode</string>
+    <string name="error_duplicate_barcode">This barcode is already saved on %1$s.</string>
+
+    <!-- Phase 10B Step 2: Quick Add Scan Action & Offline Barcode Scanner Strings -->
+    <string name="quick_add_scan_barcode">Scan barcode</string>
+    <string name="quick_add_scan_barcode_subtitle">Find saved foods or look up online</string>
+    <string name="title_barcode_scanner">Scan barcode</string>
+    <string name="content_desc_close_scanner">Close scanner</string>
+    <string name="content_desc_toggle_torch">Toggle flashlight</string>
+    <string name="scanner_framing_hint">Point camera at a barcode or QR label</string>
+    <string name="scanner_camera_unavailable">Camera preview is unavailable on this device. Enter the barcode manually below.</string>
+    <string name="scanner_looking_up">Looking up %1$s&#8230;</string>
+    <string name="scanner_rationale_title">Camera access for barcode scanning</string>
+    <string name="scanner_rationale_body">Allow camera access to scan EAN-13, UPC-A, EAN-8, UPC-E, or QR food labels on your device.</string>
+    <string name="action_allow_camera">Allow camera</string>
+    <string name="scanner_denied_title">Camera permission needed</string>
+    <string name="scanner_denied_body">Camera access was denied. Enable Camera permission in Settings to scan labels, or enter a barcode manually below.</string>
+    <string name="action_open_settings">Open settings</string>
+    <string name="action_try_again">Try again</string>
+    <string name="scanner_manual_label">Enter barcode manually</string>
+    <string name="scanner_manual_hint">Type EAN-13, UPC-A, EAN-8, or code</string>
+    <string name="scanner_manual_error_empty">Enter a barcode first.</string>
+    <string name="scanner_manual_error_check_digit">Invalid barcode check digit. Check the digits and try again.</string>
+    <string name="action_use_barcode">Use barcode</string>
+    <string name="action_find_barcode">Find</string>
+    <string name="scanner_not_found_title">No food with this barcode yet</string>
+    <string name="scanner_not_found_body">Scanned barcode: %1$s\n\nYour built-in food database has no barcodes — only foods you save with a barcode can be found by scanning. Online lookup is turned off in Settings.</string>
+    <string name="scanner_not_found_online_body">Scanned barcode: %1$s\n\nNot found in Open Food Facts either.</string>
+    <string name="action_create_custom_food_short">Create custom food</string>
+    <string name="action_scan_again">Scan again</string>
+
+    <!-- Phase 10D Step 2: Online Barcode Lookup (Open Food Facts) -->
+    <string name="settings_section_barcode_scanner">Barcode scanner</string>
+    <string name="settings_online_barcode_title">Look up unknown barcodes online</string>
+    <string name="settings_online_barcode_subtitle">Search Open Food Facts when a scanned barcode is not in your saved foods</string>
+    <string name="license_open_food_facts_name">Open Food Facts</string>
+    <string name="license_open_food_facts_author">Open Food Facts contributors · world.openfoodfacts.org</string>
+    <string name="license_open_food_facts_text">Online barcode lookups use product and nutrition data from the Open Food Facts database, made available under the Open Database License (ODbL 1.0). Individual database contents are made available under the Database Contents License (DbCL 1.0).</string>
+    <string name="action_cancel_lookup">Cancel</string>
+    <string name="action_retry_cooldown">Retry (%1$ds)</string>
+    <string name="scanner_online_error_title">Could not look up barcode</string>
+    <string name="scanner_online_error_no_connection">No internet connection while checking barcode %1$s. Check your connection or create a custom food manually.</string>
+    <string name="scanner_online_error_timeout">Open Food Facts timed out while checking barcode %1$s. Try again or create a custom food manually.</string>
+    <string name="scanner_online_error_rate_limited">Open Food Facts is rate-limiting requests right now (%1$s). Please wait a minute before trying again.</string>
+    <string name="scanner_online_error_server">Open Food Facts returned a server error while checking barcode %1$s. Try again later or create a custom food manually.</string>
+    <string name="scanner_online_error_invalid">The response from Open Food Facts could not be read for barcode %1$s. You can retry or create a custom food manually.</string>
+    <string name="title_off_preview">Product found</string>
+    <string name="off_preview_basis_per_100g">Values per 100 g</string>
+    <string name="off_preview_basis_per_100ml">Values per 100 ml</string>
+    <string name="off_preview_basis_badge_100g">per 100 g</string>
+    <string name="off_preview_basis_badge_100ml">per 100 ml</string>
+    <string name="off_preview_liquid_note">Stored on the app\'s 100 g serving scale (assuming ~1 g/ml).</string>
+    <string name="off_preview_incomplete_title">Data may be incomplete</string>
+    <string name="off_preview_incomplete_missing_body">Some core nutrition values are missing in Open Food Facts. Missing fields are kept blank (not treated as zero).</string>
+    <string name="off_preview_incomplete_inconsistent_body">Reported nutrition values exceed expected per-100 g bounds. Double-check the package label before relying on these totals.</string>
+    <string name="off_preview_section_macros">Energy &amp; macronutrients</string>
+    <string name="off_preview_section_other_nutrients">Other reported nutrients</string>
+    <string name="off_preview_section_portions">Serving sizes</string>
+    <string name="off_preview_label_energy">Energy</string>
+    <string name="off_preview_label_protein">Protein</string>
+    <string name="off_preview_label_carbs">Carbs</string>
+    <string name="off_preview_label_fat">Fat</string>
+    <string name="off_preview_value_missing">–</string>
+    <string name="off_preview_value_kcal">%1$s kcal</string>
+    <string name="off_preview_value_grams">%1$s g</string>
+    <string name="off_preview_portion_grams">%1$s g</string>
+    <string name="off_preview_attribution_footer">Data from Open Food Facts (ODbL) · Saved privately to your device once confirmed</string>
+    <string name="action_save_and_log">Save &amp; log food</string>
+    <string name="action_saving">Saving&#8230;</string>
+    <string name="action_open_existing_food">Open existing food</string>
+    <string name="off_preview_save_failed_message">Could not save this food on the device. Please try again.</string>
+
+    <!-- Phase 10E: Salt Equivalent Display & Package Label Input Helper -->
+    <string name="label_salt_equivalent">Salt (equivalent)</string>
+    <string name="label_salt_from_label_g">Salt from label (g)</string>
+    <string name="helper_salt_from_label">Fills Sodium automatically; only Sodium is saved</string>
+    <string name="error_salt_label_invalid_number">Enter a valid salt amount in grams</string>
+    <string name="error_salt_label_negative">Salt amount cannot be negative</string>
+    <string name="error_salt_label_too_large">Salt amount cannot exceed %1$s g</string>
+
+    <!-- Phase 9E: 3D Muscle Test Lab & License Placeholder -->
+    <string name="settings_row_muscle_3d_lab">3D muscle test (experimental)</string>
+    <string name="title_muscle_3d_lab">3D muscle test</string>
+    <string name="muscle_3d_loading">Loading 3D muscle model&#8230;</string>
+    <string name="muscle_3d_action_reset_camera">Reset camera</string>
+    <string name="muscle_3d_gesture_hint">Drag to orbit &#183; Pinch to zoom &#183; Two-finger drag to pan &#183; Double-tap to reset &#183; Tap mesh to pick</string>
+    <string name="muscle_3d_metrics_line">Load: %1$d ms &#183; Meshes: %2$d &#183; Tris: %3$d &#183; Frame (120 avg): %4$s ms &#183; Mem: +%5$s MB</string>
+    <string name="muscle_3d_debug_line">Touch D:%1$d M:%2$d U:%3$d P:%4$d &#183; Yaw:%5$s&#176; Pitch:%6$s&#176; Dist:%7$s &#183; Pan:%8$s,%9$s &#183; Resets:%10$d &#183; mapped %11$d / %12$d</string>
+    <string name="muscle_3d_metric_pending">&#8211;</string>
+    <string name="muscle_3d_selected_label">Selected: %1$s</string>
+    <string name="muscle_3d_selected_none">None</string>
+    <string name="muscle_3d_unnamed_mesh">Unnamed mesh #%1$d</string>
+    <string name="muscle_3d_toggle_isolate">Isolate selected</string>
+    <string name="muscle_3d_toggle_hide">Hide selected</string>
+    <string name="muscle_3d_action_show_all">Show all</string>
+    <string name="muscle_3d_mesh_list_header">Meshes (%1$d)</string>
+    <string name="muscle_3d_mesh_list_shown_of_total">%1$d of %2$d meshes</string>
+    <string name="muscle_3d_mesh_search_label">Search meshes</string>
+    <string name="muscle_3d_mesh_search_hint">Filter by raw mesh name</string>
+    <string name="muscle_3d_mesh_search_clear">Clear search</string>
+    <string name="muscle_3d_side_all">All</string>
+    <string name="muscle_3d_side_left">Left (.l)</string>
+    <string name="muscle_3d_side_right">Right (.r)</string>
+    <string name="muscle_3d_mesh_no_matches">No meshes match the current filter</string>
+    <string name="muscle_3d_mesh_hidden_badge">Hidden</string>
+    <string name="muscle_3d_error_missing_title">3D model file not found</string>
+    <string name="muscle_3d_error_missing_body">Place the GLB file locally at app/src/main/assets/%1$s and rebuild to run the 3D muscle test.</string>
+    <string name="muscle_3d_error_invalid_title">Invalid 3D model file</string>
+    <string name="muscle_3d_error_invalid_body">The GLB file could not be parsed. Verify that it is a valid glTF 2.0 binary (.glb) asset.</string>
+    <string name="muscle_3d_error_unsupported_compression_title">Unsupported GLB mesh compression</string>
+    <string name="muscle_3d_error_unsupported_compression_body">This GLB requires unsupported mesh compression (%1$s). Re-export without Draco or meshopt compression.</string>
+    <string name="muscle_3d_error_load_failed_title">Could not load 3D model</string>
+    <string name="muscle_3d_error_load_failed_body">An unexpected error occurred while loading the 3D muscle model.</string>
+    <string name="muscle_3d_extensions_required_line">extensionsRequired: %1$s</string>
+    <string name="muscle_3d_extensions_used_line">extensionsUsed: %1$s</string>
+    <string name="muscle_3d_extensions_summary_line">Extensions: %1$s</string>
+    <string name="license_muscles_3d_name">Z-Anatomy (MuscularSystem30)</string>
+    <string name="license_muscles_3d_text">3D muscle model: Z-Anatomy (z-anatomy.com), file MuscularSystem30, licensed CC BY-SA 4.0, derived from BodyParts3D (CC BY-SA 2.1 Japan). Modified for this app: non-muscle parts removed, simplified, recoloured. Shared under the same licence if redistributed.</string>
+
+    <!-- Phase 9F: Linked 3D Muscle Map on Workouts & Exercise Detail -->
+    <string name="muscle_map_mode_2d">2D</string>
+    <string name="muscle_map_mode_3d">3D</string>
+    <string name="muscle_3d_map_orbit_hint">Drag to orbit &#183; Pinch to zoom &#183; Two-finger pan &#183; Tap a muscle to filter</string>
+    <string name="muscle_3d_detail_orbit_hint">Drag to orbit &#183; Pinch to zoom &#183; Two-finger pan &#183; Tap a muscle to inspect</string>
+    <string name="muscle_3d_caption_mapped">%1$s (%2$s)</string>
+    <string name="muscle_3d_caption_unmapped">%1$s</string>
+    <string name="muscle_3d_fallback_model_missing">3D model not available &#8212; showing 2D map</string>
+    <string name="muscle_3d_fallback_model_invalid">3D model file is invalid &#8212; showing 2D map</string>
+    <string name="muscle_3d_fallback_map_missing">3D muscle map data not found &#8212; showing 2D map</string>
+    <string name="muscle_3d_fallback_map_invalid">3D muscle map data is invalid &#8212; showing 2D map</string>
+    <string name="muscle_3d_fallback_load_failed">Could not load 3D view &#8212; showing 2D map</string>
+    <string name="content_desc_muscle_3d_view">3D muscle map</string>
+
+    <!-- Phase 9G: 3D polish (layer peeling, region visibility, group anatomy, lab debug coverage) -->
+    <string name="muscle_3d_action_isolate">Isolate</string>
+    <string name="muscle_3d_action_hide">Hide</string>
+    <string name="muscle_3d_peeled_note">Peeled: %1$s</string>
+    <string name="muscle_3d_peeled_switch_content_desc">Toggle peeled covering layer %1$s</string>
+    <string name="exercise_detail_muscles_in_group_title">Muscles in this group</string>
+    <string name="exercise_detail_muscles_in_group_note">Anatomical muscles belonging to these muscle groups (not per-exercise activation).</string>
+    <string name="exercise_detail_anatomy_group_heading">%1$s (%2$s)</string>
+    <string name="exercise_detail_show_more_muscles">Show %1$d more</string>
+    <string name="exercise_detail_show_less_muscles">Show fewer</string>
+    <string name="content_desc_expand_anatomy_group">Expand muscles in this group</string>
+    <string name="content_desc_collapse_anatomy_group">Collapse muscles in this group</string>
+    <string name="muscle_3d_coverage_title">Region coverage (debug)</string>
+    <string name="muscle_3d_coverage_summary">Exercises: %1$d &#183; No muscle data: %2$d</string>
+    <string name="muscle_3d_coverage_col_region">Region</string>
+    <string name="muscle_3d_coverage_col_primary">Primary</string>
+    <string name="muscle_3d_coverage_col_secondary">Secondary</string>
+    <string name="muscle_3d_coverage_primary_value">Primary: %1$d</string>
+    <string name="muscle_3d_coverage_secondary_value">Secondary: %1$d</string>
+    <string name="content_desc_expand_coverage">Expand region coverage table</string>
+    <string name="content_desc_collapse_coverage">Collapse region coverage table</string>
+
+    <!-- Phase 10F: Hard-coded UI string cleanup -->
+    <string name="highlighted_filter_placeholder">Filter nutrients&#8230;</string>
+    <string name="action_done">Done</string>
+    <string name="action_close">Close</string>
+    <string name="targets_no_target">No target</string>
+    <string name="targets_highlighted_chip_format">%1$s: %2$s</string>
+    <string name="targets_help_for_nutrient">Help for %1$s</string>
+
+    <!-- Phase 11: Weekly Muscle Volume (Progress tab) -->
+    <string name="progress_weekly_volume_title">Weekly muscle volume</string>
+    <string name="progress_window_last_7_days">Last 7 days</string>
+    <string name="progress_empty_week_title">No workouts in the last 7 days</string>
+    <string name="progress_empty_week_subtitle">Log sets in a workout to see your weekly muscle volume here.</string>
+    <string name="progress_exercise_data_loading">Exercise data is loading</string>
+    <string name="progress_exercise_data_loading_subtitle">Muscle mapping will appear automatically once the exercise library finishes loading.</string>
+    <string name="progress_unattributed_sets_notice">Unattributed sets: %1$d</string>
+    <string name="progress_unattributed_sets_hint">Some logged exercises have no mapped muscle groups in the library.</string>
+    <string name="progress_volume_orbit_hint">Drag to orbit &#183; Pinch to zoom &#183; Tap a muscle to inspect volume</string>
+    <string name="progress_volume_legend_title">Weighted hard sets (last 7 days)</string>
+    <string name="progress_band_none_label">0</string>
+    <string name="progress_band_1_label">0.5&#8211;3.5</string>
+    <string name="progress_band_2_label">4&#8211;9.5</string>
+    <string name="progress_band_3_label">10&#8211;15.5</string>
+    <string name="progress_band_4_label">16+</string>
+    <string name="progress_region_weighted_sets">Weighted sets: %1$s</string>
+    <string name="progress_region_sets_value">%1$s sets</string>
+    <string name="progress_top_exercises_title">Top contributing exercises</string>
+    <string name="progress_region_no_sets">No sets logged for this muscle group in the last 7 days.</string>
+    <string name="progress_tap_hint">Tap a muscle on the model or select a group below to inspect contributing exercises.</string>
+    <string name="progress_volume_list_title">Volume by muscle group</string>
+    <string name="progress_action_clear_selection">Clear selection</string>
+    <string name="progress_content_desc_volume_swatch">Volume band color for %1$s</string>
+    <string name="progress_content_desc_legend_swatch">Legend color for %1$s sets</string>
+
+    <!-- Phase 12A: Detailed Muscle Mapping Pilot -->
+    <string name="settings_section_muscle_mapping">Muscle mapping</string>
+    <string name="settings_muscle_mapping_subtitle">Switch between major muscle groups and detailed sub-muscle mapping (beta, being expanded).</string>
+    <string name="settings_muscle_mapping_groups">Groups (current)</string>
+    <string name="settings_muscle_mapping_detailed">Detailed (beta)</string>
+    <string name="workouts_submuscle_fallback_notice">No exercise targets this muscle specifically. Showing exercises for %1$s.</string>
+    <string name="exercise_detail_submuscle_primary">Primary muscle groups: %1$s</string>
+    <string name="exercise_detail_submuscle_secondary">Secondary muscle groups: %1$s</string>
+    <string name="muscle_3d_submuscle_coverage_title">Detailed sub-muscle coverage</string>
+    <string name="muscle_3d_submuscle_coverage_summary">Scope: %1$s &#183; Mapped exercises: %2$d</string>
+    <string name="muscle_3d_submuscle_coverage_unmatched">Map keys not found in the imported exercises: %1$d of %2$d</string>
+    <string name="muscle_3d_submuscle_coverage_unmatched_list">Missing keys (first %1$d): %2$s</string>
+    <string name="muscle_3d_submuscle_coverage_confidence">Confidence &#183; High: %1$d &#183; Medium: %2$d &#183; Low: %3$d</string>
+    <string name="muscle_3d_submuscle_pack_counts">%1$s: %2$d primary / %3$d secondary</string>
+    <string name="content_desc_expand_submuscle_coverage">Expand detailed sub-muscle coverage table</string>
+    <string name="content_desc_collapse_submuscle_coverage">Collapse detailed sub-muscle coverage table</string>
+
+    <!-- Phase 12D: Per-mesh detailed coverage (3D Lab) -->
+    <string name="muscle_3d_mesh_coverage_title">Per-mesh coverage</string>
+    <string name="muscle_3d_mesh_coverage_summary">Mapped: %1$d of %2$d meshes</string>
+    <string name="muscle_3d_mesh_coverage_note">Counts come from the detailed map only (independent of your imported database).</string>
+    <string name="content_desc_expand_mesh_coverage">Expand per-mesh coverage report</string>
+    <string name="content_desc_collapse_mesh_coverage">Collapse per-mesh coverage report</string>
+    <string name="muscle_3d_mesh_sort_by_region">By region</string>
+    <string name="muscle_3d_mesh_sort_exercises_desc">Exercises (high to low)</string>
+    <string name="muscle_3d_mesh_sort_name_asc">Name A&#8211;Z</string>
+    <string name="muscle_3d_mesh_sort_unmapped_first">Unmapped first</string>
+    <string name="muscle_3d_mesh_region_unassigned">Unassigned</string>
+    <string name="muscle_3d_mesh_region_header_counts">%1$s (%2$d / %3$d mapped)</string>
+    <string name="content_desc_expand_mesh_region">Expand meshes in %1$s</string>
+    <string name="content_desc_collapse_mesh_region">Collapse meshes in %1$s</string>
+    <string name="muscle_3d_mesh_status_mapped">Mapped</string>
+    <string name="muscle_3d_mesh_status_unmapped">Unmapped</string>
+    <string name="muscle_3d_mesh_region_and_status">%1$s &#183; %2$s</string>
+    <string name="muscle_3d_mesh_exercise_counts">%1$d exercises (%2$d primary / %3$d secondary)</string>
+
+    <!-- Phase 12E: Muscle Info Card (Origin, Insertion, Action) -->
+    <string name="title_about_muscle">About this muscle</string>
+    <string name="muscle_info_origin_label">Origin</string>
+    <string name="muscle_info_insertion_label">Insertion</string>
+    <string name="muscle_info_action_label">Action</string>
+    <string name="muscle_info_disclaimer">General anatomy information, not medical advice.</string>
+    <string name="license_muscles_info_attribution">Muscle descriptions were written for this app from standard anatomy references.</string>
+    <string name="content_desc_expand_muscle_info">Expand about this muscle information</string>
+    <string name="content_desc_collapse_muscle_info">Collapse about this muscle information</string>
+    <string name="state_desc_muscle_info_expanded">Expanded</string>
+    <string name="state_desc_muscle_info_collapsed">Collapsed</string>
+
+    <!-- Phase 12F: Workouts Detailed Muscle Dropdown -->
+    <string name="filter_muscle_group_plus_n">%1$s +%2$d</string>
+    <string name="content_desc_filter_muscle_selected">Muscle filter: %1$s</string>
+    <string name="filter_muscle_region_other">Other</string>
+
+    <!-- Phase 13A: Data Export (Slice 1 CSV) -->
+    <string name="settings_section_data">Data</string>
+    <string name="settings_row_export_data">Export data</string>
+    <string name="settings_row_export_data_subtitle">Save nutrition and workout logs as CSV files</string>
+    <string name="title_export_data">Export data</string>
+    <string name="export_section_date_range">Date range</string>
+    <string name="export_preset_today">Today</string>
+    <string name="export_preset_last_7_days">Last 7 days</string>
+    <string name="export_preset_last_30_days">Last 30 days</string>
+    <string name="export_preset_all_time">All time</string>
+    <string name="export_preset_custom">Custom</string>
+    <string name="export_resolved_range">Selected range: %1$s to %2$s</string>
+    <string name="export_resolved_single_day">Selected date: %1$s</string>
+    <string name="export_custom_start_label">Start: %1$s</string>
+    <string name="export_custom_end_label">End: %1$s</string>
+    <string name="export_error_invalid_range">Start date must be on or before end date.</string>
+    <string name="export_picker_start_title">Select start date</string>
+    <string name="export_picker_end_title">Select end date</string>
+    <string name="export_action_ok">OK</string>
+    <string name="export_empty_range_title">Nothing logged in this range</string>
+    <string name="export_empty_range_body">No nutrition entries or workout logs were found between these dates. Try a wider date range.</string>
+    <string name="export_section_nutrition">Nutrition diary</string>
+    <string name="export_nutrition_count">%1$d entries in selected range</string>
+    <string name="export_nutrition_empty">No nutrition entries in selected range</string>
+    <string name="export_action_nutrition_entries">Export food entries CSV</string>
+    <string name="export_action_nutrition_daily_totals">Export daily totals CSV</string>
+    <string name="export_include_empty_days_title">Include empty days</string>
+    <string name="export_include_empty_days_subtitle">Add rows with blank totals for days without logged foods</string>
+    <string name="export_f2_targets_note">Targets in daily totals reflect your current profile and nutrient targets applied to every day.</string>
+    <string name="export_section_workouts">Workout log</string>
+    <string name="export_workouts_count">%1$d sessions &#183; %2$d sets in selected range</string>
+    <string name="export_workouts_empty">No workouts in selected range</string>
+    <string name="export_action_workout_sessions">Export workout sessions CSV</string>
+    <string name="export_action_workout_sets">Export workout sets CSV</string>
+    <string name="export_progress_title">Exporting %1$s</string>
+    <string name="export_progress_rows">%1$d of %2$d rows</string>
+    <string name="export_progress_preparing">Preparing export&#8230;</string>
+    <string name="export_status_success">Saved %1$s (%2$d rows).</string>
+    <string name="export_status_missing_foods">%1$d logged entries referenced deleted foods and have blank nutrient totals.</string>
+    <string name="export_status_cancelled">Export cancelled for %1$s.</string>
+    <string name="export_status_cancelled_partial">Export cancelled for %1$s. The partial file could not be removed automatically.</string>
+    <string name="export_status_failure">Could not export %1$s.</string>
+    <string name="export_status_failure_partial">Could not export %1$s. The partial file could not be removed automatically.</string>
+    <string name="export_content_desc_dismiss_status">Dismiss export status</string>
+    <string name="export_exit_dialog_title">Stop export?</string>
+    <string name="export_exit_dialog_body">Stop the export and delete the partial file?</string>
+    <string name="export_exit_dialog_continue">Continue</string>
+    <string name="export_exit_dialog_stop">Stop</string>
+    <string name="export_section_pdf">Printable report (PDF)</string>
+    <string name="export_pdf_description">A4 summary of nutrition averages, top workouts, and 7-day muscle volume figures for this range.</string>
+    <string name="export_action_create_pdf">Create PDF report</string>
+    <string name="export_pdf_empty_hint">Log nutrition entries or workouts in this range to create a PDF report.</string>
+    <string name="export_pdf_progress_pages">Page %1$d of %2$d</string>
+    <string name="export_pdf_status_success">Saved %1$s (%2$d pages).</string>
+    <string name="export_pdf_status_success_single">Saved %1$s (1 page).</string>
+
+    <!-- Phase 14A: Health Connect (Slice 1 Read-Only Status) -->
+    <string name="settings_row_health_connect">Health Connect</string>
+    <string name="settings_row_health_connect_subtitle">Check today\'s steps and active calories</string>
+    <string name="title_health_connect">Health Connect</string>
+    <string name="health_connect_action_refresh">Refresh</string>
+    <string name="health_connect_action_retry">Retry</string>
+    <string name="health_connect_action_connect">Connect</string>
+    <string name="health_connect_action_connect_again">Connect again</string>
+    <string name="health_connect_action_install_or_update">Install or update Health Connect</string>
+    <string name="health_connect_action_open_settings">Open Health Connect settings</string>
+    <string name="health_connect_action_done">Done</string>
+
+    <string name="health_connect_unavailable_title">Not available on this device</string>
+    <string name="health_connect_unavailable_body">Health Connect requires Android 9 or newer and is not available on this device. Your food diary and workout logs continue to work normally.</string>
+
+    <string name="health_connect_update_required_title">Health Connect needs to be installed or updated</string>
+    <string name="health_connect_update_required_body">Install or update the Health Connect app to read today\'s activity summary on this phone.</string>
+    <string name="health_connect_play_store_unavailable">Could not open Google Play Store on this device.</string>
+    <string name="health_connect_settings_unavailable">Could not open Health Connect settings on this device.</string>
+
+    <string name="health_connect_rationale_title">How this app uses Health Connect</string>
+    <string name="health_connect_rationale_body">This screen reads only two values for the current local day (from 00:00 to now): total steps and active calories burned. Nothing is uploaded, stored, or used to change your nutrition targets.</string>
+
+    <string name="health_connect_permission_denied_title">Permission not granted</string>
+    <string name="health_connect_permission_denied_missing_label">Missing permissions: %1$s</string>
+    <string name="health_connect_permission_denied_body">Grant read access so this screen can display today\'s steps and active calories. If the system prompt no longer appears after repeated denials, open Health Connect settings to enable permissions.</string>
+    <string name="health_connect_permission_steps">Steps</string>
+    <string name="health_connect_permission_active_calories">Active calories burned</string>
+
+    <string name="health_connect_today_summary_title">Today\'s activity</string>
+    <string name="health_connect_steps_label">Steps today</string>
+    <string name="health_connect_active_calories_label">Active calories burned</string>
+    <string name="health_connect_active_calories_value">%1$s kcal</string>
+    <string name="health_connect_metric_not_available">&#8212;</string>
+    <string name="health_connect_updated_at">Updated at %1$s</string>
+    <string name="health_connect_sources_caption">Sources: %1$s</string>
+
+    <string name="health_connect_no_data_title">No data recorded for today yet</string>
+    <string name="health_connect_no_data_body">Health Connect is connected, but no steps or active calories have been recorded since midnight. Make sure your tracker or companion app has synced with Health Connect, then refresh.</string>
+
+    <string name="health_connect_error_title">Could not read Health Connect</string>
+    <string name="health_connect_error_body">Health Connect did not return today\'s totals. Please try again in a moment.</string>
+
+    <string name="health_connect_privacy_title">On-device read-only access</string>
+    <string name="health_connect_privacy_body">This data is read directly on your phone only when you view or refresh this screen. Nothing is saved or sent to any server, and your calorie or nutrient targets are unchanged. You can revoke access anytime in Health Connect settings.</string>
+
+    <!-- Phase 14E: Tab-Switch Diagnostics -->
+    <string name="title_diagnostics">Diagnostics</string>
+    <string name="settings_row_diagnostics">Diagnostics</string>
+    <string name="settings_row_diagnostics_subtitle">Measure tab-switch performance and frame timings</string>
+    <string name="diagnostics_switch_label">Record tab-switch timings</string>
+    <string name="diagnostics_switch_description">Measures bottom tab switch performance, frame drops, and worst frame durations. Zero overhead when turned off.</string>
+    <string name="diagnostics_copy_button">Copy results</string>
+    <string name="diagnostics_clear_button">Clear</string>
+    <string name="diagnostics_copied_toast">Copied timings to clipboard</string>
+    <string name="diagnostics_empty_label">No tab switches recorded yet.</string>
+    <string name="diagnostics_empty_hint">Turn on recording above, switch between Diary, Foods, Workouts, and Progress tabs, then return here to view timings.</string>
+    <string name="diagnostics_summary_header">Recent Timings (Last 10)</string>
+    <string name="diagnostics_avg_tap_frame">Avg tap-to-frame: %1$d ms</string>
+    <string name="diagnostics_avg_old_left">Avg old screen left: %1$d ms</string>
+    <string name="diagnostics_avg_comp">Avg first comp: %1$d ms</string>
+    <string name="diagnostics_avg_worst_frame">Avg worst frame: %1$d ms</string>
+    <string name="diagnostics_avg_frames_32">Avg &gt;32ms: %1$.1f</string>
+    <string name="diagnostics_avg_frames_100">Avg &gt;100ms: %1$.1f</string>
+    <string name="diagnostics_worst_frame">Worst frame: %1$d ms</string>
+    <string name="diagnostics_frames_over_32">&gt;32ms: %1$d</string>
+    <string name="diagnostics_frames_over_100">&gt;100ms: %1$d</string>
+    <string name="diagnostics_tap_nav">Tap-&gt;Nav: %1$d ms</string>
+    <string name="diagnostics_tap_comp_start">Tap-&gt;CompStart: %1$d ms</string>
+    <string name="diagnostics_breakdown_line">Breakdown (ms): input=%1$d anim=%2$d layout=%3$d draw=%4$d sync=%5$d cmd=%6$d swap=%7$d unknown=%8$d</string>
+    <string name="diagnostics_slow_main_line">Slow main (&gt;16ms): %1$s</string>
+</resources>

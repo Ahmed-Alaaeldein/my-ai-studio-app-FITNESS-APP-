@@ -1,0 +1,684 @@
+{
+ "order": [
+  {
+   "key": "energy_kcal",
+   "name": "Energy",
+   "unit": "kcal",
+   "group": "General",
+   "hasData": true
+  },
+  {
+   "key": "alcohol_g",
+   "name": "Alcohol",
+   "unit": "g",
+   "group": "General",
+   "hasData": true
+  },
+  {
+   "key": "ash_g",
+   "name": "Ash",
+   "unit": "g",
+   "group": "General",
+   "hasData": true
+  },
+  {
+   "key": "caffeine_mg",
+   "name": "Caffeine",
+   "unit": "mg",
+   "group": "General",
+   "hasData": true
+  },
+  {
+   "key": "water_g",
+   "name": "Water",
+   "unit": "g",
+   "group": "General",
+   "hasData": true
+  },
+  {
+   "key": "vitamin_b1_mg",
+   "name": "B1 (Thiamine)",
+   "unit": "mg",
+   "group": "Vitamins",
+   "hasData": true
+  },
+  {
+   "key": "vitamin_b2_mg",
+   "name": "B2 (Riboflavin)",
+   "unit": "mg",
+   "group": "Vitamins",
+   "hasData": true
+  },
+  {
+   "key": "vitamin_b3_mg",
+   "name": "B3 (Niacin)",
+   "unit": "mg",
+   "group": "Vitamins",
+   "hasData": true
+  },
+  {
+   "key": "vitamin_b5_mg",
+   "name": "B5 (Pantothenic Acid)",
+   "unit": "mg",
+   "group": "Vitamins",
+   "hasData": true
+  },
+  {
+   "key": "vitamin_b6_mg",
+   "name": "B6 (Pyridoxine)",
+   "unit": "mg",
+   "group": "Vitamins",
+   "hasData": true
+  },
+  {
+   "key": "vitamin_b12_ug",
+   "name": "B12 (Cobalamin)",
+   "unit": "µg",
+   "group": "Vitamins",
+   "hasData": true
+  },
+  {
+   "key": "biotin_ug",
+   "name": "Biotin",
+   "unit": "µg",
+   "group": "Vitamins",
+   "hasData": true
+  },
+  {
+   "key": "choline_mg",
+   "name": "Choline",
+   "unit": "mg",
+   "group": "Vitamins",
+   "hasData": true
+  },
+  {
+   "key": "folate_ug",
+   "name": "Folate",
+   "unit": "µg",
+   "group": "Vitamins",
+   "hasData": true,
+   "note": "DFE when reported, otherwise total folate"
+  },
+  {
+   "key": "vitamin_a_ug",
+   "name": "Vitamin A",
+   "unit": "µg",
+   "group": "Vitamins",
+   "hasData": true,
+   "note": "RAE"
+  },
+  {
+   "key": "alpha_carotene_ug",
+   "name": "Alpha-Carotene",
+   "unit": "µg",
+   "group": "Vitamins",
+   "hasData": true
+  },
+  {
+   "key": "beta_carotene_ug",
+   "name": "Beta-Carotene",
+   "unit": "µg",
+   "group": "Vitamins",
+   "hasData": true
+  },
+  {
+   "key": "beta_cryptoxanthin_ug",
+   "name": "Beta-Cryptoxanthin",
+   "unit": "µg",
+   "group": "Vitamins",
+   "hasData": true
+  },
+  {
+   "key": "lutein_zeaxanthin_ug",
+   "name": "Lutein + Zeaxanthin",
+   "unit": "µg",
+   "group": "Vitamins",
+   "hasData": true
+  },
+  {
+   "key": "lycopene_ug",
+   "name": "Lycopene",
+   "unit": "µg",
+   "group": "Vitamins",
+   "hasData": true
+  },
+  {
+   "key": "retinol_ug",
+   "name": "Retinol",
+   "unit": "µg",
+   "group": "Vitamins",
+   "hasData": true
+  },
+  {
+   "key": "vitamin_c_mg",
+   "name": "Vitamin C",
+   "unit": "mg",
+   "group": "Vitamins",
+   "hasData": true
+  },
+  {
+   "key": "vitamin_d_ug",
+   "name": "Vitamin D",
+   "unit": "µg",
+   "group": "Vitamins",
+   "hasData": true
+  },
+  {
+   "key": "vitamin_e_mg",
+   "name": "Vitamin E",
+   "unit": "mg",
+   "group": "Vitamins",
+   "hasData": true,
+   "note": "alpha-tocopherol"
+  },
+  {
+   "key": "beta_tocopherol_mg",
+   "name": "Beta-Tocopherol",
+   "unit": "mg",
+   "group": "Vitamins",
+   "hasData": true
+  },
+  {
+   "key": "delta_tocopherol_mg",
+   "name": "Delta-Tocopherol",
+   "unit": "mg",
+   "group": "Vitamins",
+   "hasData": true
+  },
+  {
+   "key": "gamma_tocopherol_mg",
+   "name": "Gamma-Tocopherol",
+   "unit": "mg",
+   "group": "Vitamins",
+   "hasData": true
+  },
+  {
+   "key": "vitamin_k_ug",
+   "name": "Vitamin K",
+   "unit": "µg",
+   "group": "Vitamins",
+   "hasData": true,
+   "note": "phylloquinone"
+  },
+  {
+   "key": "calcium_mg",
+   "name": "Calcium",
+   "unit": "mg",
+   "group": "Minerals",
+   "hasData": true
+  },
+  {
+   "key": "copper_mg",
+   "name": "Copper",
+   "unit": "mg",
+   "group": "Minerals",
+   "hasData": true
+  },
+  {
+   "key": "iron_mg",
+   "name": "Iron",
+   "unit": "mg",
+   "group": "Minerals",
+   "hasData": true
+  },
+  {
+   "key": "magnesium_mg",
+   "name": "Magnesium",
+   "unit": "mg",
+   "group": "Minerals",
+   "hasData": true
+  },
+  {
+   "key": "manganese_mg",
+   "name": "Manganese",
+   "unit": "mg",
+   "group": "Minerals",
+   "hasData": true
+  },
+  {
+   "key": "phosphorus_mg",
+   "name": "Phosphorus",
+   "unit": "mg",
+   "group": "Minerals",
+   "hasData": true
+  },
+  {
+   "key": "potassium_mg",
+   "name": "Potassium",
+   "unit": "mg",
+   "group": "Minerals",
+   "hasData": true
+  },
+  {
+   "key": "selenium_ug",
+   "name": "Selenium",
+   "unit": "µg",
+   "group": "Minerals",
+   "hasData": true
+  },
+  {
+   "key": "sodium_mg",
+   "name": "Sodium",
+   "unit": "mg",
+   "group": "Minerals",
+   "hasData": true
+  },
+  {
+   "key": "zinc_mg",
+   "name": "Zinc",
+   "unit": "mg",
+   "group": "Minerals",
+   "hasData": true
+  },
+  {
+   "key": "carbs_g",
+   "name": "Carbs",
+   "unit": "g",
+   "group": "Carbohydrates",
+   "hasData": true
+  },
+  {
+   "key": "fiber_g",
+   "name": "Fiber",
+   "unit": "g",
+   "group": "Carbohydrates",
+   "hasData": true
+  },
+  {
+   "key": "net_carbs_g",
+   "name": "Net Carbs",
+   "unit": "g",
+   "group": "Carbohydrates",
+   "hasData": true,
+   "note": "carbs minus fiber; unknown when either is missing"
+  },
+  {
+   "key": "starch_g",
+   "name": "Starch",
+   "unit": "g",
+   "group": "Carbohydrates",
+   "hasData": true
+  },
+  {
+   "key": "sugars_g",
+   "name": "Sugars",
+   "unit": "g",
+   "group": "Carbohydrates",
+   "hasData": true
+  },
+  {
+   "key": "fructose_g",
+   "name": "Fructose",
+   "unit": "g",
+   "group": "Carbohydrates",
+   "hasData": true
+  },
+  {
+   "key": "galactose_g",
+   "name": "Galactose",
+   "unit": "g",
+   "group": "Carbohydrates",
+   "hasData": true
+  },
+  {
+   "key": "glucose_g",
+   "name": "Glucose",
+   "unit": "g",
+   "group": "Carbohydrates",
+   "hasData": true
+  },
+  {
+   "key": "lactose_g",
+   "name": "Lactose",
+   "unit": "g",
+   "group": "Carbohydrates",
+   "hasData": true
+  },
+  {
+   "key": "maltose_g",
+   "name": "Maltose",
+   "unit": "g",
+   "group": "Carbohydrates",
+   "hasData": true
+  },
+  {
+   "key": "sucrose_g",
+   "name": "Sucrose",
+   "unit": "g",
+   "group": "Carbohydrates",
+   "hasData": true
+  },
+  {
+   "key": "fat_g",
+   "name": "Fat",
+   "unit": "g",
+   "group": "Lipids",
+   "hasData": true
+  },
+  {
+   "key": "monounsaturated_fat_g",
+   "name": "Monounsaturated (MUFA)",
+   "unit": "g",
+   "group": "Lipids",
+   "hasData": true
+  },
+  {
+   "key": "polyunsaturated_fat_g",
+   "name": "Polyunsaturated (PUFA)",
+   "unit": "g",
+   "group": "Lipids",
+   "hasData": true
+  },
+  {
+   "key": "omega3_g",
+   "name": "Omega-3",
+   "unit": "g",
+   "group": "Lipids",
+   "hasData": true,
+   "note": "sum of ALA, EPA, DPA and DHA that were reported; under-counts when a fraction is missing"
+  },
+  {
+   "key": "ala_g",
+   "name": "ALA",
+   "unit": "g",
+   "group": "Lipids",
+   "hasData": true,
+   "note": "falls back to total 18:3 when ALA is not reported separately"
+  },
+  {
+   "key": "dha_g",
+   "name": "DHA",
+   "unit": "g",
+   "group": "Lipids",
+   "hasData": true
+  },
+  {
+   "key": "epa_g",
+   "name": "EPA",
+   "unit": "g",
+   "group": "Lipids",
+   "hasData": true
+  },
+  {
+   "key": "omega6_g",
+   "name": "Omega-6",
+   "unit": "g",
+   "group": "Lipids",
+   "hasData": true,
+   "note": "sum of LA and AA that were reported; under-counts when a fraction is missing"
+  },
+  {
+   "key": "aa_g",
+   "name": "AA",
+   "unit": "g",
+   "group": "Lipids",
+   "hasData": true
+  },
+  {
+   "key": "la_g",
+   "name": "LA",
+   "unit": "g",
+   "group": "Lipids",
+   "hasData": true
+  },
+  {
+   "key": "saturated_fat_g",
+   "name": "Saturated",
+   "unit": "g",
+   "group": "Lipids",
+   "hasData": true
+  },
+  {
+   "key": "trans_fat_g",
+   "name": "Trans-Fats",
+   "unit": "g",
+   "group": "Lipids",
+   "hasData": true
+  },
+  {
+   "key": "cholesterol_mg",
+   "name": "Cholesterol",
+   "unit": "mg",
+   "group": "Lipids",
+   "hasData": true
+  },
+  {
+   "key": "protein_g",
+   "name": "Protein",
+   "unit": "g",
+   "group": "Protein",
+   "hasData": true
+  },
+  {
+   "key": "alanine_g",
+   "name": "Alanine",
+   "unit": "g",
+   "group": "Protein",
+   "hasData": true
+  },
+  {
+   "key": "arginine_g",
+   "name": "Arginine",
+   "unit": "g",
+   "group": "Protein",
+   "hasData": true
+  },
+  {
+   "key": "aspartic_acid_g",
+   "name": "Aspartic Acid",
+   "unit": "g",
+   "group": "Protein",
+   "hasData": true
+  },
+  {
+   "key": "cystine_g",
+   "name": "Cystine",
+   "unit": "g",
+   "group": "Protein",
+   "hasData": true
+  },
+  {
+   "key": "glutamic_acid_g",
+   "name": "Glutamic Acid",
+   "unit": "g",
+   "group": "Protein",
+   "hasData": true
+  },
+  {
+   "key": "glycine_g",
+   "name": "Glycine",
+   "unit": "g",
+   "group": "Protein",
+   "hasData": true
+  },
+  {
+   "key": "histidine_g",
+   "name": "Histidine",
+   "unit": "g",
+   "group": "Protein",
+   "hasData": true
+  },
+  {
+   "key": "hydroxyproline_g",
+   "name": "Hydroxyproline",
+   "unit": "g",
+   "group": "Protein",
+   "hasData": true
+  },
+  {
+   "key": "isoleucine_g",
+   "name": "Isoleucine",
+   "unit": "g",
+   "group": "Protein",
+   "hasData": true
+  },
+  {
+   "key": "leucine_g",
+   "name": "Leucine",
+   "unit": "g",
+   "group": "Protein",
+   "hasData": true
+  },
+  {
+   "key": "lysine_g",
+   "name": "Lysine",
+   "unit": "g",
+   "group": "Protein",
+   "hasData": true
+  },
+  {
+   "key": "methionine_g",
+   "name": "Methionine",
+   "unit": "g",
+   "group": "Protein",
+   "hasData": true
+  },
+  {
+   "key": "phenylalanine_g",
+   "name": "Phenylalanine",
+   "unit": "g",
+   "group": "Protein",
+   "hasData": true
+  },
+  {
+   "key": "proline_g",
+   "name": "Proline",
+   "unit": "g",
+   "group": "Protein",
+   "hasData": true
+  },
+  {
+   "key": "serine_g",
+   "name": "Serine",
+   "unit": "g",
+   "group": "Protein",
+   "hasData": true
+  },
+  {
+   "key": "threonine_g",
+   "name": "Threonine",
+   "unit": "g",
+   "group": "Protein",
+   "hasData": true
+  },
+  {
+   "key": "tryptophan_g",
+   "name": "Tryptophan",
+   "unit": "g",
+   "group": "Protein",
+   "hasData": true
+  },
+  {
+   "key": "tyrosine_g",
+   "name": "Tyrosine",
+   "unit": "g",
+   "group": "Protein",
+   "hasData": true
+  },
+  {
+   "key": "valine_g",
+   "name": "Valine",
+   "unit": "g",
+   "group": "Protein",
+   "hasData": true
+  },
+  {
+   "key": "bhb_g",
+   "name": "Beta-Hydroxybutyrate (βHB)",
+   "unit": "g",
+   "group": "General",
+   "hasData": false
+  },
+  {
+   "key": "oxalate_mg",
+   "name": "Oxalate",
+   "unit": "mg",
+   "group": "General",
+   "hasData": false
+  },
+  {
+   "key": "phytate_mg",
+   "name": "Phytate",
+   "unit": "mg",
+   "group": "General",
+   "hasData": false
+  },
+  {
+   "key": "chromium_ug",
+   "name": "Chromium",
+   "unit": "µg",
+   "group": "Minerals",
+   "hasData": false
+  },
+  {
+   "key": "fluoride_ug",
+   "name": "Fluoride",
+   "unit": "µg",
+   "group": "Minerals",
+   "hasData": false
+  },
+  {
+   "key": "iodine_ug",
+   "name": "Iodine",
+   "unit": "µg",
+   "group": "Minerals",
+   "hasData": false
+  },
+  {
+   "key": "molybdenum_ug",
+   "name": "Molybdenum",
+   "unit": "µg",
+   "group": "Minerals",
+   "hasData": false
+  },
+  {
+   "key": "insoluble_fiber_g",
+   "name": "Insoluble Fiber",
+   "unit": "g",
+   "group": "Carbohydrates",
+   "hasData": false
+  },
+  {
+   "key": "soluble_fiber_g",
+   "name": "Soluble Fiber",
+   "unit": "g",
+   "group": "Carbohydrates",
+   "hasData": false
+  },
+  {
+   "key": "allulose_g",
+   "name": "Allulose",
+   "unit": "g",
+   "group": "Carbohydrates",
+   "hasData": false
+  },
+  {
+   "key": "added_sugars_g",
+   "name": "Added Sugars",
+   "unit": "g",
+   "group": "Carbohydrates",
+   "hasData": false
+  },
+  {
+   "key": "sugar_alcohol_g",
+   "name": "Sugar Alcohol",
+   "unit": "g",
+   "group": "Carbohydrates",
+   "hasData": false
+  },
+  {
+   "key": "phytosterol_mg",
+   "name": "Phytosterol",
+   "unit": "mg",
+   "group": "Lipids",
+   "hasData": false
+  },
+  {
+   "key": "taurine_g",
+   "name": "Taurine",
+   "unit": "g",
+   "group": "Protein",
+   "hasData": false
+  }
+ ]
+}

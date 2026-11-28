@@ -1,0 +1,48 @@
+package com.example.settings.ui
+
+import androidx.lifecycle.ViewModel
+import com.example.settings.data.AppSettings
+import com.example.settings.data.MuscleMappingMode
+import com.example.settings.data.ProfileSettings
+import com.example.settings.data.ThemeMode
+import com.example.settings.domain.HeightUnit
+import com.example.settings.domain.WeightUnit
+import kotlinx.coroutines.flow.StateFlow
+
+class SettingsViewModel(
+    private val appSettings: AppSettings
+) : ViewModel() {
+
+    val themeMode: StateFlow<ThemeMode> = appSettings.themeMode
+    val profileSettings: StateFlow<ProfileSettings> = appSettings.profileSettings
+    val profileSaved: StateFlow<Boolean> = appSettings.profileSaved
+    val calorieTargetKcal: StateFlow<Double?> = appSettings.calorieTargetKcal
+    val onlineBarcodeLookupEnabled: StateFlow<Boolean> = appSettings.onlineBarcodeLookupEnabled
+    val muscleMappingMode: StateFlow<MuscleMappingMode> = appSettings.muscleMappingMode
+
+    fun setThemeMode(mode: ThemeMode) {
+        appSettings.setThemeMode(mode)
+    }
+
+    fun setMuscleMappingMode(mode: MuscleMappingMode) {
+        appSettings.setMuscleMappingMode(mode)
+    }
+
+    fun setOnlineBarcodeLookupEnabled(enabled: Boolean) {
+        appSettings.setOnlineBarcodeLookupEnabled(enabled)
+    }
+
+    fun setWeightUnit(unit: WeightUnit) {
+        val current = profileSettings.value
+        appSettings.updateProfileSettings(current.copy(weightUnit = unit))
+    }
+
+    fun setHeightUnit(unit: HeightUnit) {
+        val current = profileSettings.value
+        appSettings.updateProfileSettings(current.copy(heightUnit = unit))
+    }
+
+    fun resetCalorieTarget() {
+        appSettings.setCalorieTargetKcal(null)
+    }
+}

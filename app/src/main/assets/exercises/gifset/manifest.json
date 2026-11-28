@@ -1,0 +1,12 @@
+{
+ "dataVersion": 1001,
+ "sourceKey": "GIFSET",
+ "displayName": "Exercise GIF set",
+ "count": 21,
+ "sha256": "76c8f6c817b0e69430893624ffeb0f623faeb82fea064b811f451be7104903db",
+ "mediaFormat": "gif",
+ "mediaFolder": "media",
+ "attributionNote": "Media rights belong to the original creators; license not verified. Private personal use only; do not publish or share the APK.",
+ "mediaNote": "Stub for AI Studio; includes id 0609 which has no media on purpose",
+ "mediaType": "GIF"
+}

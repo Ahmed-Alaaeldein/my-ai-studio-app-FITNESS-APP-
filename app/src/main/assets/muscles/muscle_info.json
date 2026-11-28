@@ -1,0 +1,732 @@
+{
+ "version": 1,
+ "note": "Origin, insertion and action in plain words. Anatomical facts written from standard references; no text is copied from any book or website. Verify before any clinical use.",
+ "muscles": {
+  "(Abdominal part of pectoralis major muscle)": {
+   "name": "Pectoralis major, abdominal part (lower chest)",
+   "origin": "Aponeurosis of the external oblique.",
+   "insertion": "Lateral lip of the intertubercular groove of the humerus.",
+   "action": "Depresses and adducts the arm; extends the arm from a flexed position (the decline-press fibres)."
+  },
+  "(Adductor minimus)": {
+   "name": "Adductor minimus (upper part of adductor magnus)",
+   "origin": "Inferior ramus of the pubis.",
+   "insertion": "Medial lip of the upper linea aspera of the femur.",
+   "action": "Adducts and laterally rotates the thigh."
+  },
+  "Abductor pollicis longus": {
+   "name": "Abductor pollicis longus",
+   "origin": "Back of the ulna, radius and interosseous membrane.",
+   "insertion": "Base of the first metacarpal.",
+   "action": "Abducts the thumb and tilts the wrist toward the thumb side."
+  },
+  "Acromial part of deltoid muscle": {
+   "name": "Deltoid, side (acromial part)",
+   "origin": "Lateral border of the acromion.",
+   "insertion": "Deltoid tuberosity of the humerus.",
+   "action": "Abducts the arm (lifts it out to the side)."
+  },
+  "Adductor brevis": {
+   "name": "Adductor brevis",
+   "origin": "Body and inferior ramus of the pubis.",
+   "insertion": "Pectineal line and upper linea aspera of the femur.",
+   "action": "Adducts the thigh; helps flex it."
+  },
+  "Adductor longus": {
+   "name": "Adductor longus",
+   "origin": "Front of the body of the pubis.",
+   "insertion": "Middle third of the linea aspera.",
+   "action": "Adducts the thigh; helps flex it."
+  },
+  "Adductor magnus": {
+   "name": "Adductor magnus",
+   "origin": "Inferior pubic ramus, ischial ramus and ischial tuberosity.",
+   "insertion": "Gluteal tuberosity, linea aspera and adductor tubercle of the femur.",
+   "action": "Adducts the thigh; the adductor part helps flex the hip and the hamstring part extends it."
+  },
+  "Anconeus muscle": {
+   "name": "Anconeus",
+   "origin": "Back of the lateral epicondyle of the humerus.",
+   "insertion": "Lateral side of the olecranon and upper back of the ulna.",
+   "action": "Assists elbow extension and steadies the elbow joint."
+  },
+  "Ascending part of trapezius muscle": {
+   "name": "Trapezius, lower part",
+   "origin": "Spinous processes of the lower thoracic vertebrae (about T4 to T12).",
+   "insertion": "Medial end of the spine of the scapula.",
+   "action": "Depresses the scapula and rotates it upward."
+  },
+  "Brachialis muscle": {
+   "name": "Brachialis",
+   "origin": "Lower half of the front of the humerus.",
+   "insertion": "Ulnar tuberosity and coronoid process of the ulna.",
+   "action": "Flexes the elbow in every forearm position."
+  },
+  "Brachioradialis muscle": {
+   "name": "Brachioradialis",
+   "origin": "Lateral supracondylar ridge of the humerus.",
+   "insertion": "Styloid process of the radius.",
+   "action": "Flexes the elbow, strongest with the thumb pointing up (neutral grip)."
+  },
+  "Calcaneal tendon": {
+   "name": "Achilles tendon",
+   "origin": "Common tendon of the gastrocnemius, soleus and plantaris.",
+   "insertion": "Back of the calcaneus.",
+   "action": "Transmits the pull of the calf muscles to plantar flex the ankle."
+  },
+  "Clavicular head of pectoralis major muscle": {
+   "name": "Pectoralis major, clavicular head (upper chest)",
+   "origin": "Medial half of the clavicle.",
+   "insertion": "Lateral lip of the intertubercular (bicipital) groove of the humerus.",
+   "action": "Flexes the arm at the shoulder (the incline-press fibres), adducts and medially rotates the arm."
+  },
+  "Clavicular part of deltoid muscle": {
+   "name": "Deltoid, front (clavicular part)",
+   "origin": "Lateral third of the clavicle.",
+   "insertion": "Deltoid tuberosity of the humerus.",
+   "action": "Flexes and medially rotates the arm."
+  },
+  "Coccygeus muscle": {
+   "name": "Coccygeus",
+   "origin": "Ischial spine.",
+   "insertion": "Side of the coccyx and lower sacrum.",
+   "action": "Supports the pelvic floor and pulls the coccyx forward."
+  },
+  "Coracobrachialis muscle": {
+   "name": "Coracobrachialis",
+   "origin": "Tip of the coracoid process of the scapula.",
+   "insertion": "Middle of the medial side of the humerus.",
+   "action": "Flexes and adducts the arm."
+  },
+  "Deep head of pronator teres": {
+   "name": "Pronator teres, deep head",
+   "origin": "Coronoid process of the ulna.",
+   "insertion": "Middle of the outer surface of the radius.",
+   "action": "Pronates the forearm."
+  },
+  "Descending part of trapezius muscle": {
+   "name": "Trapezius, upper part",
+   "origin": "Superior nuchal line, external occipital protuberance and ligamentum nuchae.",
+   "insertion": "Posterior border of the lateral third of the clavicle.",
+   "action": "Elevates the scapula (shrug), rotates it upward, extends the neck."
+  },
+  "Diaphragm": {
+   "name": "Diaphragm",
+   "origin": "Xiphoid process, lower six costal cartilages and the upper lumbar vertebrae L1 to L3 (the crura).",
+   "insertion": "Central tendon.",
+   "action": "Main muscle of breathing in; raises abdominal pressure."
+  },
+  "Extensor carpi radialis brevis": {
+   "name": "Extensor carpi radialis brevis",
+   "origin": "Lateral epicondyle of the humerus (common extensor tendon).",
+   "insertion": "Base of the third metacarpal.",
+   "action": "Extends the wrist."
+  },
+  "Extensor carpi radialis longus": {
+   "name": "Extensor carpi radialis longus",
+   "origin": "Lateral supracondylar ridge of the humerus.",
+   "insertion": "Base of the second metacarpal.",
+   "action": "Extends the wrist and tilts it toward the thumb side."
+  },
+  "Extensor digiti minimi": {
+   "name": "Extensor digiti minimi",
+   "origin": "Common extensor tendon.",
+   "insertion": "Extensor expansion of the little finger.",
+   "action": "Extends the little finger."
+  },
+  "Extensor digitorum": {
+   "name": "Extensor digitorum",
+   "origin": "Lateral epicondyle of the humerus (common extensor tendon).",
+   "insertion": "Extensor expansions of the four fingers.",
+   "action": "Extends the fingers and helps extend the wrist."
+  },
+  "Extensor digitorum longus": {
+   "name": "Extensor digitorum longus",
+   "origin": "Lateral condyle of the tibia, upper fibula and interosseous membrane.",
+   "insertion": "Extensor expansions of toes 2 to 5.",
+   "action": "Extends the four lesser toes and dorsiflexes the ankle."
+  },
+  "Extensor digitorum longus-tendon": {
+   "name": "Extensor digitorum longus, tendon",
+   "origin": "Muscle belly of extensor digitorum longus.",
+   "insertion": "Extensor expansions of toes 2 to 5.",
+   "action": "Extends the four lesser toes and dorsiflexes the ankle."
+  },
+  "Extensor hallucis longus": {
+   "name": "Extensor hallucis longus",
+   "origin": "Middle front of the fibula and interosseous membrane.",
+   "insertion": "Distal phalanx of the big toe.",
+   "action": "Extends the big toe and dorsiflexes the ankle."
+  },
+  "Extensor indicis": {
+   "name": "Extensor indicis",
+   "origin": "Back of the lower ulna and interosseous membrane.",
+   "insertion": "Extensor expansion of the index finger.",
+   "action": "Extends the index finger."
+  },
+  "Extensor pollicis brevis": {
+   "name": "Extensor pollicis brevis",
+   "origin": "Back of the radius and interosseous membrane.",
+   "insertion": "Base of the thumb proximal phalanx.",
+   "action": "Extends the thumb at the base joint."
+  },
+  "Extensor pollicis longus": {
+   "name": "Extensor pollicis longus",
+   "origin": "Back of the ulna and interosseous membrane.",
+   "insertion": "Base of the thumb distal phalanx.",
+   "action": "Extends the thumb tip joint."
+  },
+  "External abdominal oblique muscle": {
+   "name": "External oblique",
+   "origin": "Outer surfaces of ribs 5 to 12.",
+   "insertion": "Iliac crest, linea alba and pubic tubercle.",
+   "action": "Rotates the trunk to the opposite side, bends it sideways and flexes it; compresses the abdomen."
+  },
+  "External intercostal muscles": {
+   "name": "External intercostals",
+   "origin": "Lower border of each rib.",
+   "insertion": "Upper border of the rib below.",
+   "action": "Lift the ribs during breathing in."
+  },
+  "Fibularis brevis muscle": {
+   "name": "Fibularis brevis",
+   "origin": "Lower outer shaft of the fibula.",
+   "insertion": "Tuberosity at the base of the fifth metatarsal.",
+   "action": "Everts the foot; weakly plantar flexes the ankle."
+  },
+  "Fibularis longus muscle": {
+   "name": "Fibularis longus",
+   "origin": "Head and upper outer shaft of the fibula.",
+   "insertion": "Medial cuneiform and base of the first metatarsal.",
+   "action": "Everts the foot, weakly plantar flexes the ankle and supports the arches."
+  },
+  "Fibularis tertius muscle": {
+   "name": "Fibularis tertius",
+   "origin": "Lower front of the fibula.",
+   "insertion": "Base of the fifth metatarsal.",
+   "action": "Dorsiflexes the ankle and everts the foot."
+  },
+  "Flexor carpi radialis": {
+   "name": "Flexor carpi radialis",
+   "origin": "Medial epicondyle of the humerus (common flexor tendon).",
+   "insertion": "Bases of the second and third metacarpals.",
+   "action": "Flexes the wrist and tilts it toward the thumb side."
+  },
+  "Flexor digitorum longus": {
+   "name": "Flexor digitorum longus",
+   "origin": "Back of the tibia (medial part).",
+   "insertion": "Distal phalanges of toes 2 to 5.",
+   "action": "Flexes the four lesser toes; helps plantar flex and invert the foot."
+  },
+  "Flexor digitorum profundus": {
+   "name": "Flexor digitorum profundus",
+   "origin": "Upper front and medial side of the ulna and interosseous membrane.",
+   "insertion": "Bases of the distal phalanges of the four fingers.",
+   "action": "Flexes the fingertip joints and the wrist."
+  },
+  "Flexor digitorum superficialis": {
+   "name": "Flexor digitorum superficialis (ulnar side)",
+   "origin": "Medial epicondyle of the humerus and coronoid process of the ulna.",
+   "insertion": "Sides of the middle phalanges of the four fingers.",
+   "action": "Flexes the middle finger joints and the wrist."
+  },
+  "Flexor hallucis longus": {
+   "name": "Flexor hallucis longus",
+   "origin": "Lower two thirds of the back of the fibula.",
+   "insertion": "Distal phalanx of the big toe.",
+   "action": "Flexes the big toe; helps plantar flex the ankle and supports the medial arch."
+  },
+  "Flexor pollicis longus": {
+   "name": "Flexor pollicis longus",
+   "origin": "Front of the radius and interosseous membrane.",
+   "insertion": "Base of the thumb distal phalanx.",
+   "action": "Flexes the thumb."
+  },
+  "Gluteus maximus muscle": {
+   "name": "Gluteus maximus",
+   "origin": "Back of the ilium behind the posterior gluteal line, sacrum, coccyx and sacrotuberous ligament.",
+   "insertion": "Iliotibial tract and the gluteal tuberosity of the femur.",
+   "action": "Extends and laterally rotates the thigh; the upper fibres help abduct it."
+  },
+  "Gluteus medius muscle": {
+   "name": "Gluteus medius",
+   "origin": "Outer surface of the ilium between the anterior and posterior gluteal lines.",
+   "insertion": "Lateral surface of the greater trochanter.",
+   "action": "Abducts the thigh; keeps the pelvis level when walking."
+  },
+  "Gluteus minimus muscle": {
+   "name": "Gluteus minimus",
+   "origin": "Outer surface of the ilium between the anterior and inferior gluteal lines.",
+   "insertion": "Front of the greater trochanter.",
+   "action": "Abducts and medially rotates the thigh."
+  },
+  "Gracilis muscle": {
+   "name": "Gracilis",
+   "origin": "Body and inferior ramus of the pubis.",
+   "insertion": "Upper medial surface of the tibia (pes anserinus).",
+   "action": "Adducts the thigh; flexes the knee and medially rotates the leg."
+  },
+  "Humeral head of extensor carpi ulnaris": {
+   "name": "Extensor carpi ulnaris, humeral head",
+   "origin": "Lateral epicondyle of the humerus (common extensor tendon).",
+   "insertion": "Base of the fifth metacarpal.",
+   "action": "Extends the wrist and tilts it toward the little-finger side."
+  },
+  "Humeral head of flexor carpi ulnaris": {
+   "name": "Flexor carpi ulnaris, humeral head",
+   "origin": "Medial epicondyle of the humerus (common flexor tendon).",
+   "insertion": "Pisiform, hook of the hamate and fifth metacarpal.",
+   "action": "Flexes the wrist and tilts it toward the little-finger side."
+  },
+  "Iliacus muscle": {
+   "name": "Iliacus",
+   "origin": "Iliac fossa.",
+   "insertion": "Lesser trochanter of the femur (with psoas major).",
+   "action": "Flexes the thigh at the hip."
+  },
+  "Iliocostalis lumborum muscle": {
+   "name": "Iliocostalis lumborum (spinal erector)",
+   "origin": "Sacrum, iliac crest and thoracolumbar fascia.",
+   "insertion": "Angles of the lower ribs.",
+   "action": "Extends the spine and bends it to the same side."
+  },
+  "Iliocostalis thoracis muscle": {
+   "name": "Iliocostalis thoracis (spinal erector)",
+   "origin": "Angles of the lower six ribs.",
+   "insertion": "Angles of the upper ribs and the transverse process of C7.",
+   "action": "Extends the spine and bends it to the same side."
+  },
+  "Iliotibial tract": {
+   "name": "Iliotibial tract (IT band)",
+   "origin": "Thickened lateral band of the fascia lata, anchored at the outer lip of the iliac crest and fed by the tensor fasciae latae and gluteus maximus.",
+   "insertion": "Lateral condyle of the tibia (Gerdy tubercle).",
+   "action": "Steadies the hip and knee on the outside of the thigh."
+  },
+  "Inferior gemellus muscle": {
+   "name": "Inferior gemellus",
+   "origin": "Ischial tuberosity.",
+   "insertion": "Greater trochanter, with the obturator internus tendon.",
+   "action": "Laterally rotates the extended thigh."
+  },
+  "Infraspinatus muscle": {
+   "name": "Infraspinatus",
+   "origin": "Infraspinous fossa of the scapula.",
+   "insertion": "Middle facet of the greater tubercle of the humerus.",
+   "action": "Laterally rotates the arm; stabilises the shoulder joint."
+  },
+  "Internal abdominal oblique muscle": {
+   "name": "Internal oblique",
+   "origin": "Thoracolumbar fascia, iliac crest and lateral inguinal ligament.",
+   "insertion": "Lower ribs, linea alba and pubic crest.",
+   "action": "Rotates the trunk to the same side, bends it sideways and flexes it; compresses the abdomen."
+  },
+  "Internal intercostal muscles": {
+   "name": "Internal intercostals",
+   "origin": "Costal groove of each rib.",
+   "insertion": "Upper border of the rib below.",
+   "action": "Draw the ribs together; active in forced breathing out."
+  },
+  "Lateral head of gastrocnemius": {
+   "name": "Gastrocnemius, lateral head",
+   "origin": "Lateral condyle of the femur.",
+   "insertion": "Calcaneus through the Achilles tendon.",
+   "action": "Plantar flexes the ankle; helps flex the knee."
+  },
+  "Lateral head of triceps brachii": {
+   "name": "Triceps brachii, lateral head",
+   "origin": "Back of the humerus above the radial groove.",
+   "insertion": "Olecranon of the ulna.",
+   "action": "Extends the elbow."
+  },
+  "Latissimus dorsi muscle": {
+   "name": "Latissimus dorsi",
+   "origin": "Spinous processes from T7 down to the sacrum through the thoracolumbar fascia, the iliac crest, the lower ribs and the lower angle of the scapula.",
+   "insertion": "Floor of the intertubercular groove of the humerus.",
+   "action": "Extends, adducts and medially rotates the arm; pulls the arm down toward the body."
+  },
+  "Levator scapulae": {
+   "name": "Levator scapulae",
+   "origin": "Transverse processes of C1 to C4.",
+   "insertion": "Superior angle and upper medial border of the scapula.",
+   "action": "Elevates the scapula and rotates it downward; helps tilt the neck to the same side."
+  },
+  "Long head of biceps brachii": {
+   "name": "Biceps brachii, long head",
+   "origin": "Supraglenoid tubercle of the scapula.",
+   "insertion": "Radial tuberosity and, through the bicipital aponeurosis, the forearm fascia.",
+   "action": "Flexes the elbow and supinates the forearm; weakly flexes the shoulder."
+  },
+  "Long head of biceps femoris": {
+   "name": "Biceps femoris, long head",
+   "origin": "Ischial tuberosity.",
+   "insertion": "Head of the fibula.",
+   "action": "Extends the hip and flexes the knee; laterally rotates the flexed knee."
+  },
+  "Long head of triceps brachii": {
+   "name": "Triceps brachii, long head",
+   "origin": "Infraglenoid tubercle of the scapula.",
+   "insertion": "Olecranon of the ulna.",
+   "action": "Extends the elbow; also extends and adducts the arm at the shoulder."
+  },
+  "Longissimus thoracis muscle": {
+   "name": "Longissimus thoracis (spinal erector)",
+   "origin": "Transverse processes of the lumbar vertebrae, sacrum and thoracolumbar fascia.",
+   "insertion": "Transverse processes of the thoracic vertebrae and the lower ribs.",
+   "action": "Extends the spine and bends it to the same side."
+  },
+  "Medial head of gastrocnemius": {
+   "name": "Gastrocnemius, medial head",
+   "origin": "Femur above the medial condyle (popliteal surface).",
+   "insertion": "Calcaneus through the Achilles tendon.",
+   "action": "Plantar flexes the ankle; helps flex the knee."
+  },
+  "Medial head of triceps brachii": {
+   "name": "Triceps brachii, medial head",
+   "origin": "Back of the humerus below the radial groove.",
+   "insertion": "Olecranon of the ulna.",
+   "action": "Extends the elbow."
+  },
+  "Multifidus lumborum muscle": {
+   "name": "Multifidus, lumbar",
+   "origin": "Sacrum, posterior iliac spine and mammillary processes of the lumbar vertebrae.",
+   "insertion": "Spinous processes of the vertebrae two to four levels above.",
+   "action": "Stabilises the lumbar spine; extends it and rotates it to the opposite side."
+  },
+  "Multifidus thoracis muscle": {
+   "name": "Multifidus, thoracic",
+   "origin": "Transverse processes of the thoracic vertebrae.",
+   "insertion": "Spinous processes of the vertebrae two to four levels above.",
+   "action": "Stabilises the thoracic spine; extends it and rotates it to the opposite side."
+  },
+  "Obturator externus": {
+   "name": "Obturator externus",
+   "origin": "Outer surface of the obturator membrane and its bony margins.",
+   "insertion": "Trochanteric fossa of the femur.",
+   "action": "Laterally rotates the thigh."
+  },
+  "Obturator internus": {
+   "name": "Obturator internus",
+   "origin": "Inner surface of the obturator membrane and its bony margins.",
+   "insertion": "Medial surface of the greater trochanter.",
+   "action": "Laterally rotates the extended thigh and abducts the flexed thigh."
+  },
+  "Palmaris longus muscle": {
+   "name": "Palmaris longus",
+   "origin": "Medial epicondyle of the humerus (common flexor tendon).",
+   "insertion": "Flexor retinaculum and palmar aponeurosis.",
+   "action": "Flexes the wrist and tenses the palm fascia (absent in some people)."
+  },
+  "Pectineus muscle": {
+   "name": "Pectineus",
+   "origin": "Pectineal line of the pubis.",
+   "insertion": "Pectineal line of the femur.",
+   "action": "Flexes and adducts the thigh."
+  },
+  "Pectoralis minor muscle": {
+   "name": "Pectoralis minor",
+   "origin": "Outer surfaces of ribs 3 to 5 near the cartilages.",
+   "insertion": "Coracoid process of the scapula.",
+   "action": "Draws the scapula forward and down; lifts the ribs when the scapula is fixed."
+  },
+  "Piriformis muscle": {
+   "name": "Piriformis",
+   "origin": "Front of the sacrum.",
+   "insertion": "Upper border of the greater trochanter.",
+   "action": "Laterally rotates the extended thigh and abducts the flexed thigh."
+  },
+  "Plantaris muscle": {
+   "name": "Plantaris",
+   "origin": "Lateral supracondylar line of the femur.",
+   "insertion": "Calcaneus, beside the Achilles tendon.",
+   "action": "Weakly assists plantar flexion and knee flexion."
+  },
+  "Popliteus muscle": {
+   "name": "Popliteus",
+   "origin": "Lateral condyle of the femur and the lateral meniscus.",
+   "insertion": "Back of the upper tibia.",
+   "action": "Unlocks the knee at the start of flexion; medially rotates the tibia."
+  },
+  "Pronator quadratus": {
+   "name": "Pronator quadratus",
+   "origin": "Lower front of the ulna.",
+   "insertion": "Lower front of the radius.",
+   "action": "Pronates the forearm."
+  },
+  "Psoas major": {
+   "name": "Psoas major",
+   "origin": "Sides of the T12 to L4 vertebral bodies and discs, and the transverse processes of the lumbar vertebrae.",
+   "insertion": "Lesser trochanter of the femur (with iliacus).",
+   "action": "Flexes the thigh at the hip and the trunk on the thigh."
+  },
+  "Pyramidalis muscle": {
+   "name": "Pyramidalis",
+   "origin": "Front of the pubis.",
+   "insertion": "Linea alba.",
+   "action": "Tenses the linea alba (absent in some people)."
+  },
+  "Quadratus femoris muscle": {
+   "name": "Quadratus femoris",
+   "origin": "Lateral border of the ischial tuberosity.",
+   "insertion": "Quadrate tubercle on the intertrochanteric crest.",
+   "action": "Laterally rotates the thigh."
+  },
+  "Quadratus lumborum muscle": {
+   "name": "Quadratus lumborum",
+   "origin": "Iliac crest and iliolumbar ligament.",
+   "insertion": "12th rib and transverse processes of L1 to L4.",
+   "action": "Bends the trunk sideways, steadies the 12th rib and hikes the pelvis."
+  },
+  "Radial head of flexor digitorum superficialis": {
+   "name": "Flexor digitorum superficialis, radial head",
+   "origin": "Oblique line on the front of the radius.",
+   "insertion": "Sides of the middle phalanges of the four fingers.",
+   "action": "Flexes the middle finger joints and the wrist."
+  },
+  "Rectus abdominis muscle": {
+   "name": "Rectus abdominis",
+   "origin": "Pubic crest and pubic symphysis.",
+   "insertion": "Xiphoid process and costal cartilages of ribs 5 to 7.",
+   "action": "Flexes the trunk and tenses the abdominal wall."
+  },
+  "Rectus femoris muscle": {
+   "name": "Rectus femoris",
+   "origin": "Anterior inferior iliac spine and the rim of the acetabulum.",
+   "insertion": "Patella through the quadriceps tendon, then the tibial tuberosity.",
+   "action": "Extends the knee and flexes the hip."
+  },
+  "Rhomboid major muscle": {
+   "name": "Rhomboid major",
+   "origin": "Spinous processes of T2 to T5.",
+   "insertion": "Medial border of the scapula below the spine.",
+   "action": "Retracts the scapula and rotates it downward."
+  },
+  "Rhomboid minor muscle": {
+   "name": "Rhomboid minor",
+   "origin": "Ligamentum nuchae and spinous processes of C7 and T1.",
+   "insertion": "Medial border of the scapula at the root of the spine.",
+   "action": "Retracts the scapula and rotates it downward."
+  },
+  "Rotatores": {
+   "name": "Rotatores",
+   "origin": "Transverse process of each vertebra (best developed in the thoracic region).",
+   "insertion": "Lamina or spinous process of the vertebra above.",
+   "action": "Stabilise the spine, help extend the thoracic spine and give small rotation to the opposite side."
+  },
+  "Sartorius muscle": {
+   "name": "Sartorius",
+   "origin": "Anterior superior iliac spine.",
+   "insertion": "Upper medial surface of the tibia (pes anserinus).",
+   "action": "Flexes, abducts and laterally rotates the thigh; flexes the knee."
+  },
+  "Scalenus anterior muscle": {
+   "name": "Scalenus anterior",
+   "origin": "Transverse processes of C3 to C6.",
+   "insertion": "Scalene tubercle of the first rib.",
+   "action": "Lifts the first rib and bends the neck."
+  },
+  "Scalenus medius muscle": {
+   "name": "Scalenus medius",
+   "origin": "Transverse processes of C2 to C7.",
+   "insertion": "Upper surface of the first rib.",
+   "action": "Lifts the first rib and bends the neck."
+  },
+  "Scalenus posterior muscle": {
+   "name": "Scalenus posterior",
+   "origin": "Transverse processes of C4 to C6.",
+   "insertion": "Outer surface of the second rib.",
+   "action": "Lifts the second rib and bends the neck."
+  },
+  "Scapular spinal part of deltoid muscle": {
+   "name": "Deltoid, rear (spinal part)",
+   "origin": "Lower border of the spine of the scapula.",
+   "insertion": "Deltoid tuberosity of the humerus.",
+   "action": "Extends and laterally rotates the arm; horizontal abduction."
+  },
+  "Semimembranosus muscle": {
+   "name": "Semimembranosus",
+   "origin": "Ischial tuberosity.",
+   "insertion": "Back of the medial condyle of the tibia.",
+   "action": "Extends the hip and flexes the knee; medially rotates the flexed knee."
+  },
+  "Semispinalis thoracis muscle": {
+   "name": "Semispinalis thoracis",
+   "origin": "Transverse processes of T6 to T10.",
+   "insertion": "Spinous processes of the lower cervical and upper thoracic vertebrae.",
+   "action": "Extends and rotates the upper spine to the opposite side."
+  },
+  "Semitendinosus muscle": {
+   "name": "Semitendinosus",
+   "origin": "Ischial tuberosity.",
+   "insertion": "Upper medial surface of the tibia (pes anserinus).",
+   "action": "Extends the hip and flexes the knee; medially rotates the flexed knee."
+  },
+  "Serratus anterior muscle": {
+   "name": "Serratus anterior",
+   "origin": "Outer surfaces of the upper eight to nine ribs.",
+   "insertion": "Front surface of the medial border of the scapula.",
+   "action": "Protracts the scapula and rotates it upward; holds the scapula against the ribcage."
+  },
+  "Serratus posterior inferior muscle": {
+   "name": "Serratus posterior inferior",
+   "origin": "Spinous processes of T11 to L2.",
+   "insertion": "Lower borders of ribs 9 to 12.",
+   "action": "Probably pulls the lower ribs down and back during breathing."
+  },
+  "Serratus posterior superior muscle": {
+   "name": "Serratus posterior superior",
+   "origin": "Ligamentum nuchae and spinous processes of C7 to T3.",
+   "insertion": "Upper borders of ribs 2 to 5.",
+   "action": "Probably lifts the upper ribs during breathing in."
+  },
+  "Short head of biceps brachii": {
+   "name": "Biceps brachii, short head",
+   "origin": "Tip of the coracoid process of the scapula.",
+   "insertion": "Radial tuberosity and, through the bicipital aponeurosis, the forearm fascia.",
+   "action": "Flexes the elbow and supinates the forearm; weakly flexes the shoulder."
+  },
+  "Short head of biceps femoris": {
+   "name": "Biceps femoris, short head",
+   "origin": "Lateral lip of the linea aspera of the femur.",
+   "insertion": "Head of the fibula.",
+   "action": "Flexes the knee; helps rotate the flexed knee outward."
+  },
+  "Soleus muscle": {
+   "name": "Soleus",
+   "origin": "Back of the head and upper shaft of the fibula, and the soleal line and medial border of the tibia.",
+   "insertion": "Calcaneus through the Achilles tendon.",
+   "action": "Plantar flexes the ankle; works with the knee bent or straight and holds posture."
+  },
+  "Spinalis thoracis muscle": {
+   "name": "Spinalis thoracis (spinal erector)",
+   "origin": "Spinous processes of the upper lumbar and lower thoracic vertebrae.",
+   "insertion": "Spinous processes of the upper thoracic vertebrae.",
+   "action": "Extends the spine."
+  },
+  "Splenius capitis muscle": {
+   "name": "Splenius capitis",
+   "origin": "Ligamentum nuchae and spinous processes of C7 to T3.",
+   "insertion": "Mastoid process and lateral superior nuchal line.",
+   "action": "Extends the head; one side turns it to the same side."
+  },
+  "Sternocleidomastoid muscle": {
+   "name": "Sternocleidomastoid",
+   "origin": "Manubrium of the sternum and medial clavicle.",
+   "insertion": "Mastoid process and superior nuchal line.",
+   "action": "One side turns the head to the opposite side and tilts it to the same side; both sides flex the neck."
+  },
+  "Sternocostal head of pectoralis major muscle": {
+   "name": "Pectoralis major, sternocostal head (mid chest)",
+   "origin": "Front of the sternum and the costal cartilages of the upper six to seven ribs.",
+   "insertion": "Lateral lip of the intertubercular groove of the humerus.",
+   "action": "Adducts and medially rotates the arm; extends the arm from a flexed position (the flat-press and fly fibres)."
+  },
+  "Subclavius muscle": {
+   "name": "Subclavius",
+   "origin": "First rib and its costal cartilage.",
+   "insertion": "Groove on the underside of the clavicle.",
+   "action": "Depresses the clavicle and steadies the sternoclavicular joint."
+  },
+  "Subscapularis muscle": {
+   "name": "Subscapularis",
+   "origin": "Subscapular fossa on the front of the scapula.",
+   "insertion": "Lesser tubercle of the humerus.",
+   "action": "Medially rotates the arm; stabilises the shoulder joint."
+  },
+  "Superficial head of pronator teres": {
+   "name": "Pronator teres, superficial head",
+   "origin": "Medial epicondyle of the humerus (common flexor tendon).",
+   "insertion": "Middle of the outer surface of the radius.",
+   "action": "Pronates the forearm; helps flex the elbow."
+  },
+  "Superior gemellus muscle": {
+   "name": "Superior gemellus",
+   "origin": "Ischial spine.",
+   "insertion": "Greater trochanter, with the obturator internus tendon.",
+   "action": "Laterally rotates the thigh; abducts it when the hip is flexed."
+  },
+  "Supinator": {
+   "name": "Supinator",
+   "origin": "Lateral epicondyle of the humerus, supinator crest of the ulna and the radial collateral ligament.",
+   "insertion": "Upper outer surface of the radius.",
+   "action": "Supinates the forearm."
+  },
+  "Supraspinatus muscle": {
+   "name": "Supraspinatus",
+   "origin": "Supraspinous fossa of the scapula.",
+   "insertion": "Top facet of the greater tubercle of the humerus.",
+   "action": "Starts abduction of the arm; holds the humeral head in the socket."
+  },
+  "Tensor fasciae latae": {
+   "name": "Tensor fasciae latae",
+   "origin": "Anterior superior iliac spine and front of the iliac crest.",
+   "insertion": "Iliotibial tract, which runs to the lateral condyle of the tibia.",
+   "action": "Flexes, abducts and medially rotates the thigh; tightens the iliotibial tract."
+  },
+  "Teres major muscle": {
+   "name": "Teres major",
+   "origin": "Lower angle and lower lateral border of the scapula.",
+   "insertion": "Medial lip of the intertubercular groove of the humerus.",
+   "action": "Medially rotates, adducts and extends the arm."
+  },
+  "Teres minor muscle": {
+   "name": "Teres minor",
+   "origin": "Upper part of the lateral border of the scapula.",
+   "insertion": "Lower facet of the greater tubercle of the humerus.",
+   "action": "Laterally rotates the arm; stabilises the shoulder joint."
+  },
+  "Tibialis anterior muscle": {
+   "name": "Tibialis anterior",
+   "origin": "Lateral condyle and upper outer shaft of the tibia, and interosseous membrane.",
+   "insertion": "Medial cuneiform and base of the first metatarsal.",
+   "action": "Dorsiflexes the ankle and inverts the foot."
+  },
+  "Tibialis posterior muscle": {
+   "name": "Tibialis posterior",
+   "origin": "Interosseous membrane and adjacent back surfaces of the tibia and fibula.",
+   "insertion": "Navicular tuberosity and other tarsal and metatarsal bases.",
+   "action": "Inverts the foot and plantar flexes the ankle; supports the medial arch."
+  },
+  "Transverse part of trapezius muscle": {
+   "name": "Trapezius, middle part",
+   "origin": "Spinous processes of C7 to T3.",
+   "insertion": "Acromion and the spine of the scapula.",
+   "action": "Retracts the scapula (pulls the shoulder blades together)."
+  },
+  "Transversus abdominis muscle": {
+   "name": "Transversus abdominis",
+   "origin": "Inner surface of the lower six costal cartilages, thoracolumbar fascia, iliac crest and inguinal ligament.",
+   "insertion": "Linea alba, xiphoid process and pubic crest.",
+   "action": "Compresses the abdominal contents and stabilises the trunk."
+  },
+  "Ulnar head of extensor carpi ulnaris": {
+   "name": "Extensor carpi ulnaris, ulnar head",
+   "origin": "Back border of the ulna.",
+   "insertion": "Base of the fifth metacarpal.",
+   "action": "Extends the wrist and tilts it toward the little-finger side."
+  },
+  "Ulnar head of flexor carpi ulnaris": {
+   "name": "Flexor carpi ulnaris, ulnar head",
+   "origin": "Olecranon and upper back border of the ulna.",
+   "insertion": "Pisiform, hook of the hamate and fifth metacarpal.",
+   "action": "Flexes the wrist and tilts it toward the little-finger side."
+  },
+  "Vastus intermedius muscle": {
+   "name": "Vastus intermedius",
+   "origin": "Front and side of the upper femoral shaft.",
+   "insertion": "Patella through the quadriceps tendon, then the tibial tuberosity.",
+   "action": "Extends the knee."
+  },
+  "Vastus lateralis muscle": {
+   "name": "Vastus lateralis",
+   "origin": "Greater trochanter and lateral lip of the linea aspera.",
+   "insertion": "Patella through the quadriceps tendon, then the tibial tuberosity.",
+   "action": "Extends the knee."
+  },
+  "Vastus medialis muscle": {
+   "name": "Vastus medialis",
+   "origin": "Intertrochanteric line and medial lip of the linea aspera.",
+   "insertion": "Patella through the quadriceps tendon, then the tibial tuberosity.",
+   "action": "Extends the knee; its lower fibres help keep the patella tracking."
+  }
+ }
+}

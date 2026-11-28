@@ -1,0 +1,12 @@
+{
+ "dataVersion": 1001,
+ "format": "jsonl, one food per line; n = values per 100 g in the order of nutrients.json (only the first N entries that have hasData=true; later nutrients have no source data); null = not reported (NOT zero); p = [label, grams for one unit]",
+ "source": "USDA FoodData Central (CC0): Foundation Foods 2026-04-30 (foundation_food only) + SR Legacy 2018-04",
+ "nutrientCount": 96,
+ "nutrientsWithData": 82,
+ "foodCount": 34,
+ "counts": {},
+ "foodsJsonlBytes": 20742,
+ "foodsJsonlSha256": "2e8abe566640ae429883b71703f3635bb3b36d31d8ee808ed646b4801bc87bb9",
+ "note": "PREVIEW STUB for AI Studio only. Replace with the full foodsdata before building the APK."
+}
