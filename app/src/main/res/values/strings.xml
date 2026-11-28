@@ -1074,4 +1074,39 @@
     <string name="backup_restore_result_interrupted_recovered">Previous restore was interrupted cleanly and your earlier data was recovered.</string>
     <string name="backup_restore_result_rolled_back">Restore failed cleanly; your previous data was kept.</string>
     <string name="backup_restore_result_rollback_failed">Restore and automatic recovery could not complete. Please check Backup &amp; restore.</string>
+
+    <!-- Phase 15B: Recent & Frequent Foods, Copy Meal, Copy Day -->
+    <string name="foods_frequent_header">Frequent</string>
+    <string name="foods_last_serving_format">Last: %1$s %2$s</string>
+    <string name="action_copy_meal">Copy meal&#8230;</string>
+    <string name="action_copy_day">Copy day to&#8230;</string>
+    <string name="meal_actions_content_description">Meal actions</string>
+    <string name="diary_actions_content_description">Diary actions</string>
+    <string name="copy_meal_disabled_empty">No entries to copy</string>
+    <string name="copy_day_disabled_empty">No entries on this day</string>
+    <string name="copy_meal_dialog_title">Copy %1$s</string>
+    <string name="copy_day_dialog_title">Copy day</string>
+    <string name="copy_destination_meal_label">Destination meal</string>
+    <string name="copy_destination_date_label">Destination date</string>
+    <string name="copy_meal_confirm_summary">%1$d entries will be added to %2$s on %3$s.</string>
+    <string name="copy_meal_confirm_summary_single">1 entry will be added to %1$s on %2$s.</string>
+    <string name="copy_day_confirm_summary">%1$d entries will be added to %2$s.</string>
+    <string name="copy_day_confirm_summary_single">1 entry will be added to %1$s.</string>
+    <string name="copy_meal_duplicate_warning">This meal will be duplicated: %1$d entries will be added to %2$s on %3$s, which already has them.</string>
+    <string name="copy_meal_duplicate_warning_single">This meal will be duplicated: 1 entry will be added to %1$s on %2$s, which already has it.</string>
+    <string name="copy_day_duplicate_warning">This day will be duplicated: %1$d entries will be added to %2$s, doubling the day.</string>
+    <string name="copy_day_duplicate_warning_single">This day will be duplicated: 1 entry will be added to %1$s, doubling the day.</string>
+    <string name="action_duplicate">Duplicate</string>
+    <string name="action_copy">Copy</string>
+    <string name="copy_snackbar_success">Copied %1$d entries</string>
+    <string name="copy_snackbar_success_single">Copied 1 entry</string>
+    <string name="copy_snackbar_skipped_all">No entries copied: %1$d foods no longer exist</string>
+    <string name="copy_snackbar_skipped_all_single">No entries copied: 1 food no longer exists</string>
+    <string name="copy_snackbar_with_skips">Copied %1$d entries, %2$d skipped: food no longer exists</string>
+    <string name="copy_snackbar_with_skips_single_both">Copied 1 entry, 1 skipped: food no longer exists</string>
+    <string name="copy_snackbar_with_skips_single_copy">Copied 1 entry, %1$d skipped: foods no longer exist</string>
+    <string name="copy_snackbar_with_skips_single_skip">Copied %1$d entries, 1 skipped: food no longer exists</string>
+    <string name="copy_undo_success">Copy undone</string>
+    <string name="date_picker_select_date">Select date</string>
+    <string name="action_undo">Undo</string>
 </resources>

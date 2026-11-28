@@ -95,7 +95,7 @@ class DefaultAppContainer(private val context: Context) : AppContainer {
     }
 
     override val diaryRepository: DiaryRepository by lazy {
-        DefaultDiaryRepository(userDatabase.diaryDao())
+        DefaultDiaryRepository(userDatabase.diaryDao(), userDatabase)
     }
 
     override val appSettings: AppSettings by lazy {

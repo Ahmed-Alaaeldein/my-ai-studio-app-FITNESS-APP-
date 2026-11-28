@@ -11,6 +11,8 @@ import java.time.LocalDate
 object FoodDiaryNavArgs {
     const val ARG_MEAL = "meal"
     const val ARG_EPOCH_DAY = "epochDay"
+    const val ARG_AMOUNT = "amount"
+    const val ARG_UNIT = "unit"
     const val NO_EPOCH_DAY = Long.MIN_VALUE
 
     fun parseMeal(raw: String?): MealType? {
@@ -37,10 +39,34 @@ object FoodDiaryNavArgs {
         return runCatching { LocalDate.ofEpochDay(epochDay) }.getOrNull()
     }
 
+    fun parseAmount(raw: String?): Double? {
+        if (raw.isNullOrBlank()) return null
+        val trimmed = raw.trim()
+        if (trimmed.startsWith("{") && trimmed.endsWith("}")) return null
+        return trimmed.toDoubleOrNull()
+    }
+
+    fun parseUnit(raw: String?): String? {
+        if (raw.isNullOrBlank()) return null
+        val trimmed = raw.trim()
+        if (trimmed.startsWith("{") && trimmed.endsWith("}")) return null
+        return try {
+            android.net.Uri.decode(trimmed)
+        } catch (_: Exception) {
+            trimmed
+        }
+    }
+
     fun readFromSavedStateHandle(savedStateHandle: SavedStateHandle): Pair<MealType?, LocalDate?> {
         val meal = parseMeal(savedStateHandle.get<String>(ARG_MEAL))
         val epochDayRaw: Any? = savedStateHandle.get<Any?>(ARG_EPOCH_DAY)
         return meal to parseEpochDay(epochDayRaw)
+    }
+
+    fun readPrefillServing(savedStateHandle: SavedStateHandle): Pair<Double?, String?> {
+        val amount = parseAmount(savedStateHandle.get<String>(ARG_AMOUNT))
+        val unit = parseUnit(savedStateHandle.get<String>(ARG_UNIT))
+        return amount to unit
     }
 
     fun readFromBackStackEntry(backStackEntry: NavBackStackEntry?): Pair<MealType?, Long?> {
@@ -108,9 +134,29 @@ sealed class Screen(
 
     object FoodDetail {
         const val route = "food_detail/{foodId}?meal={meal}&epochDay={epochDay}"
-        fun createRoute(foodId: String, meal: MealType? = null, epochDay: Long? = null): String {
+        const val routeWithPrefill = "food_detail/{foodId}/prefill?meal={meal}&epochDay={epochDay}&amount={amount}&unit={unit}"
+        fun createRoute(
+            foodId: String,
+            meal: MealType? = null,
+            epochDay: Long? = null,
+            amount: Double? = null,
+            unit: String? = null
+        ): String {
             val encodedFoodId = java.net.URLEncoder.encode(foodId, "UTF-8")
-            return FoodDiaryNavArgs.appendQueryArgs("food_detail/$encodedFoodId", meal, epochDay)
+            val hasPrefill = amount != null || !unit.isNullOrBlank()
+            val params = buildList {
+                if (meal != null) add("${FoodDiaryNavArgs.ARG_MEAL}=${meal.name}")
+                if (epochDay != null) add("${FoodDiaryNavArgs.ARG_EPOCH_DAY}=$epochDay")
+                if (amount != null) {
+                    val amountStr = String.format(java.util.Locale.ROOT, "%.4f", amount).trimEnd('0').trimEnd('.')
+                    add("${FoodDiaryNavArgs.ARG_AMOUNT}=$amountStr")
+                }
+                if (!unit.isNullOrBlank()) {
+                    add("${FoodDiaryNavArgs.ARG_UNIT}=${android.net.Uri.encode(unit)}")
+                }
+            }
+            val basePath = if (hasPrefill) "food_detail/$encodedFoodId/prefill" else "food_detail/$encodedFoodId"
+            return if (params.isEmpty()) basePath else "$basePath?${params.joinToString("&")}"
         }
     }
 

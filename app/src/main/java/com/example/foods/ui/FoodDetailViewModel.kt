@@ -23,6 +23,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
@@ -89,10 +90,16 @@ class FoodDetailViewModel(
     }
     val isCustom: Boolean = com.example.customfoods.domain.isCustomId(foodId)
 
-    private val _amountInput = MutableStateFlow("100")
+    private val prefillArgs = FoodDiaryNavArgs.readPrefillServing(savedStateHandle)
+
+    private val _amountInput = MutableStateFlow(
+        prefillArgs.first?.let {
+            String.format(java.util.Locale.ROOT, "%.4f", it).trimEnd('0').trimEnd('.')
+        } ?: "100"
+    )
     val amountInput: StateFlow<String> = _amountInput.asStateFlow()
 
-    private val _selectedUnit = MutableStateFlow("g")
+    private val _selectedUnit = MutableStateFlow(prefillArgs.second ?: "g")
     val selectedUnit: StateFlow<String> = _selectedUnit.asStateFlow()
 
     private val initialNavArgs = FoodDiaryNavArgs.readFromSavedStateHandle(savedStateHandle)
@@ -105,16 +112,6 @@ class FoodDetailViewModel(
 
     private val _eventChannel = Channel<FoodDetailEvent>()
     val events = _eventChannel.receiveAsFlow()
-
-    init {
-        viewModelScope.launch {
-            foodsRepository.getFoodById(foodId).collectLatest { food ->
-                if (food == null) {
-                    _eventChannel.send(FoodDetailEvent.Error(R.string.food_no_longer_available))
-                }
-            }
-        }
-    }
 
     private val customFoodFlow = if (isCustom && customFoodsRepository != null) {
         customFoodsRepository.getCustomFoodById(foodId)
@@ -135,6 +132,31 @@ class FoodDetailViewModel(
             isSupplement = customFood?.isSupplement ?: false,
             supplementForm = customFood?.supplementForm
         )
+    }
+
+    init {
+        viewModelScope.launch {
+            foodsRepository.getFoodById(foodId).collectLatest { food ->
+                if (food == null) {
+                    _eventChannel.send(FoodDetailEvent.Error(R.string.food_no_longer_available))
+                }
+            }
+        }
+        val requestedUnit = prefillArgs.second
+        if (requestedUnit != null) {
+            viewModelScope.launch {
+                val ref = foodReferenceFlow.firstOrNull { it.food != null }
+                if (ref != null) {
+                    val standardUnits = setOf("g", "grams", "oz", "ounces")
+                    val isStandard = standardUnits.any { it.equals(requestedUnit, ignoreCase = true) }
+                    val matchesPortion = ref.portions.any { it.label.equals(requestedUnit, ignoreCase = true) }
+                    if (!isStandard && !matchesPortion) {
+                        _selectedUnit.value = "g"
+                        _amountInput.value = "100"
+                    }
+                }
+            }
+        }
     }
 
     private val servingInputFlow: Flow<ServingInputData> = combine(

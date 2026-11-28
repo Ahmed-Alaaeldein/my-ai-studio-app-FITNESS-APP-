@@ -8,6 +8,9 @@ import com.example.diary.data.DiaryEntryEntity
 import com.example.diary.data.DiaryRepository
 import com.example.diary.data.MealType
 import com.example.diary.data.NutritionTargets
+import com.example.diary.domain.CopyDayRequest
+import com.example.diary.domain.CopyMealRequest
+import com.example.diary.domain.CopyUndoSession
 import com.example.foods.data.FoodsRepository
 import com.example.foods.domain.ServingCalculator
 import com.example.settings.data.AppSettings
@@ -32,6 +35,7 @@ import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import java.time.Clock
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.util.Locale
@@ -74,6 +78,11 @@ data class DiaryUiState(
 
 sealed interface DiaryUiEvent {
     data class ShowMessage(@StringRes val messageResId: Int) : DiaryUiEvent
+    data class ShowCopyResult(
+        val copiedCount: Int,
+        val skippedCount: Int,
+        val canUndo: Boolean
+    ) : DiaryUiEvent
 }
 
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -82,17 +91,36 @@ class DiaryViewModel(
     private val foodsRepository: FoodsRepository,
     private val appSettings: AppSettings,
     private val referenceValuesRepository: ReferenceValuesRepository,
-    private val nutrientTargetsRepository: NutrientTargetsRepository
+    private val nutrientTargetsRepository: NutrientTargetsRepository,
+    private val clock: Clock = Clock.systemDefaultZone()
 ) : ViewModel() {
+
+    constructor(
+        diaryRepository: DiaryRepository,
+        foodsRepository: FoodsRepository,
+        appSettings: AppSettings,
+        referenceValuesRepository: ReferenceValuesRepository,
+        nutrientTargetsRepository: NutrientTargetsRepository
+    ) : this(
+        diaryRepository = diaryRepository,
+        foodsRepository = foodsRepository,
+        appSettings = appSettings,
+        referenceValuesRepository = referenceValuesRepository,
+        nutrientTargetsRepository = nutrientTargetsRepository,
+        clock = Clock.systemDefaultZone()
+    )
 
     val importState = foodsRepository.importState
 
-    private val _selectedEpochDay = MutableStateFlow(LocalDate.now().toEpochDay())
+    private val _selectedEpochDay = MutableStateFlow(LocalDate.now(clock).toEpochDay())
     val selectedEpochDay: StateFlow<Long> = _selectedEpochDay.asStateFlow()
 
     private val _isPromptDismissedThisSession = MutableStateFlow(false)
 
-    private val _eventChannel = Channel<DiaryUiEvent>()
+    private val _activeUndoSession = MutableStateFlow<CopyUndoSession?>(null)
+    val activeUndoSession: StateFlow<CopyUndoSession?> = _activeUndoSession.asStateFlow()
+
+    private val _eventChannel = Channel<DiaryUiEvent>(Channel.BUFFERED)
     val events = _eventChannel.receiveAsFlow()
 
     private val dateFormatter = DateTimeFormatter.ofPattern("EEE, MMM d", Locale.getDefault())
@@ -117,7 +145,7 @@ class DiaryViewModel(
         val dismissedThisSession = args[6] as Boolean
         val targetData = args[7] as TargetStorageData
         val date = LocalDate.ofEpochDay(epochDay)
-        val isToday = date == LocalDate.now()
+        val isToday = date == LocalDate.now(clock)
         val formattedDate = date.format(dateFormatter)
 
         val foodIds = entries.map { it.foodId }.distinct()
@@ -259,8 +287,10 @@ class DiaryViewModel(
     }
 
     fun goToToday() {
-        _selectedEpochDay.value = LocalDate.now().toEpochDay()
+        _selectedEpochDay.value = LocalDate.now(clock).toEpochDay()
     }
+
+    fun currentLocalDate(): LocalDate = LocalDate.now(clock)
 
     fun deleteEntry(entryId: Long) {
         viewModelScope.launch {
@@ -294,5 +324,113 @@ class DiaryViewModel(
         } else {
             onEditEntry(entry)
         }
+    }
+
+    fun copyMeal(request: CopyMealRequest) {
+        viewModelScope.launch {
+            val sourceEntries = diaryRepository.getEntriesForDateAndMealSync(
+                epochDay = request.sourceDate.toEpochDay(),
+                meal = request.sourceMeal.name
+            )
+            if (sourceEntries.isEmpty()) return@launch
+            executeCopy(
+                sourceEntries = sourceEntries,
+                destEpochDay = request.destDate.toEpochDay(),
+                overrideMeal = request.destMeal.name
+            )
+        }
+    }
+
+    fun copyDay(request: CopyDayRequest) {
+        viewModelScope.launch {
+            val sourceEntries = diaryRepository.getEntriesForDateSync(
+                epochDay = request.sourceDate.toEpochDay()
+            )
+            if (sourceEntries.isEmpty()) return@launch
+            executeCopy(
+                sourceEntries = sourceEntries,
+                destEpochDay = request.destDate.toEpochDay(),
+                overrideMeal = null
+            )
+        }
+    }
+
+    private suspend fun executeCopy(
+        sourceEntries: List<DiaryEntryEntity>,
+        destEpochDay: Long,
+        overrideMeal: String?
+    ) {
+        val foodIds = sourceEntries.map { it.foodId }.distinct()
+        val existingFoods = foodsRepository.getFoodsByIds(foodIds)
+
+        val validEntries = mutableListOf<DiaryEntryEntity>()
+        var skippedCount = 0
+        val baseTimestamp = clock.millis()
+
+        sourceEntries.forEach { source ->
+            val foodEntity = existingFoods[source.foodId]
+            if (foodEntity != null) {
+                validEntries.add(
+                    DiaryEntryEntity(
+                        id = 0,
+                        date = destEpochDay,
+                        meal = overrideMeal ?: source.meal,
+                        foodId = source.foodId,
+                        foodName = foodEntity.description,
+                        grams = source.grams,
+                        servingLabel = source.servingLabel,
+                        servingAmount = source.servingAmount,
+                        loggedAt = baseTimestamp + validEntries.size
+                    )
+                )
+            } else {
+                skippedCount++
+            }
+        }
+
+        if (validEntries.isEmpty()) {
+            _activeUndoSession.value = null
+            _eventChannel.send(
+                DiaryUiEvent.ShowCopyResult(
+                    copiedCount = 0,
+                    skippedCount = skippedCount,
+                    canUndo = false
+                )
+            )
+            return
+        }
+
+        val createdIds = diaryRepository.copyEntries(validEntries)
+        val copiedCount = validEntries.size
+        _activeUndoSession.value = if (createdIds.isNotEmpty()) {
+            CopyUndoSession(
+                createdIds = createdIds,
+                copiedCount = copiedCount,
+                skippedCount = skippedCount
+            )
+        } else {
+            null
+        }
+
+        _eventChannel.send(
+            DiaryUiEvent.ShowCopyResult(
+                copiedCount = copiedCount,
+                skippedCount = skippedCount,
+                canUndo = createdIds.isNotEmpty()
+            )
+        )
+    }
+
+    fun undoCopy() {
+        val session = _activeUndoSession.value ?: return
+        _activeUndoSession.value = null
+        viewModelScope.launch {
+            diaryRepository.deleteEntriesByIds(session.createdIds)
+            _eventChannel.send(DiaryUiEvent.ShowMessage(R.string.copy_undo_success))
+        }
+    }
+
+    fun clearUndoSession() {
+        _activeUndoSession.value = null
     }
 }

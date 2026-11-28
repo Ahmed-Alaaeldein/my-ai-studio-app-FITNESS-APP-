@@ -26,19 +26,27 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.filled.ArrowDropDown
+import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.SnackbarDuration
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -61,6 +69,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.R
 import com.example.diary.data.MealType
+import com.example.diary.domain.CopyDayRequest
+import com.example.diary.domain.CopyMealRequest
 import com.example.diary.ui.components.CalorieRingCanvas
 import com.example.diary.ui.components.EditEntryDialog
 import com.example.foods.data.ImportState
@@ -81,6 +91,7 @@ import com.example.ui.theme.Spacing32
 import com.example.ui.theme.Spacing4
 import com.example.ui.theme.Spacing8
 import kotlinx.coroutines.flow.collectLatest
+import java.time.LocalDate
 import java.util.Locale
 
 @Composable
@@ -91,18 +102,66 @@ fun DiaryScreen(
     onNavigateToDayReport: (Long) -> Unit = {},
     onNavigateToFoodDetail: (String) -> Unit = {},
     onAddFoodToMeal: (MealType, Long) -> Unit = { _, _ -> },
+    snackbarHostState: SnackbarHostState? = null,
     modifier: Modifier = Modifier
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val importState by viewModel.importState.collectAsStateWithLifecycle()
     val context = LocalContext.current
     var editingEntry by remember { mutableStateOf<DiaryEntryUiItem?>(null) }
+    var showDayMenu by remember { mutableStateOf(false) }
+    var expandedMealMenu by remember { mutableStateOf<MealType?>(null) }
+    var copyMealTarget by remember { mutableStateOf<MealType?>(null) }
+    var showCopyDayDialog by remember { mutableStateOf(false) }
+
+    val fallbackSnackbarHostState = remember { SnackbarHostState() }
+    val activeSnackbarHostState = snackbarHostState ?: fallbackSnackbarHostState
 
     LaunchedEffect(Unit) {
         viewModel.events.collectLatest { event ->
             when (event) {
                 is DiaryUiEvent.ShowMessage -> {
                     Toast.makeText(context, context.getString(event.messageResId), Toast.LENGTH_SHORT).show()
+                }
+                is DiaryUiEvent.ShowCopyResult -> {
+                    val message = when {
+                        event.copiedCount == 0 && event.skippedCount > 0 -> {
+                            if (event.skippedCount == 1) {
+                                context.getString(R.string.copy_snackbar_skipped_all_single)
+                            } else {
+                                context.getString(R.string.copy_snackbar_skipped_all, event.skippedCount)
+                            }
+                        }
+                        event.copiedCount > 0 && event.skippedCount == 0 -> {
+                            if (event.copiedCount == 1) {
+                                context.getString(R.string.copy_snackbar_success_single)
+                            } else {
+                                context.getString(R.string.copy_snackbar_success, event.copiedCount)
+                            }
+                        }
+                        event.copiedCount == 1 && event.skippedCount == 1 -> {
+                            context.getString(R.string.copy_snackbar_with_skips_single_both)
+                        }
+                        event.copiedCount == 1 -> {
+                            context.getString(R.string.copy_snackbar_with_skips_single_copy, event.skippedCount)
+                        }
+                        event.skippedCount == 1 -> {
+                            context.getString(R.string.copy_snackbar_with_skips_single_skip, event.copiedCount)
+                        }
+                        else -> {
+                            context.getString(R.string.copy_snackbar_with_skips, event.copiedCount, event.skippedCount)
+                        }
+                    }
+                    val actionLabel = if (event.canUndo) context.getString(R.string.action_undo) else null
+                    activeSnackbarHostState.currentSnackbarData?.dismiss()
+                    val result = activeSnackbarHostState.showSnackbar(
+                        message = message,
+                        actionLabel = actionLabel,
+                        duration = SnackbarDuration.Long
+                    )
+                    if (result == SnackbarResult.ActionPerformed) {
+                        viewModel.undoCopy()
+                    }
                 }
             }
         }
@@ -119,6 +178,49 @@ fun DiaryScreen(
             onDelete = {
                 viewModel.deleteEntry(entry.id)
                 editingEntry = null
+            }
+        )
+    }
+
+    copyMealTarget?.let { sourceMeal ->
+        val entryCount = uiState.meals.firstOrNull { it.mealType == sourceMeal }?.entries?.size ?: 0
+        val sourceDate = LocalDate.ofEpochDay(uiState.epochDay)
+        CopyMealDialog(
+            sourceMeal = sourceMeal,
+            sourceDate = sourceDate,
+            entryCount = entryCount,
+            today = viewModel.currentLocalDate(),
+            onDismiss = { copyMealTarget = null },
+            onConfirm = { destMeal, destDate ->
+                viewModel.copyMeal(
+                    CopyMealRequest(
+                        sourceMeal = sourceMeal,
+                        sourceDate = sourceDate,
+                        destMeal = destMeal,
+                        destDate = destDate
+                    )
+                )
+                copyMealTarget = null
+            }
+        )
+    }
+
+    if (showCopyDayDialog) {
+        val totalDayEntries = uiState.meals.sumOf { it.entries.size }
+        val sourceDate = LocalDate.ofEpochDay(uiState.epochDay)
+        CopyDayDialog(
+            sourceDate = sourceDate,
+            entryCount = totalDayEntries,
+            today = viewModel.currentLocalDate(),
+            onDismiss = { showCopyDayDialog = false },
+            onConfirm = { destDate ->
+                viewModel.copyDay(
+                    CopyDayRequest(
+                        sourceDate = sourceDate,
+                        destDate = destDate
+                    )
+                )
+                showCopyDayDialog = false
             }
         )
     }
@@ -242,44 +344,95 @@ fun DiaryScreen(
         return
     }
 
-    Column(
-        modifier = modifier
-            .fillMaxSize()
-            .verticalScroll(rememberScrollState())
-            .padding(horizontal = Spacing16, vertical = Spacing8),
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
+    Box(modifier = modifier.fillMaxSize()) {
         Column(
             modifier = Modifier
-                .fillMaxWidth()
-                .widthIn(max = ScreenMaxWidth)
+                .fillMaxSize()
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = Spacing16, vertical = Spacing8),
+            horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            // Row 1: Title & Settings Gear Button
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween,
+            Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .testTag("diary_title_header")
+                    .widthIn(max = ScreenMaxWidth)
             ) {
-                Text(
-                    text = stringResource(R.string.title_diary),
-                    style = MaterialTheme.typography.headlineMedium,
-                    color = MaterialTheme.colorScheme.onBackground,
-                    modifier = Modifier.testTag("diary_screen_title")
-                )
-
-                IconButton(
-                    onClick = onNavigateToSettings,
-                    modifier = Modifier.testTag("settings_button")
+                // Row 1: Title, Diary Overflow & Settings Gear Button
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .testTag("diary_title_header")
                 ) {
-                    Icon(
-                        painter = painterResource(R.drawable.ic_settings_gear),
-                        contentDescription = stringResource(R.string.title_settings),
-                        tint = MaterialTheme.colorScheme.onSurface
+                    Text(
+                        text = stringResource(R.string.title_diary),
+                        style = MaterialTheme.typography.headlineMedium,
+                        color = MaterialTheme.colorScheme.onBackground,
+                        modifier = Modifier
+                            .weight(1f)
+                            .testTag("diary_screen_title")
                     )
+
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        val totalDayEntries = uiState.meals.sumOf { it.entries.size }
+                        Box {
+                            IconButton(
+                                onClick = { showDayMenu = true },
+                                modifier = Modifier
+                                    .minimumInteractiveComponentSize()
+                                    .size(MinTouchTarget)
+                                    .testTag("diary_overflow_menu_button")
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Default.MoreVert,
+                                    contentDescription = stringResource(R.string.diary_actions_content_description),
+                                    tint = MaterialTheme.colorScheme.onSurface
+                                )
+                            }
+                            DropdownMenu(
+                                expanded = showDayMenu,
+                                onDismissRequest = { showDayMenu = false },
+                                modifier = Modifier.testTag("diary_overflow_menu")
+                            ) {
+                                DropdownMenuItem(
+                                    text = {
+                                        Column {
+                                            Text(text = stringResource(R.string.action_copy_day))
+                                            if (totalDayEntries == 0) {
+                                                Text(
+                                                    text = stringResource(R.string.copy_day_disabled_empty),
+                                                    style = MaterialTheme.typography.bodySmall,
+                                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                                )
+                                            }
+                                        }
+                                    },
+                                    enabled = totalDayEntries > 0,
+                                    onClick = {
+                                        showDayMenu = false
+                                        showCopyDayDialog = true
+                                    },
+                                    modifier = Modifier.testTag("menu_item_copy_day")
+                                )
+                            }
+                        }
+
+                        IconButton(
+                            onClick = onNavigateToSettings,
+                            modifier = Modifier
+                                .minimumInteractiveComponentSize()
+                                .size(MinTouchTarget)
+                                .testTag("settings_button")
+                        ) {
+                            Icon(
+                                painter = painterResource(R.drawable.ic_settings_gear),
+                                contentDescription = stringResource(R.string.title_settings),
+                                tint = MaterialTheme.colorScheme.onSurface
+                            )
+                        }
+                    }
                 }
-            }
 
             Spacer(modifier = Modifier.height(Spacing12))
 
@@ -571,6 +724,49 @@ fun DiaryScreen(
                                 color = MaterialTheme.colorScheme.primary,
                                 maxLines = 1
                             )
+                            val mealHasEntries = mealSection.entries.isNotEmpty()
+                            val mealTagSuffix = mealSection.mealType.name.lowercase()
+                            Box {
+                                IconButton(
+                                    onClick = { expandedMealMenu = mealSection.mealType },
+                                    modifier = Modifier
+                                        .minimumInteractiveComponentSize()
+                                        .size(MinTouchTarget)
+                                        .testTag("meal_actions_$mealTagSuffix")
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Default.MoreVert,
+                                        contentDescription = stringResource(R.string.meal_actions_content_description),
+                                        tint = MaterialTheme.colorScheme.onSurfaceVariant
+                                    )
+                                }
+                                DropdownMenu(
+                                    expanded = expandedMealMenu == mealSection.mealType,
+                                    onDismissRequest = { expandedMealMenu = null },
+                                    modifier = Modifier.testTag("meal_menu_$mealTagSuffix")
+                                ) {
+                                    DropdownMenuItem(
+                                        text = {
+                                            Column {
+                                                Text(text = stringResource(R.string.action_copy_meal))
+                                                if (!mealHasEntries) {
+                                                    Text(
+                                                        text = stringResource(R.string.copy_meal_disabled_empty),
+                                                        style = MaterialTheme.typography.bodySmall,
+                                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                                    )
+                                                }
+                                            }
+                                        },
+                                        enabled = mealHasEntries,
+                                        onClick = {
+                                            expandedMealMenu = null
+                                            copyMealTarget = mealSection.mealType
+                                        },
+                                        modifier = Modifier.testTag("menu_item_copy_meal_$mealTagSuffix")
+                                    )
+                                }
+                            }
                         }
 
                         Spacer(modifier = Modifier.height(Spacing8))
@@ -649,6 +845,16 @@ fun DiaryScreen(
             }
 
             Spacer(modifier = Modifier.height(Spacing32))
+        }
+    }
+
+        if (snackbarHostState == null) {
+            SnackbarHost(
+                hostState = activeSnackbarHostState,
+                modifier = Modifier
+                    .align(Alignment.BottomCenter)
+                    .testTag("diary_snackbar_host")
+            )
         }
     }
 }

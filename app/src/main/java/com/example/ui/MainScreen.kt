@@ -282,7 +282,8 @@ fun MainScreen(
                         },
                         onAddFoodToMeal = { meal, epochDay ->
                             navController.navigate(Screen.Foods.createRoute(meal = meal, epochDay = epochDay))
-                        }
+                        },
+                        snackbarHostState = snackbarHostState
                     )
                 }
             }
@@ -470,6 +471,17 @@ fun MainScreen(
                                 )
                             )
                         },
+                        onFoodSelectedWithPrefill = { foodId, amount, unit ->
+                            navController.navigate(
+                                Screen.FoodDetail.createRoute(
+                                    foodId = foodId,
+                                    meal = addMeal,
+                                    epochDay = addEpochDay,
+                                    amount = amount,
+                                    unit = unit
+                                )
+                            )
+                        },
                         onCreateFood = {
                             navController.navigate(Screen.CustomFoodNew.createRoute())
                         },
@@ -493,6 +505,47 @@ fun MainScreen(
                     navArgument(FoodDiaryNavArgs.ARG_EPOCH_DAY) {
                         type = NavType.LongType
                         defaultValue = FoodDiaryNavArgs.NO_EPOCH_DAY
+                    }
+                )
+            ) {
+                val viewModel: FoodDetailViewModel = viewModel(factory = AppViewModelProvider.Factory)
+                FoodDetailScreen(
+                    viewModel = viewModel,
+                    onNavigateBack = {
+                        navController.popBackStack()
+                    },
+                    onCreateCustomFood = { sourceFoodId ->
+                        navController.navigate(Screen.CustomFoodNew.createRoute(sourceFoodId))
+                    },
+                    onEditCustomFood = { customFoodId ->
+                        navController.navigate(Screen.CustomFoodEdit.createRoute(customFoodId))
+                    }
+                )
+            }
+            composable(
+                route = Screen.FoodDetail.routeWithPrefill,
+                arguments = listOf(
+                    navArgument("foodId") {
+                        type = NavType.StringType
+                    },
+                    navArgument(FoodDiaryNavArgs.ARG_MEAL) {
+                        type = NavType.StringType
+                        nullable = true
+                        defaultValue = null
+                    },
+                    navArgument(FoodDiaryNavArgs.ARG_EPOCH_DAY) {
+                        type = NavType.LongType
+                        defaultValue = FoodDiaryNavArgs.NO_EPOCH_DAY
+                    },
+                    navArgument(FoodDiaryNavArgs.ARG_AMOUNT) {
+                        type = NavType.StringType
+                        nullable = true
+                        defaultValue = null
+                    },
+                    navArgument(FoodDiaryNavArgs.ARG_UNIT) {
+                        type = NavType.StringType
+                        nullable = true
+                        defaultValue = null
                     }
                 )
             ) {

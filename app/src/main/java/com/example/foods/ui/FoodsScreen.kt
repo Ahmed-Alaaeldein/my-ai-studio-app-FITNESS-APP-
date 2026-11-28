@@ -58,6 +58,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.R
 import com.example.diary.data.MealType
+import com.example.diary.domain.RecentFrequentFoodUiItem
 import com.example.foods.data.FoodEntity
 import com.example.foods.data.ImportState
 import com.example.foods.domain.FoodSourceFilterLogic
@@ -97,6 +98,7 @@ fun getSourceDisplayName(key: String): String {
 fun FoodsScreen(
     viewModel: FoodsViewModel,
     onFoodSelected: (String) -> Unit,
+    onFoodSelectedWithPrefill: ((String, Double, String) -> Unit)? = null,
     onCreateFood: () -> Unit = {},
     onMyFoodsClick: () -> Unit = {},
     addToMeal: MealType? = null,
@@ -106,6 +108,7 @@ fun FoodsScreen(
     val searchQuery by viewModel.searchQuery.collectAsStateWithLifecycle()
     val searchResults by viewModel.searchResults.collectAsStateWithLifecycle()
     val recentFoods by viewModel.recentFoods.collectAsStateWithLifecycle()
+    val frequentFoods by viewModel.frequentFoods.collectAsStateWithLifecycle()
     val importState by viewModel.importState.collectAsStateWithLifecycle()
     val customFoodsCount by viewModel.customFoodsCount.collectAsStateWithLifecycle()
     val sourceFilter by viewModel.sourceFilter.collectAsStateWithLifecycle()
@@ -121,6 +124,7 @@ fun FoodsScreen(
                 searchQuery = searchQuery,
                 searchResults = searchResults,
                 recentFoods = recentFoods,
+                frequentFoods = frequentFoods,
                 importState = importState,
                 customFoodsCount = customFoodsCount,
                 sourceFilter = sourceFilter,
@@ -134,6 +138,7 @@ fun FoodsScreen(
                 onResetFilterToAll = viewModel::resetFilterToAll,
                 onRetryImport = viewModel::retryImport,
                 onFoodSelected = onFoodSelected,
+                onFoodSelectedWithPrefill = onFoodSelectedWithPrefill,
                 onCreateFood = onCreateFood,
                 onMyFoodsClick = onMyFoodsClick,
                 addToMeal = addToMeal,
@@ -144,6 +149,7 @@ fun FoodsScreen(
                 searchQuery = searchQuery,
                 searchResults = searchResults,
                 recentFoods = recentFoods,
+                frequentFoods = frequentFoods,
                 importState = importState,
                 customFoodsCount = customFoodsCount,
                 sourceFilter = sourceFilter,
@@ -157,6 +163,7 @@ fun FoodsScreen(
                 onResetFilterToAll = viewModel::resetFilterToAll,
                 onRetryImport = viewModel::retryImport,
                 onFoodSelected = onFoodSelected,
+                onFoodSelectedWithPrefill = onFoodSelectedWithPrefill,
                 onCreateFood = onCreateFood,
                 onMyFoodsClick = onMyFoodsClick,
                 addToMeal = addToMeal,
@@ -170,7 +177,8 @@ fun FoodsScreen(
 private fun FoodsPortraitContent(
     searchQuery: String,
     searchResults: List<FoodEntity>,
-    recentFoods: List<FoodEntity>,
+    recentFoods: List<RecentFrequentFoodUiItem>,
+    frequentFoods: List<RecentFrequentFoodUiItem>,
     importState: ImportState,
     customFoodsCount: Int,
     sourceFilter: String,
@@ -184,6 +192,7 @@ private fun FoodsPortraitContent(
     onResetFilterToAll: () -> Unit,
     onRetryImport: () -> Unit,
     onFoodSelected: (String) -> Unit,
+    onFoodSelectedWithPrefill: ((String, Double, String) -> Unit)? = null,
     onCreateFood: () -> Unit,
     onMyFoodsClick: () -> Unit,
     addToMeal: MealType?,
@@ -270,7 +279,7 @@ private fun FoodsPortraitContent(
             ) {
                 FoodsImportErrorContent(onRetryImport = onRetryImport)
             }
-        } else if (searchQuery.isBlank() && sourceFilter != FoodSourceFilterLogic.FILTER_CUSTOM) {
+        } else if (searchQuery.isBlank()) {
             LazyColumn(
                 contentPadding = PaddingValues(bottom = Spacing24),
                 verticalArrangement = Arrangement.spacedBy(Spacing12),
@@ -281,7 +290,7 @@ private fun FoodsPortraitContent(
             ) {
                 if (sourceFilter != FoodSourceFilterLogic.FILTER_ALL) {
                     // One-line hint above recent foods for specific DB source
-                    item {
+                    item(key = "search_in_source_hint") {
                         Text(
                             text = stringResource(R.string.hint_search_in_source, getSourceDisplayName(sourceFilter)),
                             style = MaterialTheme.typography.bodyMedium,
@@ -293,7 +302,7 @@ private fun FoodsPortraitContent(
                     }
                 } else {
                     // My Foods entry row or empty hint (only when filter is ALL)
-                    item {
+                    item(key = "my_foods_section_card") {
                         FoodsMyFoodsSectionCard(
                             customFoodsCount = customFoodsCount,
                             onMyFoodsClick = onMyFoodsClick,
@@ -303,7 +312,7 @@ private fun FoodsPortraitContent(
                 }
 
                 if (recentFoods.isNotEmpty()) {
-                    item {
+                    item(key = "recent_foods_header") {
                         Text(
                             text = stringResource(R.string.foods_recent_header),
                             style = MaterialTheme.typography.titleMedium,
@@ -315,16 +324,43 @@ private fun FoodsPortraitContent(
                     }
                     items(
                         items = recentFoods,
-                        key = { it.id }
-                    ) { food ->
-                        FoodCardItem(
-                            food = food,
-                            isSupplement = food.id in supplementFoodIds,
-                            onFoodSelected = onFoodSelected
+                        key = { "recent_${it.food.id}" }
+                    ) { item ->
+                        RecentFrequentFoodCardItem(
+                            item = item,
+                            isSupplement = item.food.id in supplementFoodIds,
+                            onFoodSelected = onFoodSelected,
+                            onFoodSelectedWithPrefill = onFoodSelectedWithPrefill
                         )
                     }
-                } else {
-                    item {
+                }
+
+                if (frequentFoods.isNotEmpty()) {
+                    item(key = "frequent_foods_header") {
+                        Text(
+                            text = stringResource(R.string.foods_frequent_header),
+                            style = MaterialTheme.typography.titleMedium,
+                            color = MaterialTheme.colorScheme.onBackground,
+                            modifier = Modifier
+                                .padding(vertical = Spacing8)
+                                .testTag("frequent_foods_header")
+                        )
+                    }
+                    items(
+                        items = frequentFoods,
+                        key = { "frequent_${it.food.id}" }
+                    ) { item ->
+                        RecentFrequentFoodCardItem(
+                            item = item,
+                            isSupplement = item.food.id in supplementFoodIds,
+                            onFoodSelected = onFoodSelected,
+                            onFoodSelectedWithPrefill = onFoodSelectedWithPrefill
+                        )
+                    }
+                }
+
+                if (recentFoods.isEmpty() && frequentFoods.isEmpty()) {
+                    item(key = "foods_empty_prompt_card") {
                         EmptyStateCard(
                             title = stringResource(R.string.foods_search_hint),
                             subtitle = stringResource(R.string.foods_search_prompt),
@@ -378,7 +414,8 @@ private fun FoodsPortraitContent(
 private fun FoodsLandscapeCompactContent(
     searchQuery: String,
     searchResults: List<FoodEntity>,
-    recentFoods: List<FoodEntity>,
+    recentFoods: List<RecentFrequentFoodUiItem>,
+    frequentFoods: List<RecentFrequentFoodUiItem>,
     importState: ImportState,
     customFoodsCount: Int,
     sourceFilter: String,
@@ -392,6 +429,7 @@ private fun FoodsLandscapeCompactContent(
     onResetFilterToAll: () -> Unit,
     onRetryImport: () -> Unit,
     onFoodSelected: (String) -> Unit,
+    onFoodSelectedWithPrefill: ((String, Double, String) -> Unit)? = null,
     onCreateFood: () -> Unit,
     onMyFoodsClick: () -> Unit,
     addToMeal: MealType?,
@@ -445,8 +483,7 @@ private fun FoodsLandscapeCompactContent(
                 }
             }
             else -> {
-                val showRecentBranch = searchQuery.isBlank() &&
-                    sourceFilter != FoodSourceFilterLogic.FILTER_CUSTOM
+                val showRecentBranch = searchQuery.isBlank()
                 val listTag = when {
                     showRecentBranch -> "recent_foods_list"
                     searchResults.isNotEmpty() -> "foods_results_list"
@@ -543,15 +580,42 @@ private fun FoodsLandscapeCompactContent(
                             }
                             items(
                                 items = recentFoods,
-                                key = { it.id }
-                            ) { food ->
-                                FoodCardItem(
-                                    food = food,
-                                    isSupplement = food.id in supplementFoodIds,
-                                    onFoodSelected = onFoodSelected
+                                key = { "recent_${it.food.id}" }
+                            ) { item ->
+                                RecentFrequentFoodCardItem(
+                                    item = item,
+                                    isSupplement = item.food.id in supplementFoodIds,
+                                    onFoodSelected = onFoodSelected,
+                                    onFoodSelectedWithPrefill = onFoodSelectedWithPrefill
                                 )
                             }
-                        } else {
+                        }
+
+                        if (frequentFoods.isNotEmpty()) {
+                            item(key = "frequent_foods_header") {
+                                Text(
+                                    text = stringResource(R.string.foods_frequent_header),
+                                    style = MaterialTheme.typography.titleMedium,
+                                    color = MaterialTheme.colorScheme.onBackground,
+                                    modifier = Modifier
+                                        .padding(vertical = Spacing4)
+                                        .testTag("frequent_foods_header")
+                                )
+                            }
+                            items(
+                                items = frequentFoods,
+                                key = { "frequent_${it.food.id}" }
+                            ) { item ->
+                                RecentFrequentFoodCardItem(
+                                    item = item,
+                                    isSupplement = item.food.id in supplementFoodIds,
+                                    onFoodSelected = onFoodSelected,
+                                    onFoodSelectedWithPrefill = onFoodSelectedWithPrefill
+                                )
+                            }
+                        }
+
+                        if (recentFoods.isEmpty() && frequentFoods.isEmpty()) {
                             item(key = "foods_prompt_card") {
                                 EmptyStateCard(
                                     title = stringResource(R.string.foods_search_hint),
@@ -1034,3 +1098,120 @@ private fun FoodCardItem(
         }
     }
 }
+
+@Composable
+private fun RecentFrequentFoodCardItem(
+    item: RecentFrequentFoodUiItem,
+    isSupplement: Boolean = false,
+    onFoodSelected: (String) -> Unit,
+    onFoodSelectedWithPrefill: ((String, Double, String) -> Unit)?,
+    modifier: Modifier = Modifier
+) {
+    Card(
+        shape = CardShape,
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.surface
+        ),
+        border = BorderStroke(CardBorderWidth, MaterialTheme.colorScheme.outline),
+        elevation = CardDefaults.cardElevation(defaultElevation = CardElevation),
+        modifier = modifier
+            .fillMaxWidth()
+            .clickable {
+                if (onFoodSelectedWithPrefill != null) {
+                    onFoodSelectedWithPrefill(item.food.id, item.lastServingAmount, item.lastServingLabel)
+                } else {
+                    onFoodSelected(item.food.id)
+                }
+            }
+            .testTag("food_item_${item.food.id}")
+    ) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = Spacing16, vertical = Spacing12)
+        ) {
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = item.food.description,
+                    style = MaterialTheme.typography.titleMedium,
+                    color = MaterialTheme.colorScheme.onSurface
+                )
+                Spacer(modifier = Modifier.height(Spacing4))
+
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(Spacing8)
+                ) {
+                    val sourceLabel = when (item.food.source) {
+                        "USDA_SR_LEGACY" -> stringResource(R.string.source_sr_legacy)
+                        "USDA_FOUNDATION" -> stringResource(R.string.source_foundation)
+                        "SAMPLE" -> stringResource(R.string.source_sample)
+                        "CUSTOM" -> stringResource(R.string.source_custom)
+                        else -> item.food.source
+                    }
+
+                    val formattedAmount = if (item.lastServingAmount % 1.0 == 0.0) {
+                        item.lastServingAmount.toLong().toString()
+                    } else {
+                        String.format(Locale.ROOT, "%.1f", item.lastServingAmount)
+                    }
+                    val lastServingText = stringResource(
+                        R.string.foods_last_serving_format,
+                        formattedAmount,
+                        item.lastServingLabel
+                    )
+
+                    val subtitleText = if (item.food.category.isNotBlank()) {
+                        "$sourceLabel • ${item.food.category} • $lastServingText"
+                    } else {
+                        "$sourceLabel • $lastServingText"
+                    }
+
+                    Text(
+                        text = subtitleText,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.primary
+                    )
+
+                    if (item.food.source == "SAMPLE") {
+                        Box(
+                            modifier = Modifier
+                                .background(
+                                    color = MaterialTheme.colorScheme.secondaryContainer,
+                                    shape = RoundedCornerShape(Spacing4)
+                                )
+                                .padding(horizontal = Spacing8, vertical = Spacing4)
+                                .testTag("sample_badge_${item.food.id}")
+                        ) {
+                            Text(
+                                text = stringResource(R.string.badge_sample),
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.onSecondaryContainer
+                            )
+                        }
+                    }
+
+                    if (isSupplement || item.isSupplement) {
+                        Box(
+                            modifier = Modifier
+                                .background(
+                                    color = MaterialTheme.colorScheme.secondaryContainer,
+                                    shape = RoundedCornerShape(Spacing4)
+                                )
+                                .padding(horizontal = Spacing8, vertical = Spacing2)
+                                .testTag("supplement_badge_${item.food.id}")
+                        ) {
+                            Text(
+                                text = stringResource(R.string.badge_supplement),
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.onSecondaryContainer
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+

@@ -51,4 +51,39 @@ interface DiaryDao {
 
     @Query("SELECT MAX(date) FROM diary_entries")
     suspend fun getLatestEntryEpochDay(): Long?
+
+    @Query("SELECT * FROM diary_entries WHERE date = :epochDay AND meal = :meal ORDER BY logged_at ASC, id ASC")
+    fun getEntriesForDateAndMeal(epochDay: Long, meal: String): Flow<List<DiaryEntryEntity>>
+
+    @Query("SELECT * FROM diary_entries WHERE date = :epochDay AND meal = :meal ORDER BY logged_at ASC, id ASC")
+    suspend fun getEntriesForDateAndMealSync(epochDay: Long, meal: String): List<DiaryEntryEntity>
+
+    @Query("SELECT * FROM diary_entries WHERE date = :epochDay ORDER BY logged_at ASC, id ASC")
+    suspend fun getEntriesForDateSync(epochDay: Long): List<DiaryEntryEntity>
+
+    @Query("SELECT * FROM diary_entries WHERE date <= :maxEpochDay ORDER BY logged_at DESC, id DESC LIMIT :limit")
+    fun observeRecentEntries(maxEpochDay: Long, limit: Int = 200): Flow<List<DiaryEntryEntity>>
+
+    @Query("""
+        SELECT food_id, COUNT(*) AS log_count, MAX(logged_at) AS max_logged_at, MAX(id) AS max_id
+        FROM diary_entries
+        WHERE date BETWEEN :minEpochDay AND :maxEpochDay
+        GROUP BY food_id
+        ORDER BY log_count DESC, max_logged_at DESC, max_id DESC
+        LIMIT :limit
+    """)
+    fun observeFrequentFoodCounts(
+        minEpochDay: Long,
+        maxEpochDay: Long,
+        limit: Int = 100
+    ): Flow<List<com.example.diary.domain.FoodCountTuple>>
+
+    @Query("SELECT * FROM diary_entries WHERE food_id = :foodId AND date <= :maxEpochDay ORDER BY logged_at DESC, id DESC LIMIT 1")
+    suspend fun getLatestEntryForFood(foodId: String, maxEpochDay: Long): DiaryEntryEntity?
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertEntries(entries: List<DiaryEntryEntity>): List<Long>
+
+    @Query("DELETE FROM diary_entries WHERE id IN (:ids)")
+    suspend fun deleteEntriesByIds(ids: List<Long>)
 }
