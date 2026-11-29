@@ -1345,6 +1345,27 @@ class BackupRestoreEngine(
                     "$entryName is missing required tables present in the current database."
                 )
             }
+        } else {
+            if (entryName == BackupArchiveSpec.ENTRY_USER_DB) {
+                val expectedHistoricalHash = KNOWN_USER_DB_SCHEMA_HASHES[backupSqlite.version]
+                if (expectedHistoricalHash.isNullOrBlank() ||
+                    backupSqlite.identityHash != expectedHistoricalHash ||
+                    manifestDb.identityHash != expectedHistoricalHash
+                ) {
+                    throw BackupRestoreException(
+                        BackupErrorReason.CORRUPT_OR_TAMPERED,
+                        "$entryName identityHash mismatch for historical schema version ${backupSqlite.version}."
+                    )
+                }
+            } else {
+                val backupHash = backupSqlite.identityHash
+                if (backupHash.isNullOrBlank() || backupHash != manifestDb.identityHash) {
+                    throw BackupRestoreException(
+                        BackupErrorReason.CORRUPT_OR_TAMPERED,
+                        "$entryName identityHash does not match manifest."
+                    )
+                }
+            }
         }
         if (backupSqlite.tableRowCounts.keys != manifestDb.tableRowCounts.keys) {
             throw BackupRestoreException(
@@ -1582,6 +1603,17 @@ class BackupRestoreEngine(
         const val MAX_CHECKPOINT_RETRIES = 5
         const val CHECKPOINT_RETRY_DELAY_MS = 30L
         const val MIN_FREE_SPACE_BUFFER_BYTES = 4L * 1024L * 1024L // 4 MiB safety headroom
+
+        /**
+         * Identity hashes from exported Room schemas in
+         * `app/schemas/com.example.diary.data.UserDatabase/<version>.json`.
+         */
+        internal val KNOWN_USER_DB_SCHEMA_HASHES: Map<Int, String> = mapOf(
+            1 to "fa228a71f337662dbac80d881abb28e3",
+            2 to "80da8bb20091c8542df721916cd38a24",
+            3 to "674f8962d1e214dac769fc40ad347fa7",
+            4 to "c5ffa963ecd23e6db713531880ea8505"
+        )
     }
 }
 

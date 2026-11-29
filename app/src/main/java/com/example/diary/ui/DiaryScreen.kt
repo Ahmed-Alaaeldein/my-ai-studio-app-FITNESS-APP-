@@ -8,6 +8,8 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -94,11 +96,13 @@ import kotlinx.coroutines.flow.collectLatest
 import java.time.LocalDate
 import java.util.Locale
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun DiaryScreen(
     viewModel: DiaryViewModel,
     onNavigateToSettings: () -> Unit = {},
     onNavigateToProfile: () -> Unit = {},
+    onNavigateToWeightLog: () -> Unit = {},
     onNavigateToDayReport: (Long) -> Unit = {},
     onNavigateToFoodDetail: (String) -> Unit = {},
     onAddFoodToMeal: (MealType, Long) -> Unit = { _, _ -> },
@@ -516,21 +520,36 @@ fun DiaryScreen(
                             color = MaterialTheme.colorScheme.onPrimaryContainer
                         )
                         Spacer(modifier = Modifier.height(Spacing12))
-                        Row(
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically,
+                        FlowRow(
+                            horizontalArrangement = Arrangement.spacedBy(Spacing8),
+                            verticalArrangement = Arrangement.spacedBy(Spacing4),
                             modifier = Modifier.fillMaxWidth()
                         ) {
                             Button(
                                 onClick = onNavigateToProfile,
                                 colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary),
-                                modifier = Modifier.testTag("enter_details_button")
+                                modifier = Modifier
+                                    .heightIn(min = MinTouchTarget)
+                                    .testTag("enter_details_button")
                             ) {
                                 Text(text = stringResource(R.string.action_enter_details))
                             }
+                            androidx.compose.material3.OutlinedButton(
+                                onClick = onNavigateToWeightLog,
+                                modifier = Modifier
+                                    .heightIn(min = MinTouchTarget)
+                                    .testTag("diary_prompt_log_weight_button")
+                            ) {
+                                Text(
+                                    text = stringResource(R.string.diary_prompt_action_log_weight),
+                                    color = MaterialTheme.colorScheme.onPrimaryContainer
+                                )
+                            }
                             TextButton(
                                 onClick = viewModel::dismissProfilePromptThisSession,
-                                modifier = Modifier.testTag("not_now_button")
+                                modifier = Modifier
+                                    .heightIn(min = MinTouchTarget)
+                                    .testTag("not_now_button")
                             ) {
                                 Text(
                                     text = stringResource(R.string.action_not_now),

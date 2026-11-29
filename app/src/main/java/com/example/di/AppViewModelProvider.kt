@@ -221,6 +221,20 @@ object AppViewModelProvider {
                 gateway = app.container.backupRestoreRepository
             )
         }
+        initializer {
+            val app = workoutFitnessApplication()
+            com.example.weight.ui.WeightLogViewModel(
+                repository = app.container.weightEntryRepository,
+                appSettings = app.container.appSettings
+            )
+        }
+        initializer {
+            val app = workoutFitnessApplication()
+            com.example.weight.ui.ProgressWeightCardViewModel(
+                repository = app.container.weightEntryRepository,
+                appSettings = app.container.appSettings
+            )
+        }
     }
 }
 

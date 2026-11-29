@@ -9,6 +9,8 @@ import androidx.sqlite.db.SupportSQLiteDatabase
 import com.example.routines.data.RoutineDao
 import com.example.routines.data.RoutineEntity
 import com.example.routines.data.RoutineExerciseEntity
+import com.example.weight.data.WeightEntryDao
+import com.example.weight.data.WeightEntryEntity
 import com.example.workoutlog.data.WorkoutExerciseEntity
 import com.example.workoutlog.data.WorkoutLogDao
 import com.example.workoutlog.data.WorkoutSessionEntity
@@ -21,12 +23,14 @@ import com.example.workoutlog.data.WorkoutSetEntity
         WorkoutExerciseEntity::class,
         WorkoutSetEntity::class,
         RoutineEntity::class,
-        RoutineExerciseEntity::class
+        RoutineExerciseEntity::class,
+        WeightEntryEntity::class
     ],
-    version = 3,
+    version = 4,
     autoMigrations = [
         AutoMigration(from = 1, to = 2),
-        AutoMigration(from = 2, to = 3)
+        AutoMigration(from = 2, to = 3),
+        AutoMigration(from = 3, to = 4)
     ],
     exportSchema = true
 )
@@ -35,6 +39,7 @@ abstract class UserDatabase : RoomDatabase() {
     abstract fun diaryDao(): DiaryDao
     abstract fun workoutLogDao(): WorkoutLogDao
     abstract fun routineDao(): RoutineDao
+    abstract fun weightEntryDao(): WeightEntryDao
 
     companion object {
         @Volatile

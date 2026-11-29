@@ -1,6 +1,6 @@
 {
-  "summary":  "Updated Phase 15B implementation plan incorporating user-approved decisions and conditions S1–S8:\n- S1 deterministic recent query (ORDER BY logged_at DESC, id DESC with Kotlin de-duplication) and DAO test\n- S2 order by logged_at, ignore future dates (date <= today), 60-day frequency window, injected Clock\n- S3 200-row overfetch before source filtering in Kotlin\n- S4 last serving retrieval for Frequent foods\n- S5 backward-compatible Screen.FoodDetail.createRoute with Uri.encode and Locale.ROOT, 100g fallback for deleted/missing units\n- S6 Room Flow-backed reactive updates off main thread with stable initial state\n- S7 copy result snackbar messaging (skips, plurals, SnackbarDuration.Long, no 0-copy Undo)\n- S8 Diary header audit, 320dp fontScale 2.0 layout safety proof, bounded test waits",
-  "updatedAt":  "2026-11-28T07:20:28.040948542Z",
+  "summary":  "Revised Step 0 plan for Phase 16A (Body Weight Log + Trend Chart) incorporating conditions W1 through W14, including transactional upsert by date, pre-clip 7-day moving average smoothing, Room v3 to v4 AutoMigration without destructive migration, strict profile and calorie target preservation, pure chart scale function with straight segments, isolated Progress and Diary viewmodels, existing test audit (0 files edited), strings guard, real v3 backup restore validation against known identity hash, and Windows path limits (classes <=30, methods <=50, path <=230).",
+  "updatedAt":  "2026-11-28T14:39:38.541536860Z",
   "requestFeedback":  true,
   "userFacing":  true
 }

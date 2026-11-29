@@ -275,6 +275,10 @@ sealed class Screen(
         const val route = "diagnostics"
     }
 
+    object WeightLog {
+        const val route = "weight_log"
+    }
+
     companion object {
         val items = listOf(Diary, Foods, Workouts, Progress)
     }

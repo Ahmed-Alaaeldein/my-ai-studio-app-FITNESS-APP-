@@ -1109,4 +1109,78 @@
     <string name="copy_undo_success">Copy undone</string>
     <string name="date_picker_select_date">Select date</string>
     <string name="action_undo">Undo</string>
+
+    <!-- Phase 16A: Body Weight Log & Trend Chart -->
+    <string name="title_weight_log">Body weight</string>
+    <string name="progress_body_weight_title">Body weight</string>
+    <string name="progress_weight_empty">No weight logged yet</string>
+    <string name="progress_weight_action_log">Log weight</string>
+    <string name="progress_weight_latest_format">%1$s %2$s</string>
+    <string name="progress_weight_latest_date_format">%1$s &#183; %2$s</string>
+    <string name="progress_weight_7d_change">7d: %1$s %2$s</string>
+    <string name="progress_weight_card_content_desc">Body weight, open weight log</string>
+    <string name="label_yesterday">Yesterday</string>
+    <string name="quick_add_log_weight">Log weight</string>
+    <string name="quick_add_log_weight_subtitle">Record today\'s weight or update history</string>
+    <string name="diary_prompt_action_log_weight">Log weight</string>
+
+    <string name="weight_log_form_add_title">Log weight</string>
+    <string name="weight_log_form_edit_title">Edit entry</string>
+    <string name="weight_log_edit_date_note">Editing weight and note for %1$s. To change the date, delete this entry and log a new one.</string>
+    <string name="weight_log_input_label">Weight (%1$s)</string>
+    <string name="weight_log_input_hint">e.g. 74.5</string>
+    <string name="weight_log_date_label">Date</string>
+    <string name="weight_log_note_label">Note (optional)</string>
+    <string name="weight_log_note_hint">Morning weigh-in, fasted&#8230;</string>
+    <string name="weight_log_note_counter">%1$d / %2$d</string>
+    <string name="weight_action_save">Save</string>
+    <string name="weight_action_update">Update</string>
+    <string name="weight_action_cancel_edit">Cancel</string>
+    <string name="weight_error_empty">Enter a weight.</string>
+    <string name="weight_error_invalid_number">Enter a valid number with up to 2 decimal places.</string>
+    <string name="weight_error_out_of_range">Weight must be between %1$s and %2$s %3$s.</string>
+    <string name="weight_error_future_date">Date cannot be in the future.</string>
+
+    <string name="weight_chart_title">7-day trend</string>
+    <string name="weight_chart_range_30d">30d</string>
+    <string name="weight_chart_range_90d">90d</string>
+    <string name="weight_chart_range_all">All</string>
+    <string name="weight_chart_empty_range">No entries in this range yet.</string>
+    <string name="weight_chart_legend_raw">Daily weight</string>
+    <string name="weight_chart_legend_smoothed">7-day average</string>
+    <string name="weight_chart_summary_start">Start: %1$s %2$s</string>
+    <string name="weight_chart_summary_current">Current: %1$s %2$s</string>
+    <string name="weight_chart_summary_change">Change: %1$s %2$s</string>
+    <string name="weight_chart_summary_rate">Avg rate: %1$s %2$s/week</string>
+    <string name="weight_chart_unit_axis">Weight (%1$s)</string>
+    <string name="weight_chart_single_point_hint">Log one more day to draw a trend line.</string>
+    <string name="weight_chart_accessibility_summary">Weight trend chart over %1$s, %2$s, start %3$s %4$s, current %5$s %4$s.</string>
+    <string name="weight_chart_accessibility_empty">Weight trend chart, no entries in %1$s.</string>
+    <plurals name="weight_chart_entries_count">
+        <item quantity="one">%1$d entry</item>
+        <item quantity="other">%1$d entries</item>
+    </plurals>
+    <plurals name="weight_chart_days_span">
+        <item quantity="one">%1$d day</item>
+        <item quantity="other">%1$d days</item>
+    </plurals>
+
+    <string name="weight_history_title">History</string>
+    <string name="weight_history_empty">No weight entries logged yet.</string>
+    <string name="weight_action_edit">Edit entry</string>
+    <string name="weight_action_delete">Delete entry</string>
+    <string name="weight_snackbar_saved">Saved weight for %1$s</string>
+    <string name="weight_snackbar_updated">Updated entry</string>
+    <string name="weight_snackbar_deleted">Deleted entry for %1$s</string>
+    <string name="weight_snackbar_restored">Entry restored</string>
+
+    <string name="weight_dialog_profile_title">Update profile weight?</string>
+    <string name="weight_dialog_profile_title_initial">Save profile weight?</string>
+    <string name="weight_dialog_profile_update_only">Update your profile weight to %1$s %2$s?</string>
+    <string name="weight_dialog_profile_update_kcal">Update your profile weight to %1$s %2$s? Your daily calorie target would change from %3$d to %4$d kcal.</string>
+    <string name="weight_dialog_profile_save_only">Save %1$s %2$s to your profile?</string>
+    <string name="weight_dialog_profile_save_kcal">Save %1$s %2$s to your profile? Your daily calorie target would be %3$d kcal.</string>
+    <string name="weight_dialog_profile_confirm_update">Update</string>
+    <string name="weight_dialog_profile_confirm_save">Save</string>
+    <string name="weight_dialog_profile_dismiss">Not now</string>
 </resources>

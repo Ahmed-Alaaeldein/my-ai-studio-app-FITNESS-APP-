@@ -220,7 +220,8 @@ fun MainScreen(
     val hideBottomBar = navBackStackEntry?.destination?.route == Screen.BarcodeScanner.route ||
         navBackStackEntry?.destination?.route == Screen.Muscle3dLab.route ||
         navBackStackEntry?.destination?.route == Screen.ExportData.route ||
-        navBackStackEntry?.destination?.route == Screen.BackupRestore.route
+        navBackStackEntry?.destination?.route == Screen.BackupRestore.route ||
+        navBackStackEntry?.destination?.route == Screen.WeightLog.route
 
     MainShell(
         navController = navController,
@@ -273,6 +274,9 @@ fun MainScreen(
                         },
                         onNavigateToProfile = {
                             navController.navigate(Screen.Profile.route)
+                        },
+                        onNavigateToWeightLog = {
+                            navController.navigate(Screen.WeightLog.route)
                         },
                         onNavigateToDayReport = { epochDay ->
                             navController.navigate(Screen.DayReport.createRoute(epochDay))
@@ -991,8 +995,21 @@ fun MainScreen(
             ) {
                 TabSwitchWrapper(tabName = "Progress") {
                     val viewModel: ProgressViewModel = viewModel(factory = AppViewModelProvider.Factory)
-                    ProgressScreen(viewModel = viewModel)
+                    ProgressScreen(
+                        viewModel = viewModel,
+                        onOpenWeightLog = {
+                            navController.navigate(Screen.WeightLog.route)
+                        }
+                    )
                 }
+            }
+            composable(Screen.WeightLog.route) {
+                val viewModel: com.example.weight.ui.WeightLogViewModel =
+                    viewModel(factory = AppViewModelProvider.Factory)
+                com.example.weight.ui.WeightLogScreen(
+                    viewModel = viewModel,
+                    onNavigateBack = { navController.popBackStack() }
+                )
             }
         }
     }

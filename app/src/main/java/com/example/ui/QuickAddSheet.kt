@@ -62,6 +62,7 @@ import java.util.Locale
 enum class QuickAddAction {
     LOG_FOOD,
     LOG_EXERCISE,
+    LOG_WEIGHT,
     CREATE_CUSTOM_FOOD,
     START_ROUTINE,
     SCAN_BARCODE
@@ -115,6 +116,11 @@ object QuickAddNavigator {
             QuickAddAction.LOG_EXERCISE -> {
                 QuickAddNavigationTarget(
                     route = Screen.WorkoutsPick.createRoute(context.workoutEpochDay)
+                )
+            }
+            QuickAddAction.LOG_WEIGHT -> {
+                QuickAddNavigationTarget(
+                    route = Screen.WeightLog.route
                 )
             }
             QuickAddAction.CREATE_CUSTOM_FOOD -> {
@@ -243,6 +249,13 @@ fun QuickAddSheetContent(
             subtitle = stringResource(R.string.quick_add_log_exercise_subtitle, workoutDateLabel),
             iconRes = R.drawable.ic_tab_workouts,
             testTag = "quick_add_action_log_exercise"
+        ),
+        QuickAddOptionUi(
+            action = QuickAddAction.LOG_WEIGHT,
+            titleRes = R.string.quick_add_log_weight,
+            subtitle = stringResource(R.string.quick_add_log_weight_subtitle),
+            iconRes = R.drawable.ic_tab_progress,
+            testTag = "quick_add_action_log_weight"
         ),
         QuickAddOptionUi(
             action = QuickAddAction.CREATE_CUSTOM_FOOD,
