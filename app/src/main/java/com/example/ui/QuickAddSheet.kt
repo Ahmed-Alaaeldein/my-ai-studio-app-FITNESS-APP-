@@ -251,13 +251,6 @@ fun QuickAddSheetContent(
             testTag = "quick_add_action_log_exercise"
         ),
         QuickAddOptionUi(
-            action = QuickAddAction.LOG_WEIGHT,
-            titleRes = R.string.quick_add_log_weight,
-            subtitle = stringResource(R.string.quick_add_log_weight_subtitle),
-            iconRes = R.drawable.ic_tab_progress,
-            testTag = "quick_add_action_log_weight"
-        ),
-        QuickAddOptionUi(
             action = QuickAddAction.CREATE_CUSTOM_FOOD,
             titleRes = R.string.quick_add_create_food,
             subtitle = stringResource(R.string.quick_add_create_food_subtitle),
@@ -277,6 +270,13 @@ fun QuickAddSheetContent(
             subtitle = stringResource(R.string.quick_add_scan_barcode_subtitle),
             iconRes = R.drawable.ic_barcode_scanner,
             testTag = "quick_add_action_scan_barcode"
+        ),
+        QuickAddOptionUi(
+            action = QuickAddAction.LOG_WEIGHT,
+            titleRes = R.string.quick_add_log_weight,
+            subtitle = stringResource(R.string.quick_add_log_weight_subtitle),
+            iconRes = R.drawable.ic_tab_progress,
+            testTag = "quick_add_action_log_weight"
         )
     )
 
