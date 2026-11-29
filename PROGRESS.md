@@ -1,0 +1,7 @@
+- [x] Housekeeping C0: delete 6 obsolete zip files
+- [x] Models: NutritionTrendModels.kt
+- [x] Logic: NutritionTrendCalculator.kt
+- [x] Tests: NutritionTrendCalcTest.kt
+- [x] Repository: NutritionTrendRepository.kt
+- [x] DI: AppContainer wiring
+- [x] Tests: NutritionTrendRepoTest.kt

@@ -45,6 +45,7 @@ interface AppContainer {
     val healthConnectGateway: com.example.healthconnect.domain.HealthConnectGateway
     val backupRestoreRepository: com.example.backup.data.BackupRestoreGateway
     val weightEntryRepository: com.example.weight.data.WeightEntryRepository
+    val nutritionTrendRepository: com.example.nutritiontrend.data.NutritionTrendRepository
 }
 
 class DefaultAppContainer(private val context: Context) : AppContainer {
@@ -179,5 +180,12 @@ class DefaultAppContainer(private val context: Context) : AppContainer {
 
     override val weightEntryRepository: com.example.weight.data.WeightEntryRepository by lazy {
         com.example.weight.data.DefaultWeightEntryRepository(userDatabase.weightEntryDao())
+    }
+
+    override val nutritionTrendRepository: com.example.nutritiontrend.data.NutritionTrendRepository by lazy {
+        com.example.nutritiontrend.data.DefaultNutritionTrendRepository(
+            diaryRepository = diaryRepository,
+            foodsRepository = foodsRepository
+        )
     }
 }
