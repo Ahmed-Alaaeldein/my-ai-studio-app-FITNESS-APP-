@@ -140,7 +140,7 @@ fun HighlightedNutrientsDialog(
                                     color = if (isSelected || canSelectMore) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.4f)
                                 )
                                 Text(
-                                    text = "${item.group} • ${item.unit}",
+                                    text = stringResource(R.string.format_bullet_pair, item.group, item.unit),
                                     style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )

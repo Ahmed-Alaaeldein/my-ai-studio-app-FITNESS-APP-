@@ -292,7 +292,7 @@ fun TargetsScreen(
                                 val totalText = if (uiState.macroSettings.mode == MacroMode.GRAMS) {
                                     stringResource(R.string.macro_total_kcal_format, totalKcalStr, targetKcalStr)
                                 } else {
-                                    "Total: $totalKcalStr kcal"
+                                    stringResource(R.string.macro_total_kcal_only_format, totalKcalStr)
                                 }
                                 Text(
                                     text = totalText,
@@ -420,7 +420,7 @@ fun TargetsScreen(
                                         color = MaterialTheme.colorScheme.primary
                                     )
                                     Text(
-                                        text = "${uiState.highlightedKeys.size} of 8 chosen",
+                                        text = stringResource(R.string.targets_highlighted_count, uiState.highlightedKeys.size, 8),
                                         style = MaterialTheme.typography.bodySmall,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
@@ -470,10 +470,19 @@ fun TargetsScreen(
                         modifier = Modifier.fillMaxWidth().testTag("targets_category_tabs")
                     ) {
                         categories.forEachIndexed { index, cat ->
+                            val catTitle = when (cat) {
+                                "General" -> stringResource(R.string.category_general)
+                                "Vitamins" -> stringResource(R.string.category_vitamins)
+                                "Minerals" -> stringResource(R.string.category_minerals)
+                                "Carbohydrates" -> stringResource(R.string.category_carbohydrates)
+                                "Lipids" -> stringResource(R.string.category_lipids)
+                                "Protein" -> stringResource(R.string.category_protein)
+                                else -> cat
+                            }
                             Tab(
                                 selected = uiState.selectedTab == index,
                                 onClick = { viewModel.setSelectedTab(index) },
-                                text = { Text(cat) },
+                                text = { Text(catTitle) },
                                 modifier = Modifier.testTag("tab_${cat.lowercase(Locale.US)}")
                             )
                         }
@@ -587,13 +596,17 @@ fun MacroRowsSection(
             Column(modifier = Modifier.weight(1f)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
-                        text = "Protein",
+                        text = stringResource(R.string.label_protein),
                         style = MaterialTheme.typography.bodyLarge,
                         fontWeight = FontWeight.SemiBold
                     )
                     Spacer(modifier = Modifier.width(Spacing8))
                     Text(
-                        text = "${String.format(Locale.US, "%.1f", macroResult.proteinGrams)} g (${String.format(Locale.US, "%.0f", macroResult.proteinPercent)}%)",
+                        text = stringResource(
+                            R.string.targets_macro_grams_percent,
+                            String.format(Locale.US, "%.1f", macroResult.proteinGrams),
+                            String.format(Locale.US, "%.0f", macroResult.proteinPercent)
+                        ),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.primary
                     )
@@ -630,7 +643,7 @@ fun MacroRowsSection(
                         textVal = it
                         onProteinChanged(it)
                     },
-                    label = { Text(if (mode == MacroMode.PERCENT) "%" else "g") },
+                    label = { Text(if (mode == MacroMode.PERCENT) stringResource(R.string.unit_percent) else stringResource(R.string.unit_grams)) },
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                     singleLine = true,
                     modifier = Modifier.width(100.dp).testTag("custom_protein_input")
@@ -647,18 +660,22 @@ fun MacroRowsSection(
         ) {
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = "Carbohydrates",
+                    text = stringResource(R.string.category_carbohydrates),
                     style = MaterialTheme.typography.bodyLarge,
                     fontWeight = FontWeight.SemiBold
                 )
                 Text(
-                    text = "${String.format(Locale.US, "%.1f", macroResult.carbsGrams)} g (${String.format(Locale.US, "%.0f", macroResult.carbsPercent)}%)",
+                    text = stringResource(
+                        R.string.targets_macro_grams_percent,
+                        String.format(Locale.US, "%.1f", macroResult.carbsGrams),
+                        String.format(Locale.US, "%.0f", macroResult.carbsPercent)
+                    ),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
                 if (mode == MacroMode.PERCENT) {
                     Text(
-                        text = "(Derived from remainder)",
+                        text = stringResource(R.string.macro_carbs_derived_note),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -692,12 +709,16 @@ fun MacroRowsSection(
         ) {
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = "Fat",
+                    text = stringResource(R.string.label_fat),
                     style = MaterialTheme.typography.bodyLarge,
                     fontWeight = FontWeight.SemiBold
                 )
                 Text(
-                    text = "${String.format(Locale.US, "%.1f", macroResult.fatGrams)} g (${String.format(Locale.US, "%.0f", macroResult.fatPercent)}%)",
+                    text = stringResource(
+                        R.string.targets_macro_grams_percent,
+                        String.format(Locale.US, "%.1f", macroResult.fatGrams),
+                        String.format(Locale.US, "%.0f", macroResult.fatPercent)
+                    ),
                     style = MaterialTheme.typography.bodyMedium,
                     color = Color(0xFFC5AB79) // Fat token
                 )
@@ -718,7 +739,7 @@ fun MacroRowsSection(
                     fatTextVal = it
                     onFatChanged(it)
                 },
-                label = { Text(if (mode == MacroMode.PERCENT) "%" else "g") },
+                label = { Text(if (mode == MacroMode.PERCENT) stringResource(R.string.unit_percent) else stringResource(R.string.unit_grams)) },
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                 singleLine = true,
                 modifier = Modifier.width(100.dp).testTag("fat_input_field")
@@ -769,7 +790,7 @@ fun NutrientRowCard(
                     )
                     Spacer(modifier = Modifier.width(Spacing8))
                     Text(
-                        text = "(${row.item.unit})",
+                        text = stringResource(R.string.format_parenthesized, row.item.unit),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -805,12 +826,15 @@ fun NutrientRowCard(
                 ) {
                     Column {
                         Text(
-                            text = "Daily Target: ${row.effectiveTarget?.roundToInt() ?: 2000} kcal",
+                            text = stringResource(
+                                R.string.targets_daily_target_kcal,
+                                row.effectiveTarget?.roundToInt() ?: 2000
+                            ),
                             style = MaterialTheme.typography.bodyLarge,
                             fontWeight = FontWeight.SemiBold
                         )
                         Text(
-                            text = "Calorie target is configured in profile",
+                            text = stringResource(R.string.targets_calorie_configured_in_profile),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -833,9 +857,11 @@ fun NutrientRowCard(
                     modifier = Modifier.fillMaxWidth().padding(vertical = Spacing8)
                 ) {
                     Column {
-                        val gStr = row.effectiveTarget?.let { String.format(Locale.US, "%.1f g", it) } ?: "—"
+                        val gStr = row.effectiveTarget?.let {
+                            stringResource(R.string.format_nutrient_value, String.format(Locale.US, "%.1f", it), stringResource(R.string.unit_grams))
+                        } ?: stringResource(R.string.placeholder_em_dash)
                         Text(
-                            text = "Daily Target: $gStr",
+                            text = stringResource(R.string.targets_daily_target_value, gStr),
                             style = MaterialTheme.typography.bodyLarge,
                             fontWeight = FontWeight.SemiBold
                         )
@@ -966,7 +992,7 @@ fun NutrientHelpSheetContent(
             fontWeight = FontWeight.Bold
         )
         Text(
-            text = "Unit: ${row.item.unit} • Group: ${row.item.group}",
+            text = stringResource(R.string.help_unit_and_group, row.item.unit, row.item.group),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
@@ -980,7 +1006,7 @@ fun NutrientHelpSheetContent(
             else -> stringResource(R.string.help_type_none)
         }
         Text(
-            text = "Reference Type: $refType",
+            text = stringResource(R.string.help_reference_type, refType),
             style = MaterialTheme.typography.bodyMedium,
             fontWeight = FontWeight.SemiBold
         )
@@ -989,7 +1015,7 @@ fun NutrientHelpSheetContent(
         if (row.defaultInfo?.band != null) {
             Spacer(modifier = Modifier.height(Spacing4))
             Text(
-                text = "Target reference band: ${row.defaultInfo.band}",
+                text = stringResource(R.string.help_reference_band_line, row.defaultInfo.band),
                 style = MaterialTheme.typography.bodyMedium
             )
         }
@@ -998,7 +1024,7 @@ fun NutrientHelpSheetContent(
         if (!row.defaultInfo?.note.isNullOrBlank()) {
             Spacer(modifier = Modifier.height(Spacing8))
             Text(
-                text = "Reference Notes: ${row.defaultInfo!!.note}",
+                text = stringResource(R.string.help_reference_notes, row.defaultInfo!!.note),
                 style = MaterialTheme.typography.bodyMedium
             )
         }

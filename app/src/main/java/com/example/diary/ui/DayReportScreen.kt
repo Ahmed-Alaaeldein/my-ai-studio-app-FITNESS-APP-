@@ -208,7 +208,7 @@ fun DayReportScreen(
                             val calConsumedStr = String.format(Locale.US, "%.0f", uiState.totalCalories)
                             val calTargetStr = String.format(Locale.US, "%.0f", uiState.calorieTarget)
                             Text(
-                                text = "$calConsumedStr / $calTargetStr kcal",
+                                text = stringResource(R.string.day_report_calories_ratio, calConsumedStr, calTargetStr),
                                 style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
                                 color = MaterialTheme.colorScheme.primary,
                                 modifier = Modifier.testTag("day_report_calories_ratio")
@@ -480,7 +480,7 @@ private fun NutrientRow(
             }
 
             Text(
-                text = "$amountStr ${nutrient.unit}",
+                text = stringResource(R.string.format_nutrient_value, amountStr, nutrient.unit),
                 style = MaterialTheme.typography.titleSmall,
                 color = MaterialTheme.colorScheme.onSurface
             )
@@ -668,7 +668,12 @@ private fun NutrientRow(
         if (nutrient.reportingEntriesCount < nutrient.totalAvailableEntriesCount) {
             Spacer(modifier = Modifier.height(Spacing2))
             Text(
-                text = "${stringResource(R.string.day_report_some_foods_no_data)} (${nutrient.reportingEntriesCount}/${nutrient.totalAvailableEntriesCount})",
+                text = stringResource(
+                    R.string.day_report_partial_coverage_format,
+                    stringResource(R.string.day_report_some_foods_no_data),
+                    nutrient.reportingEntriesCount,
+                    nutrient.totalAvailableEntriesCount
+                ),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.8f),
                 modifier = Modifier.testTag("coverage_${nutrient.nutrientKey}")
@@ -746,7 +751,13 @@ private fun NutrientRow(
                         contrib.loggedAmountDisplay
                     }
                     Text(
-                        text = "${contrib.foodName} - $portionText: $contribStr ${nutrient.unit}",
+                        text = stringResource(
+                            R.string.day_report_contribution_line,
+                            contrib.foodName,
+                            portionText,
+                            contribStr,
+                            nutrient.unit
+                        ),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.padding(vertical = Spacing2)
@@ -791,7 +802,11 @@ private fun MacroSummaryItem(
         }
         Spacer(modifier = Modifier.height(Spacing4))
         Text(
-            text = "${String.format(Locale.US, "%.0f", consumedG)} / ${String.format(Locale.US, "%.0f", targetG)} g",
+            text = stringResource(
+                R.string.format_macro_ratio,
+                String.format(Locale.US, "%.0f", consumedG),
+                String.format(Locale.US, "%.0f", targetG)
+            ),
             style = MaterialTheme.typography.titleSmall,
             color = MaterialTheme.colorScheme.onSurface
         )

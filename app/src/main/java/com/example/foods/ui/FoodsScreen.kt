@@ -912,7 +912,7 @@ private fun FoodsMyFoodsSectionCard(
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
                 Text(
-                    text = "→",
+                    text = stringResource(R.string.foods_my_foods_arrow),
                     style = MaterialTheme.typography.titleMedium,
                     color = MaterialTheme.colorScheme.primary
                 )
@@ -1047,7 +1047,7 @@ private fun FoodCardItem(
                     }
 
                     val subtitleText = if (food.category.isNotBlank()) {
-                        "$sourceLabel • ${food.category}"
+                        stringResource(R.string.format_bullet_pair, sourceLabel, food.category)
                     } else {
                         sourceLabel
                     }
@@ -1163,9 +1163,9 @@ private fun RecentFrequentFoodCardItem(
                     )
 
                     val subtitleText = if (item.food.category.isNotBlank()) {
-                        "$sourceLabel • ${item.food.category} • $lastServingText"
+                        stringResource(R.string.format_bullet_triple, sourceLabel, item.food.category, lastServingText)
                     } else {
-                        "$sourceLabel • $lastServingText"
+                        stringResource(R.string.format_bullet_pair, sourceLabel, lastServingText)
                     }
 
                     Text(

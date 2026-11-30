@@ -430,7 +430,7 @@ private fun MyFoodItemCard(
                 }
 
                 val categorySubtitle = if (!item.supplementForm.isNullOrBlank()) {
-                    "${item.category} • ${item.supplementForm}"
+                    stringResource(R.string.format_bullet_pair, item.category, item.supplementForm)
                 } else {
                     item.category
                 }

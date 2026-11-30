@@ -1,0 +1,72 @@
+# Changelog
+Newest phase first. Seeded from phase reviews; earlier phases (before 12H) are not listed.
+
+## Phase 17A — Text cleanup
+Changed
+- All remaining on-screen texts moved into translatable resources (no visible change)
+Technical
+- Diagnostics texts marked non-translatable; neutral dash placeholder keys added
+
+## Phase 16B — Nutrition trends
+Added
+- Nutrition trends screen with 7-day and 30-day averages (today not counted)
+- Daily calorie bar chart with a target line when a target exists
+- Average protein, carbs and fat with a macro split bar
+- Average fiber, with how many days had fiber data
+- Entry row on the Progress tab
+Technical
+- No schema change; 50 new tests
+
+## Phase 16A — Body weight log and trend
+Added
+- Body weight log: one entry per day, edit, delete with undo
+- 7-day moving-average trend chart with 30d, 90d, and All views
+- Card on the Progress tab with 7-day change indicator
+- Optional update of profile body weight and calorie target
+Technical
+- Room schema 3 to 4 migration adding weight_entries table
+- 51 new tests covering upsert, smoothing, migration, and export
+
+## Phase 15B — Recent and frequent foods
+Added
+- Recent and frequent food suggestions when logging meals
+- Copy meal and copy whole day features
+Technical
+- Room queries for recent and frequent foods; 0 schema change
+
+## Phase 15A — Backup and restore
+Added
+- Full zip backup and restore of app data
+- Validation and integrity checks for imported backups
+Technical
+- Zip archive codec, manifest hash validation, and schema migration checks
+
+## Phase 14E — Tab-switch diagnostics
+Added
+- Developer tab-switch performance diagnostics screen
+Technical
+- Frame time and jank tracking during navigation
+
+## Phase 14B — Muscle tap feedback
+Added
+- Emissive glow and visual feedback for tapped muscle regions on Progress body map
+Technical
+- Tuning constant for selected volume band emissive boost
+
+## Phase 14A — Health Connect
+Added
+- Health Connect read-only status and integration toggle
+Technical
+- Health Connect permission checks and availability detection
+
+## Phase 13A — Data export
+Added
+- CSV export for diary food logs and workout history
+Technical
+- Pure CSV formatters with localized number and date formats
+
+## Phase 12H — Diagnostics and stability
+Added
+- Diagnostics dashboard and stability improvements
+Technical
+- Internal performance metrics and stability monitoring

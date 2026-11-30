@@ -213,7 +213,7 @@ fun SettingsScreen(
                     HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
 
                     // Age row
-                    val ageStr = profileSettings.ageYears?.toString() ?: "–"
+                    val ageStr = profileSettings.ageYears?.toString() ?: stringResource(R.string.placeholder_en_dash)
                     SettingsNavigationRow(
                         title = stringResource(R.string.label_age),
                         value = ageStr,
@@ -226,12 +226,12 @@ fun SettingsScreen(
                     // Height row
                     val heightStr = if (profileSettings.heightCm != null) {
                         if (profileSettings.heightUnit == HeightUnit.CM) {
-                            "${String.format(Locale.US, "%.1f", profileSettings.heightCm)} cm"
+                            stringResource(R.string.format_cm_value, String.format(Locale.US, "%.1f", profileSettings.heightCm))
                         } else {
                             val (f, i) = UnitConverters.cmToFtIn(profileSettings.heightCm!!)
-                            "$f ft ${String.format(Locale.US, "%.1f", i)} in"
+                            stringResource(R.string.format_ft_in_value, f, String.format(Locale.US, "%.1f", i))
                         }
-                    } else "–"
+                    } else stringResource(R.string.placeholder_en_dash)
                     SettingsNavigationRow(
                         title = stringResource(R.string.label_height),
                         value = heightStr,
@@ -244,11 +244,11 @@ fun SettingsScreen(
                     // Weight row
                     val weightStr = if (profileSettings.weightKg != null) {
                         if (profileSettings.weightUnit == WeightUnit.KG) {
-                            "${String.format(Locale.US, "%.1f", profileSettings.weightKg)} kg"
+                            stringResource(R.string.format_kg_value, String.format(Locale.US, "%.1f", profileSettings.weightKg))
                         } else {
-                            "${String.format(Locale.US, "%.1f", UnitConverters.kgToLb(profileSettings.weightKg!!))} lb"
+                            stringResource(R.string.format_lb_value, String.format(Locale.US, "%.1f", UnitConverters.kgToLb(profileSettings.weightKg!!)))
                         }
-                    } else "–"
+                    } else stringResource(R.string.placeholder_en_dash)
                     SettingsNavigationRow(
                         title = stringResource(R.string.label_weight),
                         value = weightStr,
@@ -315,8 +315,8 @@ fun SettingsScreen(
                     // Weight Goal row
                     val goalTitle = when (profileSettings.goal) {
                         WeightGoal.MAINTAIN -> stringResource(R.string.goal_maintain)
-                        WeightGoal.GAIN -> "${stringResource(R.string.goal_gain)} ${profileSettings.goalRateKgPerWeek} kg/wk"
-                        WeightGoal.LOSE -> "${stringResource(R.string.goal_lose)} ${profileSettings.goalRateKgPerWeek} kg/wk"
+                        WeightGoal.GAIN -> stringResource(R.string.settings_goal_rate_kg_wk, stringResource(R.string.goal_gain), profileSettings.goalRateKgPerWeek)
+                        WeightGoal.LOSE -> stringResource(R.string.settings_goal_rate_kg_wk, stringResource(R.string.goal_lose), profileSettings.goalRateKgPerWeek)
                     }
                     SettingsNavigationRow(
                         title = stringResource(R.string.label_weight_goal),
@@ -362,7 +362,7 @@ fun SettingsScreen(
                     ) {
                         Column {
                             Text(
-                                text = "$targetValueStr kcal",
+                                text = stringResource(R.string.format_kcal, targetValueStr),
                                 style = MaterialTheme.typography.titleLarge,
                                 color = MaterialTheme.colorScheme.onSurface,
                                 modifier = Modifier.testTag("settings_target_value_text")

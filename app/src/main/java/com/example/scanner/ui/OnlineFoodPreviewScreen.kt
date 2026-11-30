@@ -512,7 +512,11 @@ fun OnlineFoodPreviewScreen(
                                 val unit = unitSuffixForCatalogKey(key)
                                 PreviewNutrientRow(
                                     label = displayLabelForCatalogKey(key),
-                                    value = "${ServingCalculator.formatForDisplay(key, amount)} $unit",
+                                    value = stringResource(
+                                        R.string.format_nutrient_value,
+                                        ServingCalculator.formatForDisplay(key, amount),
+                                        unit
+                                    ),
                                     testTag = "off_preview_nutrient_$key"
                                 )
                                 if (key == "sodium_mg") {

@@ -234,6 +234,22 @@ fun RadarCanvasView(
     val errorColor = MaterialTheme.colorScheme.error
     val onSurfaceVariantColor = MaterialTheme.colorScheme.onSurfaceVariant
     val emptyMessage = stringResource(R.string.radar_empty_day_message)
+    val notReportedPattern = stringResource(R.string.radar_axis_not_reported_label)
+    val noTargetPattern = stringResource(R.string.radar_axis_no_target_label)
+    val axisLabels = remember(axes, notReportedPattern, noTargetPattern) {
+        axes.map { axis ->
+            val baseName = if (axis.name.length > 12) {
+                axis.name.take(11) + "…"
+            } else {
+                axis.name
+            }
+            when (axis.state) {
+                RadarAxisState.NOT_REPORTED -> String.format(notReportedPattern, baseName)
+                RadarAxisState.NO_TARGET -> String.format(noTargetPattern, baseName)
+                else -> baseName
+            }
+        }
+    }
 
     val textMeasurer = rememberTextMeasurer()
     val labelStyle = TextStyle(
@@ -401,18 +417,7 @@ fun RadarCanvasView(
             val axis = axes[i]
             val angle = axisAngleDegrees(i, axisCount)
 
-            // Truncate name to ~12 characters with ellipsis
-            val baseName = if (axis.name.length > 12) {
-                axis.name.take(11) + "…"
-            } else {
-                axis.name
-            }
-
-            val labelText = when (axis.state) {
-                RadarAxisState.NOT_REPORTED -> "$baseName?"
-                RadarAxisState.NO_TARGET -> "$baseName (n/a)"
-                else -> baseName
-            }
+            val labelText = axisLabels[i]
 
             val textColor = if (axis.state == RadarAxisState.OVER_MAX) errorColor else onSurfaceVariantColor
             val measured = textMeasurer.measure(
@@ -476,7 +481,7 @@ fun RadarNutrientsList(
                         when (axis.state) {
                             RadarAxisState.NOT_REPORTED -> {
                                 Text(
-                                    text = "?",
+                                    text = stringResource(R.string.radar_status_not_reported_badge),
                                     style = MaterialTheme.typography.labelSmall,
                                     fontWeight = FontWeight.Bold,
                                     color = MaterialTheme.colorScheme.error
@@ -525,14 +530,14 @@ fun RadarNutrientsList(
 
                     // Amounts: logged / target
                     val loggedText = if (isEmptyDay || axis.state == RadarAxisState.NOT_REPORTED) {
-                        "0 ${axis.unit}"
+                        stringResource(R.string.format_nutrient_value, "0", axis.unit)
                     } else {
                         val roundedVal = if (axis.rawAmount >= 10.0) {
                             String.format("%.0f", axis.rawAmount)
                         } else {
                             String.format("%.1f", axis.rawAmount)
                         }
-                        "$roundedVal ${axis.unit}"
+                        stringResource(R.string.format_nutrient_value, roundedVal, axis.unit)
                     }
 
                     val targetText = if (axis.targetAmount != null && axis.targetAmount > 0.0) {
@@ -541,13 +546,13 @@ fun RadarNutrientsList(
                         } else {
                             String.format("%.1f", axis.targetAmount)
                         }
-                        "Target: $roundedTarget ${axis.unit}"
+                        stringResource(R.string.radar_target_amount_format, roundedTarget, axis.unit)
                     } else {
-                        "No target"
+                        stringResource(R.string.targets_no_target)
                     }
 
                     Text(
-                        text = "$loggedText • $targetText",
+                        text = stringResource(R.string.format_bullet_pair, loggedText, targetText),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -555,19 +560,19 @@ fun RadarNutrientsList(
 
                 // Percentage display
                 val percentText = when {
-                    isEmptyDay -> "0%"
-                    axis.state == RadarAxisState.NO_TARGET -> "—"
+                    isEmptyDay -> stringResource(R.string.format_percent_int, 0)
+                    axis.state == RadarAxisState.NO_TARGET -> stringResource(R.string.placeholder_em_dash)
                     axis.state == RadarAxisState.NOT_REPORTED -> stringResource(R.string.radar_status_not_reported)
                     axis.percentOfTarget != null -> {
                         // True unrounded percentage displayed rounded to nearest integer
-                        val roundedPercent = Math.round(axis.percentOfTarget)
+                        val roundedPercent = Math.round(axis.percentOfTarget).toInt()
                         if (axis.state == RadarAxisState.PARTIAL) {
-                            "≥$roundedPercent%"
+                            stringResource(R.string.radar_percent_at_least, roundedPercent)
                         } else {
-                            "$roundedPercent%"
+                            stringResource(R.string.format_percent_int, roundedPercent)
                         }
                     }
-                    else -> "—"
+                    else -> stringResource(R.string.placeholder_em_dash)
                 }
 
                 val percentColor = when (axis.state) {

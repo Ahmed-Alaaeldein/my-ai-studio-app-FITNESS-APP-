@@ -629,7 +629,7 @@ private fun ExerciseInstructionsSection(
                         .padding(vertical = Spacing4)
                 ) {
                     Text(
-                        text = "${index + 1}. ",
+                        text = stringResource(R.string.exercise_detail_step_number, index + 1),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.primary
                     )

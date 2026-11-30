@@ -766,7 +766,7 @@ fun CustomFoodScreen(
                                                             verticalAlignment = Alignment.CenterVertically
                                                         ) {
                                                             Text(
-                                                                text = "${nutrient.name} (${nutrient.unit})",
+                                                                text = stringResource(R.string.format_label_with_unit, nutrient.name, nutrient.unit),
                                                                 style = MaterialTheme.typography.bodyMedium,
                                                                 modifier = Modifier.weight(1f)
                                                             )

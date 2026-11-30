@@ -785,7 +785,7 @@ private fun ExerciseBlockCard(
                     modifier = Modifier.width(36.dp)
                 )
                 Text(
-                    text = "${stringResource(R.string.label_weight)} ($unitLabel)",
+                    text = stringResource(R.string.format_label_with_unit, stringResource(R.string.label_weight), unitLabel),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.weight(1f)

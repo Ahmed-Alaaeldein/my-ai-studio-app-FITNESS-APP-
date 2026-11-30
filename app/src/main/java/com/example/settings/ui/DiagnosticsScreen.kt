@@ -1025,34 +1025,35 @@ fun DiagnosticsScreen(
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
                                 Text(
-                                    text = "${record.fromTab} → ${record.toTab}",
+                                    text = stringResource(R.string.diagnostics_tab_transition, record.fromTab, record.toTab),
                                     style = MaterialTheme.typography.titleSmall,
                                     fontWeight = FontWeight.Bold,
                                     color = MaterialTheme.colorScheme.primary
                                 )
                                 if (record.isWindowTruncated) {
                                     Text(
-                                        text = "(truncated)",
+                                        text = stringResource(R.string.diagnostics_truncated),
                                         style = MaterialTheme.typography.labelSmall,
                                         color = MaterialTheme.colorScheme.error
                                     )
                                 }
                             }
                             Spacer(modifier = Modifier.height(Spacing4))
+                            val pipe = stringResource(R.string.diagnostics_pipe_separator)
                             Text(
-                                text = "Tap->Frame: ${record.tapToFirstFrameMs} ms" +
-                                    (record.tapToNavigateReturnMs?.let { " | " + stringResource(R.string.diagnostics_tap_nav, it) } ?: "") +
-                                    (record.tapToFirstCompStartMs?.let { " | " + stringResource(R.string.diagnostics_tap_comp_start, it) } ?: "") +
-                                    (record.oldScreenLeftCompositionMs?.let { " | Old left: $it ms" } ?: "") +
-                                    (record.firstCompositionMs?.let { " | First comp: $it ms" } ?: ""),
+                                text = stringResource(R.string.diagnostics_tap_frame, record.tapToFirstFrameMs) +
+                                    (record.tapToNavigateReturnMs?.let { pipe + stringResource(R.string.diagnostics_tap_nav, it) } ?: "") +
+                                    (record.tapToFirstCompStartMs?.let { pipe + stringResource(R.string.diagnostics_tap_comp_start, it) } ?: "") +
+                                    (record.oldScreenLeftCompositionMs?.let { pipe + stringResource(R.string.diagnostics_old_left, it) } ?: "") +
+                                    (record.firstCompositionMs?.let { pipe + stringResource(R.string.diagnostics_first_comp, it) } ?: ""),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurface
                             )
                             Spacer(modifier = Modifier.height(Spacing4))
                             Text(
                                 text = stringResource(R.string.diagnostics_worst_frame, record.worstFrameMs) +
-                                    " | " + stringResource(R.string.diagnostics_frames_over_32, record.framesOver32ms) +
-                                    " | " + stringResource(R.string.diagnostics_frames_over_100, record.framesOver100ms),
+                                    pipe + stringResource(R.string.diagnostics_frames_over_32, record.framesOver32ms) +
+                                    pipe + stringResource(R.string.diagnostics_frames_over_100, record.framesOver100ms),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -1077,8 +1078,9 @@ fun DiagnosticsScreen(
                             }
                             if (record.slowMainMessages.isNotEmpty()) {
                                 Spacer(modifier = Modifier.height(Spacing4))
+                                val slowPattern = stringResource(R.string.diagnostics_slow_msg_item)
                                 val slowSummary = record.slowMainMessages.joinToString("; ") { msg ->
-                                    "${msg.label} [${msg.durationMs}ms]"
+                                    String.format(slowPattern, msg.label, msg.durationMs)
                                 }
                                 Text(
                                     text = stringResource(R.string.diagnostics_slow_main_line, slowSummary),

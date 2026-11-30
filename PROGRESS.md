@@ -1,8 +1,7 @@
-- [x] Math: NutritionTrendMath.kt
-- [x] Tests: NutritionTrendMathTest.kt
-- [x] ViewModel: NutritionTrendViewModel.kt
-- [x] Tests: NutritionTrendVmTest.kt
-- [x] UI: NutritionTrendScreen.kt & Progress row
-- [x] Wiring: Screen.kt, MainScreen.kt, ProgressScreen.kt, DI
-- [x] Strings: strings.xml & NutritionStringsGuardTest.kt
-- [x] Tests: NutritionTrendLayoutTest.kt
+- [x] 1. strings.xml: additions and neutral dash keys
+- [x] 2. targets/ui: TargetsScreen and HighlightedNutrientsDialog
+- [x] 3. diary/ui: DayReportScreen and NutrientRadarChart
+- [x] 4. settings/ui: SettingsScreen, ProfileEnergyScreen, DiagnosticsScreen
+- [x] 5. other ui: FoodsScreen, MyFoodsScreen, CustomFoodScreen, WorkoutScreen, ExerciseDetailScreen, OnlineFoodPreviewScreen
+- [x] 6. verification: SingleLineHardcodedUiStringsGuardTest, DayReportSaltAndCoverageTest, DiagnosticsV2Test, compileDebugUnitTestKotlin
+- [x] 7. changelog: CHANGELOG.md

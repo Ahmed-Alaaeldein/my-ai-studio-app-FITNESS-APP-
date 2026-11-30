@@ -647,7 +647,7 @@ fun ProfileEnergyScreen(
 
             // Main Action Buttons
             val isButtonEnabled = uiState.isValid && (!uiState.isBelowBmr || uiState.confirmedBelowBmr)
-            val targetStr = uiState.calculatedTarget?.roundToInt()?.toString() ?: "–"
+            val targetStr = uiState.calculatedTarget?.roundToInt()?.toString() ?: stringResource(R.string.placeholder_en_dash)
 
             Button(
                 onClick = viewModel::onSaveTargetClicked,
