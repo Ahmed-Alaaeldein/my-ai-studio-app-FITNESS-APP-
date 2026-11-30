@@ -45,11 +45,13 @@ import com.example.ui.theme.Spacing8
 import com.example.workouts.ui.bodymap.MUSCLE_3D_VIEWPORT_MAX_HEIGHT_DP
 import com.example.workouts.ui.bodymap.computeMuscle3dViewportHeight
 import com.example.weight.ui.ProgressBodyWeightCard
+import com.example.nutritiontrend.ui.ProgressNutritionTrendsRow
 
 @Composable
 fun ProgressScreen(
     viewModel: ProgressViewModel,
     onOpenWeightLog: () -> Unit = {},
+    onOpenNutritionTrends: () -> Unit = {},
     modifier: Modifier = Modifier,
     viewportFactory: Muscle3dViewportFactory = FilamentMuscleViewportFactory
 ) {
@@ -121,6 +123,7 @@ fun ProgressScreen(
                 ) {
                     ProgressHeader()
                     ProgressBodyWeightCard(onOpenWeightLog = onOpenWeightLog)
+                    ProgressNutritionTrendsRow(onOpenNutritionTrends = onOpenNutritionTrends)
                     ProgressStatusBanners(uiState = uiState)
                     ProgressSelectedRegionCard(
                         summary = uiState.summary,
@@ -154,6 +157,8 @@ fun ProgressScreen(
                     ProgressHeader()
 
                     ProgressBodyWeightCard(onOpenWeightLog = onOpenWeightLog)
+
+                    ProgressNutritionTrendsRow(onOpenNutritionTrends = onOpenNutritionTrends)
 
                     ProgressVolumeModelCard(
                         summary = uiState.summary,

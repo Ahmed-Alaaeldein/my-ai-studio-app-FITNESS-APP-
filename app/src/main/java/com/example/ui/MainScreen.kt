@@ -221,7 +221,8 @@ fun MainScreen(
         navBackStackEntry?.destination?.route == Screen.Muscle3dLab.route ||
         navBackStackEntry?.destination?.route == Screen.ExportData.route ||
         navBackStackEntry?.destination?.route == Screen.BackupRestore.route ||
-        navBackStackEntry?.destination?.route == Screen.WeightLog.route
+        navBackStackEntry?.destination?.route == Screen.WeightLog.route ||
+        navBackStackEntry?.destination?.route == Screen.NutritionTrends.route
 
     MainShell(
         navController = navController,
@@ -999,6 +1000,9 @@ fun MainScreen(
                         viewModel = viewModel,
                         onOpenWeightLog = {
                             navController.navigate(Screen.WeightLog.route)
+                        },
+                        onOpenNutritionTrends = {
+                            navController.navigate(Screen.NutritionTrends.route)
                         }
                     )
                 }
@@ -1007,6 +1011,14 @@ fun MainScreen(
                 val viewModel: com.example.weight.ui.WeightLogViewModel =
                     viewModel(factory = AppViewModelProvider.Factory)
                 com.example.weight.ui.WeightLogScreen(
+                    viewModel = viewModel,
+                    onNavigateBack = { navController.popBackStack() }
+                )
+            }
+            composable(Screen.NutritionTrends.route) {
+                val viewModel: com.example.nutritiontrend.ui.NutritionTrendViewModel =
+                    viewModel(factory = AppViewModelProvider.Factory)
+                com.example.nutritiontrend.ui.NutritionTrendScreen(
                     viewModel = viewModel,
                     onNavigateBack = { navController.popBackStack() }
                 )

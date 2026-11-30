@@ -235,6 +235,13 @@ object AppViewModelProvider {
                 appSettings = app.container.appSettings
             )
         }
+        initializer {
+            val app = workoutFitnessApplication()
+            com.example.nutritiontrend.ui.NutritionTrendViewModel(
+                repository = app.container.nutritionTrendRepository,
+                appSettings = app.container.appSettings
+            )
+        }
     }
 }
 

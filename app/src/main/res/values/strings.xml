@@ -1183,4 +1183,37 @@
     <string name="weight_dialog_profile_confirm_update">Update</string>
     <string name="weight_dialog_profile_confirm_save">Save</string>
     <string name="weight_dialog_profile_dismiss">Not now</string>
+
+    <!-- Nutrition Trends -->
+    <string name="nutrition_trends_title">Nutrition trends</string>
+    <string name="progress_nutrition_trends_title">Nutrition trends</string>
+    <string name="progress_nutrition_trends_subtitle">7-day &amp; 30-day calorie &amp; macro averages</string>
+    <string name="progress_nutrition_trends_content_desc">Nutrition trends, view 7-day and 30-day averages</string>
+    <string name="nutrition_trend_range_7d">7 days</string>
+    <string name="nutrition_trend_range_30d">30 days</string>
+    <string name="nutrition_trend_summary_kcal">%1$s kcal</string>
+    <string name="nutrition_trend_summary_kcal_label">Daily average</string>
+    <string name="nutrition_trend_days_logged">%1$d of %2$d days logged</string>
+    <string name="nutrition_trend_target_above">%1$d kcal above your target</string>
+    <string name="nutrition_trend_target_below">%1$d kcal below your target</string>
+    <string name="nutrition_trend_target_on">On target (%1$d kcal)</string>
+    <string name="nutrition_trend_target_line_label">Target: %1$d kcal</string>
+    <string name="nutrition_trend_today_note">Today is not included.</string>
+    <string name="nutrition_trend_empty_both">Log at least one full day to see trends. Today is not counted.</string>
+    <string name="nutrition_trend_empty_try_other">No logged days in this range. Try the other range.</string>
+    <string name="nutrition_trend_chart_accessibility">%1$d-day nutrition trend, average %2$s calories across %3$d logged days</string>
+    <string name="nutrition_trend_chart_accessibility_empty">%1$d-day nutrition trend, no logged days</string>
+    <string name="nutrition_trend_macros_title">Macros</string>
+    <string name="nutrition_trend_protein_format">Protein: %1$s g (%2$d%%)</string>
+    <string name="nutrition_trend_carbs_format">Carbs: %1$s g (%2$d%%)</string>
+    <string name="nutrition_trend_fat_format">Fat: %1$s g (%2$d%%)</string>
+    <string name="nutrition_trend_macro_legend_protein">Protein</string>
+    <string name="nutrition_trend_macro_legend_carbs">Carbs</string>
+    <string name="nutrition_trend_macro_legend_fat">Fat</string>
+    <string name="nutrition_trend_fiber_coverage">Fiber: %1$s g/day (based on %2$d of %3$d logged days)</string>
+    <string name="nutrition_trend_fiber_no_data">No fiber data</string>
+    <string name="nutrition_trend_orphan_entries">%1$d entries were skipped because their food is no longer available.</string>
+    <string name="nutrition_trend_error_message">Unable to load nutrition trends.</string>
+    <string name="nutrition_trend_action_retry">Retry</string>
+    <string name="nutrition_trend_back">Navigate back</string>
 </resources>
