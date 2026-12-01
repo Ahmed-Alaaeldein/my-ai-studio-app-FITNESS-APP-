@@ -24,6 +24,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.firstOrNull
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
@@ -52,7 +53,8 @@ data class FoodDetailUiState(
     val groupedNutrients: Map<String, List<CalculatedNutrientItem>> = emptyMap(),
     val isCustomFood: Boolean = false,
     val isSupplement: Boolean = false,
-    val supplementForm: String? = null
+    val supplementForm: String? = null,
+    val isRecipe: Boolean = false
 )
 
 sealed interface FoodDetailEvent {
@@ -65,7 +67,8 @@ private data class FoodReferenceData(
     val portions: List<FoodPortionEntity> = emptyList(),
     val nutrients: List<FoodNutrientDetail> = emptyList(),
     val isSupplement: Boolean = false,
-    val supplementForm: String? = null
+    val supplementForm: String? = null,
+    val isRecipe: Boolean = false
 )
 
 private data class ServingInputData(
@@ -79,7 +82,8 @@ class FoodDetailViewModel(
     savedStateHandle: SavedStateHandle,
     private val foodsRepository: FoodsRepository,
     private val diaryRepository: DiaryRepository,
-    private val customFoodsRepository: com.example.customfoods.data.CustomFoodsRepository? = null
+    private val customFoodsRepository: com.example.customfoods.data.CustomFoodsRepository? = null,
+    private val recipeRepository: com.example.recipes.data.RecipeRepository? = null
 ) : ViewModel() {
 
     private val rawFoodId: String = checkNotNull(savedStateHandle["foodId"])
@@ -119,18 +123,26 @@ class FoodDetailViewModel(
         kotlinx.coroutines.flow.flowOf(null)
     }
 
+    private val isRecipeFlow: Flow<Boolean> = if (isCustom && recipeRepository != null) {
+        recipeRepository.observeRecipeFoodIds().map { foodId in it }
+    } else {
+        kotlinx.coroutines.flow.flowOf(false)
+    }
+
     private val foodReferenceFlow: Flow<FoodReferenceData> = combine(
         foodsRepository.getFoodById(foodId),
         foodsRepository.getPortions(foodId),
         foodsRepository.getNutrients(foodId),
-        customFoodFlow
-    ) { food, portions, nutrients, customFood ->
+        customFoodFlow,
+        isRecipeFlow
+    ) { food, portions, nutrients, customFood, isRecipe ->
         FoodReferenceData(
             food = food,
             portions = portions,
             nutrients = nutrients,
             isSupplement = customFood?.isSupplement ?: false,
-            supplementForm = customFood?.supplementForm
+            supplementForm = customFood?.supplementForm,
+            isRecipe = isRecipe
         )
     }
 
@@ -230,7 +242,8 @@ class FoodDetailViewModel(
             groupedNutrients = grouped,
             isCustomFood = isCustom,
             isSupplement = ref.isSupplement,
-            supplementForm = ref.supplementForm
+            supplementForm = ref.supplementForm,
+            isRecipe = ref.isRecipe
         )
     }.stateIn(
         scope = viewModelScope,

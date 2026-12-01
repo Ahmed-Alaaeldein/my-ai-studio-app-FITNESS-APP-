@@ -1,8 +1,8 @@
-- [x] 1. Housekeeping: VideoMediaDisplay key(assetPath), CustomFoodValidation constants, CustomFoodsRepository Clock
-- [x] 2. Data & DB: RecipeEntity, RecipeDao, CustomFoodDatabase v4, schema 4.json
-- [x] 3. Domain & Repo: RecipeCalculator, RecipeRules, RecipeRepository, AppContainer
-- [x] 4. Backup: KNOWN_CUSTOM_FOOD_DB_SCHEMA_HASHES (v1-v4) and BackupRestoreEngine
-- [x] 5. Pure-JVM tests: RecipeCalculatorTest, RecipeRulesTest, CustomDbHashesTest
-- [x] 6. Robolectric DB/Repo tests: RecipeDaoTest, CustomDbMig3To4Test, RecipeRepositoryTest
-- [x] 7. Backup tests: RecipeBackupTest and BackupRoundTripTest v4 fix
-- [x] 8. Run pure-JVM tests, clean-code checklist, CHANGELOG.md
+- [x] 1. Update implementation_plan.md for Q1-Q5 and extract parseFlexibleDouble
+- [x] 2. Item 0 repo fixes: RecipeDao, RecipeRepository, SaveFailed, deleteRecipe, observeRecipeFoodIds
+- [x] 3. Navigation & routing: Screen.RecipeEditor, MainScreen, AppViewModelProvider, FoodDetailVM
+- [x] 4. MyFoodsScreen & MyFoodsViewModel: Create recipe action row and recipe edit routing
+- [x] 5. RecipeEditor: RecipePickerLogic, RecipeEditorViewModel, RecipeEditorScreen, strings.xml
+- [x] 6. Pure-JVM tests: RecipeEditorViewModelTest, RecipePickerLogicTest
+- [x] 7. Robolectric tests: RecipeRepositoryTest updates, RecipeRepoFixesTest, RecipeEditorScreenTest, MyFoodsRecipeRoutingTest
+- [x] 8. Run pure-JVM tests, verify clean-code checklist, update CHANGELOG.md

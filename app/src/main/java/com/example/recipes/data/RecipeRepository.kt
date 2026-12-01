@@ -28,6 +28,8 @@ import com.example.recipes.domain.validateRecipeDraft
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
 import java.time.Clock
 
@@ -71,6 +73,7 @@ sealed interface SaveRecipeResult {
     data object EnergyTooHigh : SaveRecipeResult
     data object MacrosExceed100g : SaveRecipeResult
     data class RejectedByCustomFoodRules(val errors: List<CustomFoodValidationError>) : SaveRecipeResult
+    data object SaveFailed : SaveRecipeResult
 }
 
 /**
@@ -93,7 +96,8 @@ sealed interface SaveRecipeResult {
 interface RecipeRepository {
     suspend fun saveRecipe(draft: RecipeDraft, existingFoodId: String? = null): SaveRecipeResult
     suspend fun loadRecipe(foodId: String): LoadedRecipe?
-    suspend fun deleteRecipe(foodId: String)
+    suspend fun deleteRecipe(foodId: String): Boolean
+    fun observeRecipeFoodIds(): Flow<Set<String>>
 }
 
 private class RecipeRollbackSignal(
@@ -209,21 +213,15 @@ class DefaultRecipeRepository(
                         null
                     }
 
-                    val customSaveOutcome = try {
-                        customFoodsRepository.saveCustomFoodWithResult(customFoodDraft, existingFoodId)
-                    } catch (e: CancellationException) {
-                        throw e
-                    } catch (e: Exception) {
-                        throw RecipeRollbackSignal(
-                            SaveRecipeResult.RejectedByCustomFoodRules(emptyList()),
-                            e
-                        )
-                    }
+                    val customSaveOutcome = customFoodsRepository.saveCustomFoodWithResult(
+                        customFoodDraft,
+                        existingFoodId
+                    )
 
                     val resolvedFoodId = when (customSaveOutcome) {
                         is SaveCustomFoodResult.Success -> customSaveOutcome.foodId
                         is SaveCustomFoodResult.DuplicateBarcode -> throw RecipeRollbackSignal(
-                            SaveRecipeResult.RejectedByCustomFoodRules(emptyList())
+                            SaveRecipeResult.SaveFailed
                         )
                     }
 
@@ -260,8 +258,12 @@ class DefaultRecipeRepository(
                     resolvedFoodId
                 }
                 SaveRecipeResult.Success(savedId)
+            } catch (e: CancellationException) {
+                throw e
             } catch (signal: RecipeRollbackSignal) {
                 signal.result
+            } catch (_: Exception) {
+                SaveRecipeResult.SaveFailed
             }
         }
 
@@ -291,9 +293,16 @@ class DefaultRecipeRepository(
         )
     }
 
-    override suspend fun deleteRecipe(foodId: String) = withContext(ioDispatcher) {
+    override suspend fun deleteRecipe(foodId: String): Boolean = withContext(ioDispatcher) {
+        if (recipeDao.getRecipeByFoodId(foodId) == null) {
+            return@withContext false
+        }
         customFoodsRepository.deleteCustomFood(foodId)
+        true
     }
+
+    override fun observeRecipeFoodIds(): Flow<Set<String>> =
+        recipeDao.observeRecipeFoodIds().map { it.toSet() }
 
     private suspend fun fetchFoodsChunked(foodIds: List<String>): Map<String, FoodEntity> {
         if (foodIds.isEmpty()) return emptyMap()

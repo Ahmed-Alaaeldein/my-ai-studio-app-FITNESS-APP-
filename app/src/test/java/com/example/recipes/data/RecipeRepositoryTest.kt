@@ -382,20 +382,15 @@ class RecipeRepositoryTest {
             throw IllegalStateException("Injected failure after custom food write")
         })
 
-        var caught: IllegalStateException? = null
-        try {
-            repo.saveRecipe(
-                RecipeDraft(
-                    name = "Rollback Soup",
-                    ingredients = listOf(RecipeIngredientDraft("usda_oats", "Rolled Oats", 100.0)),
-                    servings = 1
-                )
+        val result = repo.saveRecipe(
+            RecipeDraft(
+                name = "Rollback Soup",
+                ingredients = listOf(RecipeIngredientDraft("usda_oats", "Rolled Oats", 100.0)),
+                servings = 1
             )
-        } catch (e: IllegalStateException) {
-            caught = e
-        }
+        )
 
-        assertNotNull(caught)
+        assertTrue(result is SaveRecipeResult.SaveFailed)
         assertEquals(0, customDb.customFoodDao().getFoodCount())
         assertEquals(0, customDb.customFoodDao().getNutrientCount())
         assertEquals(0, customDb.customFoodDao().getPortionCount())
@@ -424,8 +419,10 @@ class RecipeRepositoryTest {
             )
         )
 
-        assertTrue(result is SaveRecipeResult.RejectedByCustomFoodRules)
+        assertTrue(result is SaveRecipeResult.SaveFailed)
         assertEquals(0, customDb.customFoodDao().getFoodCount())
+        assertEquals(0, customDb.customFoodDao().getNutrientCount())
+        assertEquals(0, customDb.customFoodDao().getPortionCount())
         assertEquals(0, customDb.recipeDao().getRecipeCount())
         assertEquals(0, customDb.recipeDao().getIngredientCount())
     }

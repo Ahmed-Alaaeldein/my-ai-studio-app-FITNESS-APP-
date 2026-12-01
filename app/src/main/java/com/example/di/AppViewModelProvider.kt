@@ -113,7 +113,8 @@ object AppViewModelProvider {
             val app = workoutFitnessApplication()
             com.example.customfoods.ui.MyFoodsViewModel(
                 customFoodsRepository = app.container.customFoodsRepository,
-                diaryRepository = app.container.diaryRepository
+                diaryRepository = app.container.diaryRepository,
+                recipeRepository = app.container.recipeRepository
             )
         }
         initializer {
@@ -122,7 +123,8 @@ object AppViewModelProvider {
                 savedStateHandle = createSavedStateHandle(),
                 foodsRepository = app.container.foodsRepository,
                 diaryRepository = app.container.diaryRepository,
-                customFoodsRepository = app.container.customFoodsRepository
+                customFoodsRepository = app.container.customFoodsRepository,
+                recipeRepository = app.container.recipeRepository
             )
         }
         initializer {
@@ -246,6 +248,14 @@ object AppViewModelProvider {
             val app = workoutFitnessApplication()
             com.example.savedmeals.ui.SavedMealsViewModel(
                 savedMealsRepository = app.container.savedMealsRepository,
+                foodsRepository = app.container.foodsRepository
+            )
+        }
+        initializer {
+            val app = workoutFitnessApplication()
+            com.example.recipes.ui.RecipeEditorViewModel(
+                savedStateHandle = createSavedStateHandle(),
+                recipeRepository = app.container.recipeRepository,
                 foodsRepository = app.container.foodsRepository
             )
         }

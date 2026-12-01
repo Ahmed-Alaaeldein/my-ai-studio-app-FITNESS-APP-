@@ -1,6 +1,20 @@
 # Changelog
 Newest phase first. Seeded from phase reviews; earlier phases (before 12H) are not listed.
 
+## Phase 18B — Recipes (editor)
+Added
+- Create recipe from My foods
+- Ingredient picker with search
+- Live nutrition preview (servings, cooked weight)
+- Edit an existing recipe with a warning that past diary entries change
+Changed
+- Edit on a recipe opens the recipe editor (My foods and Food detail)
+Fixed
+- Deleting a recipe never deletes a normal custom food
+- A failed recipe save now shows a clear message and leaves nothing half-saved
+Technical
+- Added `observeRecipeFoodIds` and `SaveFailed` result
+
 ## Phase 18B — Recipes (data layer)
 Added
 - `recipes` and `recipe_ingredients` tables in `CustomFoodDatabase`

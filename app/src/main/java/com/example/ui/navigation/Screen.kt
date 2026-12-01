@@ -184,6 +184,17 @@ sealed class Screen(
         fun createRoute(foodId: String): String = "custom_food/edit/${java.net.URLEncoder.encode(foodId, "UTF-8")}"
     }
 
+    object RecipeEditor {
+        const val route = "recipe_editor?foodId={foodId}"
+        fun createRoute(foodId: String? = null): String {
+            return if (!foodId.isNullOrBlank()) {
+                "recipe_editor?foodId=${java.net.URLEncoder.encode(foodId, "UTF-8")}"
+            } else {
+                "recipe_editor"
+            }
+        }
+    }
+
     object Settings {
         const val route = "settings"
     }

@@ -5,8 +5,13 @@ import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
 
+import kotlinx.coroutines.flow.Flow
+
 @Dao
 interface RecipeDao {
+    @Query("SELECT food_id FROM recipes")
+    fun observeRecipeFoodIds(): Flow<List<String>>
+
     @Query("SELECT * FROM recipes WHERE food_id = :foodId LIMIT 1")
     suspend fun getRecipeByFoodId(foodId: String): RecipeEntity?
 

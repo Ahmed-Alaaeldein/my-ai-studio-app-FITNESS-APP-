@@ -5,10 +5,12 @@ import androidx.lifecycle.viewModelScope
 import com.example.customfoods.data.CustomFoodsRepository
 import com.example.customfoods.domain.matchesCustomSearch
 import com.example.diary.data.DiaryRepository
+import com.example.recipes.data.RecipeRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -38,12 +40,14 @@ data class MyFoodsUiState(
     val diaryUsageCount: Int = 0,
     val showDeleteDialog: Boolean = false,
     val isDeleting: Boolean = false,
-    val snackbarMessageRes: Int? = null
+    val snackbarMessageRes: Int? = null,
+    val recipeFoodIds: Set<String> = emptySet()
 )
 
 class MyFoodsViewModel(
     private val customFoodsRepository: CustomFoodsRepository,
-    private val diaryRepository: DiaryRepository
+    private val diaryRepository: DiaryRepository,
+    private val recipeRepository: RecipeRepository? = null
 ) : ViewModel() {
 
     private val _searchQuery = MutableStateFlow("")
@@ -68,10 +72,11 @@ class MyFoodsViewModel(
 
     val uiState: StateFlow<MyFoodsUiState> = combine(
         customFoodsRepository.getAllCustomFoods(),
+        recipeRepository?.observeRecipeFoodIds() ?: flowOf(emptySet()),
         _searchQuery,
         _filter,
         _dialogState
-    ) { allFoods, query, filter, dialog ->
+    ) { allFoods, recipeIds, query, filter, dialog ->
         val foodIds = allFoods.map { it.id }
         val macros = customFoodsRepository.getMacrosForFoodIds(foodIds)
 
@@ -107,7 +112,8 @@ class MyFoodsViewModel(
             diaryUsageCount = dialog.diaryUsageCount,
             showDeleteDialog = dialog.showDeleteDialog,
             isDeleting = dialog.isDeleting,
-            snackbarMessageRes = dialog.snackbarMessageRes
+            snackbarMessageRes = dialog.snackbarMessageRes,
+            recipeFoodIds = recipeIds
         )
     }.stateIn(
         scope = viewModelScope,

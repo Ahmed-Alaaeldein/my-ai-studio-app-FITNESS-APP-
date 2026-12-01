@@ -48,6 +48,15 @@ sealed interface SaltLabelError {
 
 private val PLAIN_DECIMAL_REGEX = Regex("""^(\d+(\.\d*)?|\.\d+)$""")
 
+fun parseFlexibleDouble(text: String): Double? {
+    val clean = text.trim().replace(',', '.')
+    if (clean.isEmpty()) return null
+    if (!PLAIN_DECIMAL_REGEX.matches(clean)) return null
+    val num = clean.toDoubleOrNull() ?: return null
+    if (!num.isFinite() || num < 0.0) return null
+    return num
+}
+
 data class CustomFoodFormUiState(
     val isEditMode: Boolean = false,
     val foodId: String? = null,
@@ -81,14 +90,8 @@ data class CustomFoodFormUiState(
     val saltLabelText: String = "",
     val saltLabelError: SaltLabelError? = null
 ) {
-    fun parseFlexibleDouble(text: String): Double? {
-        val clean = text.trim().replace(',', '.')
-        if (clean.isEmpty()) return null
-        if (!PLAIN_DECIMAL_REGEX.matches(clean)) return null
-        val num = clean.toDoubleOrNull() ?: return null
-        if (!num.isFinite() || num < 0.0) return null
-        return num
-    }
+    fun parseFlexibleDouble(text: String): Double? =
+        com.example.customfoods.ui.parseFlexibleDouble(text)
 
     fun isValidNonNegativeFinite(text: String): Boolean {
         if (text.isBlank()) return true

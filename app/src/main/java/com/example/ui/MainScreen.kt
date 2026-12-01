@@ -222,7 +222,8 @@ fun MainScreen(
         navBackStackEntry?.destination?.route == Screen.ExportData.route ||
         navBackStackEntry?.destination?.route == Screen.BackupRestore.route ||
         navBackStackEntry?.destination?.route == Screen.WeightLog.route ||
-        navBackStackEntry?.destination?.route == Screen.NutritionTrends.route
+        navBackStackEntry?.destination?.route == Screen.NutritionTrends.route ||
+        navBackStackEntry?.destination?.route == Screen.RecipeEditor.route
 
     MainShell(
         navController = navController,
@@ -523,7 +524,12 @@ fun MainScreen(
                         navController.navigate(Screen.CustomFoodNew.createRoute(sourceFoodId))
                     },
                     onEditCustomFood = { customFoodId ->
-                        navController.navigate(Screen.CustomFoodEdit.createRoute(customFoodId))
+                        val targetRoute = if (viewModel.uiState.value.isRecipe) {
+                            Screen.RecipeEditor.createRoute(customFoodId)
+                        } else {
+                            Screen.CustomFoodEdit.createRoute(customFoodId)
+                        }
+                        navController.navigate(targetRoute)
                     }
                 )
             }
@@ -564,7 +570,12 @@ fun MainScreen(
                         navController.navigate(Screen.CustomFoodNew.createRoute(sourceFoodId))
                     },
                     onEditCustomFood = { customFoodId ->
-                        navController.navigate(Screen.CustomFoodEdit.createRoute(customFoodId))
+                        val targetRoute = if (viewModel.uiState.value.isRecipe) {
+                            Screen.RecipeEditor.createRoute(customFoodId)
+                        } else {
+                            Screen.CustomFoodEdit.createRoute(customFoodId)
+                        }
+                        navController.navigate(targetRoute)
                     }
                 )
             }
@@ -575,7 +586,9 @@ fun MainScreen(
                     onNavigateBack = { navController.popBackStack() },
                     onCreateFood = { navController.navigate(Screen.CustomFoodNew.createRoute()) },
                     onEditFood = { foodId -> navController.navigate(Screen.CustomFoodEdit.createRoute(foodId)) },
-                    onFoodClick = { foodId -> navController.navigate(Screen.FoodDetail.createRoute(foodId)) }
+                    onFoodClick = { foodId -> navController.navigate(Screen.FoodDetail.createRoute(foodId)) },
+                    onCreateRecipe = { navController.navigate(Screen.RecipeEditor.createRoute()) },
+                    onEditRecipe = { foodId -> navController.navigate(Screen.RecipeEditor.createRoute(foodId)) }
                 )
             }
             composable(
@@ -660,6 +673,32 @@ fun MainScreen(
                                 mode = com.example.scanner.ui.BarcodeScanMode.PICK_FOR_CUSTOM_FOOD
                             )
                         )
+                    }
+                )
+            }
+            composable(
+                route = Screen.RecipeEditor.route,
+                arguments = listOf(
+                    navArgument("foodId") {
+                        type = NavType.StringType
+                        nullable = true
+                        defaultValue = null
+                    }
+                )
+            ) {
+                val viewModel: com.example.recipes.ui.RecipeEditorViewModel = viewModel(factory = AppViewModelProvider.Factory)
+                com.example.recipes.ui.RecipeEditorScreen(
+                    viewModel = viewModel,
+                    onNavigateBack = { navController.popBackStack() },
+                    onSaved = { _, isEditMode ->
+                        navController.popBackStack()
+                        coroutineScope.launch {
+                            snackbarHostState.showSnackbar(
+                                context.getString(
+                                    if (isEditMode) R.string.recipe_msg_updated else R.string.recipe_msg_saved
+                                )
+                            )
+                        }
                     }
                 )
             }

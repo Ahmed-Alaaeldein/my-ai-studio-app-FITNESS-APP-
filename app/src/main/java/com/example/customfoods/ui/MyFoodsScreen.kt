@@ -35,6 +35,7 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -73,14 +74,16 @@ import com.example.ui.theme.Spacing4
 import com.example.ui.theme.Spacing8
 import java.util.Locale
 
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
 fun MyFoodsScreen(
     viewModel: MyFoodsViewModel,
     onNavigateBack: () -> Unit,
     onCreateFood: () -> Unit,
     onEditFood: (String) -> Unit,
-    onFoodClick: (String) -> Unit
+    onFoodClick: (String) -> Unit,
+    onCreateRecipe: () -> Unit = {},
+    onEditRecipe: (String) -> Unit = onEditFood
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val snackbarHostState = remember { SnackbarHostState() }
@@ -138,21 +141,6 @@ fun MyFoodsScreen(
                             contentDescription = stringResource(R.string.action_back)
                         )
                     }
-                },
-                actions = {
-                    Button(
-                        onClick = onCreateFood,
-                        modifier = Modifier
-                            .padding(end = Spacing8)
-                            .testTag("custom_food_create_button_my_foods")
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.Add,
-                            contentDescription = null,
-                            modifier = Modifier.padding(end = Spacing4)
-                        )
-                        Text(stringResource(R.string.action_create_food))
-                    }
                 }
             )
         },
@@ -165,6 +153,9 @@ fun MyFoodsScreen(
             contentAlignment = Alignment.TopCenter
         ) {
             val isLandscapeCompact = isLandscapeCompactWindow(maxWidth = maxWidth, maxHeight = maxHeight)
+            val routeEdit: (String) -> Unit = { id ->
+                if (id in uiState.recipeFoodIds) onEditRecipe(id) else onEditFood(id)
+            }
             if (!isLandscapeCompact) {
                 Column(
                     modifier = Modifier
@@ -172,6 +163,13 @@ fun MyFoodsScreen(
                         .widthIn(max = ScreenMaxWidth)
                         .padding(horizontal = Spacing16)
                 ) {
+                    Spacer(modifier = Modifier.height(Spacing8))
+
+                    MyFoodsCreateActionsRow(
+                        onCreateFood = onCreateFood,
+                        onCreateRecipe = onCreateRecipe
+                    )
+
                     Spacer(modifier = Modifier.height(Spacing8))
 
                     OutlinedTextField(
@@ -249,7 +247,7 @@ fun MyFoodsScreen(
                                 MyFoodItemCard(
                                     item = item,
                                     onFoodClick = onFoodClick,
-                                    onEditFood = onEditFood,
+                                    onEditFood = routeEdit,
                                     onDeleteClick = { viewModel.onDeleteClicked(item) }
                                 )
                             }
@@ -259,10 +257,12 @@ fun MyFoodsScreen(
             } else {
                 MyFoodsLandscapeCompactContent(
                     uiState = uiState,
+                    onCreateFood = onCreateFood,
+                    onCreateRecipe = onCreateRecipe,
                     onSearchQueryChange = viewModel::onSearchQueryChange,
                     onFilterSelected = viewModel::setFilter,
                     onFoodClick = onFoodClick,
-                    onEditFood = onEditFood,
+                    onEditFood = routeEdit,
                     onDeleteClick = viewModel::onDeleteClicked
                 )
             }
@@ -272,8 +272,48 @@ fun MyFoodsScreen(
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
+private fun MyFoodsCreateActionsRow(
+    onCreateFood: () -> Unit,
+    onCreateRecipe: () -> Unit
+) {
+    FlowRow(
+        modifier = Modifier
+            .fillMaxWidth()
+            .testTag("my_foods_create_actions_row"),
+        horizontalArrangement = Arrangement.spacedBy(Spacing8),
+        verticalArrangement = Arrangement.spacedBy(Spacing8)
+    ) {
+        Button(
+            onClick = onCreateFood,
+            modifier = Modifier.testTag("custom_food_create_button_my_foods")
+        ) {
+            Icon(
+                imageVector = Icons.Default.Add,
+                contentDescription = null,
+                modifier = Modifier.padding(end = Spacing4)
+            )
+            Text(stringResource(R.string.action_create_food))
+        }
+        FilledTonalButton(
+            onClick = onCreateRecipe,
+            modifier = Modifier.testTag("my_foods_create_recipe_button")
+        ) {
+            Icon(
+                imageVector = Icons.Default.Add,
+                contentDescription = null,
+                modifier = Modifier.padding(end = Spacing4)
+            )
+            Text(stringResource(R.string.recipe_action_create))
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
 private fun MyFoodsLandscapeCompactContent(
     uiState: MyFoodsUiState,
+    onCreateFood: () -> Unit,
+    onCreateRecipe: () -> Unit,
     onSearchQueryChange: (String) -> Unit,
     onFilterSelected: (MyFoodsFilter) -> Unit,
     onFoodClick: (String) -> Unit,
@@ -289,6 +329,13 @@ private fun MyFoodsLandscapeCompactContent(
         verticalArrangement = Arrangement.spacedBy(Spacing8),
         contentPadding = PaddingValues(top = Spacing8, bottom = Spacing24)
     ) {
+        item(key = "my_foods_actions") {
+            MyFoodsCreateActionsRow(
+                onCreateFood = onCreateFood,
+                onCreateRecipe = onCreateRecipe
+            )
+        }
+
         item(key = "my_foods_search") {
             OutlinedTextField(
                 value = uiState.searchQuery,
