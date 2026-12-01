@@ -1,6 +1,13 @@
 # Changelog
 Newest phase first. Seeded from phase reviews; earlier phases (before 12H) are not listed.
 
+## Phase 19A — Exercise media formats
+Added
+- Exercise demos can now be GIF, animated WebP or MP4 (silent looping video), mixed in the same set
+- MP4 exercises show a first-frame thumbnail in the exercise list
+Technical
+- No schema change; MP4 assets are stored uncompressed; docs/EXERCISE_MEDIA.md explains how to add media
+
 ## Phase 18A — Saved meals
 Added
 - Save any logged meal as a named saved meal from the meal menu

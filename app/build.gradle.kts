@@ -58,6 +58,9 @@ android {
     buildConfig = true
   }
   testOptions { unitTests { isIncludeAndroidResources = true } }
+  androidResources {
+    noCompress += listOf("mp4")
+  }
   dependenciesInfo {
     includeInApk = false
     includeInBundle = true

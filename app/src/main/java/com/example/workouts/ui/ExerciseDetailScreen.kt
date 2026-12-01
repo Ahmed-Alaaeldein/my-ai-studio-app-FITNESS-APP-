@@ -131,7 +131,8 @@ fun ExerciseDetailScreen(
     modifier: Modifier = Modifier,
     onAddToWorkout: (key: String, name: String) -> Unit = { _, _ -> },
     viewportFactory: Muscle3dViewportFactory = FilamentMuscleViewportFactory,
-    ioDispatcher: CoroutineDispatcher = Dispatchers.IO
+    ioDispatcher: CoroutineDispatcher = Dispatchers.IO,
+    videoPlayerFactory: () -> VideoPlayerHandle = { RealVideoPlayerHandle() }
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
@@ -209,7 +210,8 @@ fun ExerciseDetailScreen(
                         modifier = Modifier
                             .fillMaxSize()
                             .padding(innerPadding),
-                        onAddToWorkout = onAddToWorkout
+                        onAddToWorkout = onAddToWorkout,
+                        videoPlayerFactory = videoPlayerFactory
                     )
                 }
             }
@@ -232,13 +234,15 @@ private fun DetailContent(
     on3dToggleHide: () -> Unit,
     on3dShowAll: () -> Unit,
     modifier: Modifier = Modifier,
-    onAddToWorkout: (key: String, name: String) -> Unit = { _, _ -> }
+    onAddToWorkout: (key: String, name: String) -> Unit = { _, _ -> },
+    videoPlayerFactory: () -> VideoPlayerHandle = { RealVideoPlayerHandle() }
 ) {
     val context = LocalContext.current
     val scrollState = rememberScrollState()
     var isMuscleInfoExpanded by rememberSaveable { mutableStateOf(false) }
 
     val isPhotoSet = state.exercise.mediaType != "GIF" &&
+        state.exercise.mediaType != "VIDEO" &&
         state.exercise.mediaType != "NONE" &&
         state.mediaList.isNotEmpty()
     val packFolder = state.packMeta?.packFolder ?: state.exercise.source
@@ -306,6 +310,7 @@ private fun DetailContent(
                     ExerciseMediaBox(
                         state = state,
                         ioDispatcher = ioDispatcher,
+                        videoPlayerFactory = videoPlayerFactory,
                         modifier = Modifier.size(twoPaneSize.mediaWidth, twoPaneSize.mediaHeight)
                     )
                 }
@@ -372,6 +377,7 @@ private fun DetailContent(
                 ExerciseMediaBox(
                     state = state,
                     ioDispatcher = ioDispatcher,
+                    videoPlayerFactory = videoPlayerFactory,
                     modifier = Modifier
                         .widthIn(max = singleColumnMediaMax)
                         .fillMaxWidth()
@@ -423,6 +429,7 @@ private fun DetailContent(
 private fun ExerciseMediaBox(
     state: ExerciseDetailUiState.Success,
     ioDispatcher: CoroutineDispatcher,
+    videoPlayerFactory: () -> VideoPlayerHandle,
     modifier: Modifier = Modifier
 ) {
     Box(
@@ -436,7 +443,8 @@ private fun ExerciseMediaBox(
             mediaType = state.exercise.mediaType,
             mediaFolder = state.packMeta?.mediaFolder ?: "media",
             mediaList = state.mediaList,
-            ioDispatcher = ioDispatcher
+            ioDispatcher = ioDispatcher,
+            videoPlayerFactory = videoPlayerFactory
         )
     }
 }
@@ -856,7 +864,8 @@ private fun ExerciseMediaDisplay(
     mediaType: String,
     mediaFolder: String,
     mediaList: List<ExerciseMediaEntity>,
-    ioDispatcher: CoroutineDispatcher
+    ioDispatcher: CoroutineDispatcher,
+    videoPlayerFactory: () -> VideoPlayerHandle = { RealVideoPlayerHandle() }
 ) {
     val context = LocalContext.current
 
@@ -868,6 +877,24 @@ private fun ExerciseMediaDisplay(
                 .background(MaterialTheme.colorScheme.surfaceContainerHighest)
         ) {
             NoMediaPlaceholder()
+        }
+        return
+    }
+
+    if (mediaType == "VIDEO") {
+        val fileName = mediaList.first().file
+        val assetPath = buildMediaAssetPath(packFolder, mediaFolder, fileName)
+        Box(
+            contentAlignment = Alignment.Center,
+            modifier = Modifier
+                .fillMaxSize()
+                .background(MaterialTheme.colorScheme.surfaceContainerHighest)
+        ) {
+            VideoMediaDisplay(
+                assetPath = assetPath,
+                modifier = Modifier.fillMaxSize(),
+                playerFactory = videoPlayerFactory
+            )
         }
         return
     }
@@ -1072,7 +1099,7 @@ private fun ExerciseMediaDisplay(
 }
 
 @Composable
-private fun NoMediaPlaceholder() {
+internal fun NoMediaPlaceholder() {
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(Spacing8)

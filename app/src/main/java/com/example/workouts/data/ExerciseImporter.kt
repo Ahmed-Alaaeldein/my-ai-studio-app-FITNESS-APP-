@@ -1,6 +1,8 @@
 package com.example.workouts.data
 
+import com.example.workouts.domain.ExerciseMediaKind
 import com.example.workouts.domain.normalizeEquipment
+import com.example.workouts.domain.resolveAnimatedMediaKind
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.BufferedReader
@@ -31,7 +33,7 @@ data class ParsedExercise(
     val force: String?,
     val mechanic: String?,
     val instructions: List<String>,
-    val mediaType: String, // "GIF", "PHOTOS", "NONE"
+    val mediaType: String, // "GIF", "VIDEO", "PHOTOS", "NONE"
     val mediaFiles: List<String>,
     val muscles: List<ParsedMuscle>
 )
@@ -114,8 +116,9 @@ object ExerciseParser {
                     obj.getString("media").trim()
                 } else null
 
-                if (!mediaFileName.isNullOrEmpty() && mediaExists(mediaFileName)) {
-                    resolvedMediaType = "GIF"
+                val kind = resolveAnimatedMediaKind(mediaFileName)
+                if (kind != ExerciseMediaKind.NONE && !mediaFileName.isNullOrEmpty() && mediaExists(mediaFileName)) {
+                    resolvedMediaType = kind.dbValue
                     mediaFiles.add(mediaFileName)
                 } else {
                     resolvedMediaType = "NONE"

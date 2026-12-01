@@ -1,11 +1,15 @@
 package com.example.workouts.ui
 
 import android.content.Context
+import android.content.res.AssetFileDescriptor
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
+import android.media.MediaMetadataRetriever
 import android.os.Looper
 import android.util.LruCache
 import com.example.workouts.domain.calculateInSampleSize
+import com.example.workouts.domain.isVideoAssetPath
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -58,11 +62,17 @@ class ThumbnailCache(
         }
 
         return coroutineScope.launch {
-            val bitmap = withContext(dispatcher) {
-                if (Looper.myLooper() != null && Looper.myLooper() == Looper.getMainLooper()) {
-                    throw IllegalStateException("Thumbnail decoding must run off the main thread")
+            val bitmap = try {
+                withContext(dispatcher) {
+                    if (Looper.myLooper() != null && Looper.myLooper() == Looper.getMainLooper()) {
+                        throw IllegalStateException("Thumbnail decoding must run off the main thread")
+                    }
+                    decodeAssetBitmap(context, assetPath)
                 }
-                decodeAssetBitmap(context, assetPath)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                null
             }
 
             coroutineContext.ensureActive()
@@ -75,6 +85,9 @@ class ThumbnailCache(
     }
 
     fun decodeAssetBitmap(context: Context, assetPath: String, targetPx: Int = 160): Bitmap? {
+        if (isVideoAssetPath(assetPath)) {
+            return decodeVideoFrameBitmap(context, assetPath, targetPx)
+        }
         return try {
             val options = BitmapFactory.Options().apply {
                 inJustDecodeBounds = true
@@ -92,6 +105,40 @@ class ThumbnailCache(
             }
         } catch (_: Exception) {
             null
+        }
+    }
+
+    private fun decodeVideoFrameBitmap(context: Context, assetPath: String, targetPx: Int): Bitmap? {
+        var afd: AssetFileDescriptor? = null
+        val retriever = MediaMetadataRetriever()
+        return try {
+            afd = context.assets.openFd(assetPath)
+            retriever.setDataSource(afd.fileDescriptor, afd.startOffset, afd.length)
+            val rawFrame = retriever.getFrameAtTime(0, MediaMetadataRetriever.OPTION_CLOSEST_SYNC)
+                ?: return null
+            val sampleSize = calculateInSampleSize(rawFrame.width, rawFrame.height, targetPx)
+            if (sampleSize > 1) {
+                val scaledWidth = (rawFrame.width / sampleSize).coerceAtLeast(1)
+                val scaledHeight = (rawFrame.height / sampleSize).coerceAtLeast(1)
+                val scaled = Bitmap.createScaledBitmap(rawFrame, scaledWidth, scaledHeight, true)
+                if (scaled !== rawFrame) {
+                    rawFrame.recycle()
+                }
+                scaled
+            } else {
+                rawFrame
+            }
+        } catch (_: Exception) {
+            null
+        } finally {
+            try {
+                retriever.release()
+            } catch (_: Exception) {
+            }
+            try {
+                afd?.close()
+            } catch (_: Exception) {
+            }
         }
     }
 }

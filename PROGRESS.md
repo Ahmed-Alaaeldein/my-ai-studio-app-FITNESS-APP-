@@ -1,8 +1,7 @@
-- [x] 1. data/domain: SavedMealEntities, SavedMealDao, SavedMealsRepository, SavedMealRules, UserDatabase v5
-- [x] 2. di/backup/strings: AppContainer, AppViewModelProvider, BackupRestoreEngine, strings.xml
-- [x] 3. ui: SavedMealsViewModel, SaveMealDialog, SavedMealsBottomSheet, DiaryViewModel, DiaryScreen
-- [x] 4. SavedMealRulesTest and SavedMealsVmTest
-- [x] 5. SavedMealsDaoTest and UserDbMig4To5Test
-- [x] 6. SavedMealsLayoutTest
-- [x] 7. SavedMealsBackupTest and BackupRoundTripTest
-- [x] 8. run pure-JVM tests, clean-code check, CHANGELOG.md
+- [x] 1. Gradle & domain: app/build.gradle.kts (noCompress), ExerciseMediaKind.kt
+- [x] 2. Data & thumbnails: ExerciseImporter.kt, ThumbnailCache.kt
+- [x] 3. Video UI & detail screen: VideoPlaybackAdapter.kt, VideoMediaDisplay.kt, ExerciseDetailScreen.kt
+- [x] 4. Docs: docs/EXERCISE_MEDIA.md
+- [x] 5. Tests: MediaKindTest.kt, VideoPlaybackAdapterTest.kt
+- [x] 6. Tests: ExerciseImporterMediaTest.kt, ExerciseMediaLayoutTest.kt
+- [x] 7. Run pure-JVM tests, clean-code checklist, update CHANGELOG.md
