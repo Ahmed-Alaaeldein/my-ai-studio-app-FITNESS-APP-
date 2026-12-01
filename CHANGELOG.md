@@ -4,6 +4,8 @@ Newest phase first. Seeded from phase reviews; earlier phases (before 12H) are n
 ## Phase 17A — Text cleanup
 Changed
 - All remaining on-screen texts moved into translatable resources (no visible change)
+Fixed
+- Percent sign and spacing in macro labels, step numbers and diagnostics text
 Technical
 - Diagnostics texts marked non-translatable; neutral dash placeholder keys added
 

@@ -1,7 +1,3 @@
-- [x] 1. strings.xml: additions and neutral dash keys
-- [x] 2. targets/ui: TargetsScreen and HighlightedNutrientsDialog
-- [x] 3. diary/ui: DayReportScreen and NutrientRadarChart
-- [x] 4. settings/ui: SettingsScreen, ProfileEnergyScreen, DiagnosticsScreen
-- [x] 5. other ui: FoodsScreen, MyFoodsScreen, CustomFoodScreen, WorkoutScreen, ExerciseDetailScreen, OnlineFoodPreviewScreen
-- [x] 6. verification: SingleLineHardcodedUiStringsGuardTest, DayReportSaltAndCoverageTest, DiagnosticsV2Test, compileDebugUnitTestKotlin
-- [x] 7. changelog: CHANGELOG.md
+- [x] 1. strings.xml fixes and ResourceWhitespaceTest
+- [x] 2. run verification tests
+- [x] 3. CHANGELOG.md update

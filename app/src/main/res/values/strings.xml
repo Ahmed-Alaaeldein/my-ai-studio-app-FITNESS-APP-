@@ -1231,8 +1231,8 @@
     <string name="format_lb_value">%1$s lb</string>
     <string name="format_percent_int">%1$d%%</string>
     <string name="format_parenthesized">(%1$s)</string>
-    <string name="unit_percent">%%</string>
-    <string name="exercise_detail_step_number">%1$d. </string>
+    <string name="unit_percent" formatted="false">%</string>
+    <string name="exercise_detail_step_number">"%1$d. "</string>
 
     <!-- Phase 17A: Diary &amp; Day Report &amp; Radar strings -->
     <string name="day_report_calories_ratio">%1$s / %2$s kcal</string>
@@ -1267,5 +1267,5 @@
     <string name="diagnostics_old_left" translatable="false">Old left: %1$d ms</string>
     <string name="diagnostics_first_comp" translatable="false">First comp: %1$d ms</string>
     <string name="diagnostics_slow_msg_item" translatable="false">%1$s [%2$dms]</string>
-    <string name="diagnostics_pipe_separator" translatable="false"> | </string>
+    <string name="diagnostics_pipe_separator" translatable="false">" | "</string>
 </resources>
