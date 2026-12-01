@@ -7,22 +7,30 @@ import androidx.room.Room
 import androidx.room.RoomDatabase
 import androidx.sqlite.db.SupportSQLiteDatabase
 
+import com.example.recipes.data.RecipeDao
+import com.example.recipes.data.RecipeEntity
+import com.example.recipes.data.RecipeIngredientEntity
+
 @Database(
     entities = [
         CustomFoodEntity::class,
         CustomFoodNutrientEntity::class,
-        CustomFoodPortionEntity::class
+        CustomFoodPortionEntity::class,
+        RecipeEntity::class,
+        RecipeIngredientEntity::class
     ],
-    version = 3,
+    version = 4,
     autoMigrations = [
         AutoMigration(from = 1, to = 2),
-        AutoMigration(from = 2, to = 3)
+        AutoMigration(from = 2, to = 3),
+        AutoMigration(from = 3, to = 4)
     ],
     exportSchema = true
 )
 abstract class CustomFoodDatabase : RoomDatabase() {
 
     abstract fun customFoodDao(): CustomFoodDao
+    abstract fun recipeDao(): RecipeDao
 
     companion object {
         @Volatile

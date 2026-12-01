@@ -207,7 +207,7 @@ class BackupRoundTripTest {
             val manifestJson = zip.getInputStream(zip.getEntry(BackupArchiveSpec.ENTRY_MANIFEST)).readBytes().toString(Charsets.UTF_8)
             val manifest = BackupZipCodec.parseAndValidateManifest(manifestJson, BuildConfig.APPLICATION_ID)
             val expectedUserSchema = readLatestSchemaFixture("com.example.diary.data.UserDatabase")
-            val expectedCustomSchema = readSchemaFixture("com.example.customfoods.data.CustomFoodDatabase", 3)
+            val expectedCustomSchema = readLatestSchemaFixture("com.example.customfoods.data.CustomFoodDatabase")
             assertEquals(expectedUserSchema.first, manifest.databases.getValue(BackupArchiveSpec.ENTRY_USER_DB).schemaVersion)
             assertEquals(expectedUserSchema.second, manifest.databases.getValue(BackupArchiveSpec.ENTRY_USER_DB).identityHash)
             assertEquals(expectedCustomSchema.first, manifest.databases.getValue(BackupArchiveSpec.ENTRY_CUSTOM_FOODS_DB).schemaVersion)

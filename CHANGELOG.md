@@ -1,6 +1,19 @@
 # Changelog
 Newest phase first. Seeded from phase reviews; earlier phases (before 12H) are not listed.
 
+## Phase 18B — Recipes (data layer)
+Added
+- `recipes` and `recipe_ingredients` tables in `CustomFoodDatabase`
+- Recipe calculator and recipe validation rules
+- Recipe repository for atomic create, load, update, and delete operations
+Changed
+- `CustomFoodDatabase` migrated from schema v3 to v4
+- Backup restore engine accepts and validates historical v3 `custom_foods.db` archives
+Fixed
+- Exercise video display keys `BoxWithConstraints` by `assetPath` so `TextureView` recreates cleanly across video changes
+Technical
+- Exported `CustomFoodDatabase` schema v4 JSON and added `KNOWN_CUSTOM_FOOD_DB_SCHEMA_HASHES` (v1–v4)
+
 ## Phase 19A — Exercise media formats
 Added
 - Exercise demos can now be GIF, animated WebP or MP4 (silent looping video), mixed in the same set

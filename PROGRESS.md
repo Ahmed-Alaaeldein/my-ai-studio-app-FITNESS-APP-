@@ -1,7 +1,8 @@
-- [x] 1. Gradle & domain: app/build.gradle.kts (noCompress), ExerciseMediaKind.kt
-- [x] 2. Data & thumbnails: ExerciseImporter.kt, ThumbnailCache.kt
-- [x] 3. Video UI & detail screen: VideoPlaybackAdapter.kt, VideoMediaDisplay.kt, ExerciseDetailScreen.kt
-- [x] 4. Docs: docs/EXERCISE_MEDIA.md
-- [x] 5. Tests: MediaKindTest.kt, VideoPlaybackAdapterTest.kt
-- [x] 6. Tests: ExerciseImporterMediaTest.kt, ExerciseMediaLayoutTest.kt
-- [x] 7. Run pure-JVM tests, clean-code checklist, update CHANGELOG.md
+- [x] 1. Housekeeping: VideoMediaDisplay key(assetPath), CustomFoodValidation constants, CustomFoodsRepository Clock
+- [x] 2. Data & DB: RecipeEntity, RecipeDao, CustomFoodDatabase v4, schema 4.json
+- [x] 3. Domain & Repo: RecipeCalculator, RecipeRules, RecipeRepository, AppContainer
+- [x] 4. Backup: KNOWN_CUSTOM_FOOD_DB_SCHEMA_HASHES (v1-v4) and BackupRestoreEngine
+- [x] 5. Pure-JVM tests: RecipeCalculatorTest, RecipeRulesTest, CustomDbHashesTest
+- [x] 6. Robolectric DB/Repo tests: RecipeDaoTest, CustomDbMig3To4Test, RecipeRepositoryTest
+- [x] 7. Backup tests: RecipeBackupTest and BackupRoundTripTest v4 fix
+- [x] 8. Run pure-JVM tests, clean-code checklist, CHANGELOG.md

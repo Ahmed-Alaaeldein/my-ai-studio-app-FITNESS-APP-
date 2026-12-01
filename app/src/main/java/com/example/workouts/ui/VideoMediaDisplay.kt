@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -93,57 +94,59 @@ fun VideoMediaDisplay(
         return
     }
 
-    BoxWithConstraints(
-        contentAlignment = Alignment.Center,
-        modifier = modifier.semantics { contentDescription = mediaDesc }
-    ) {
-        val fittedPx = fitInside(
-            containerW = constraints.maxWidth,
-            containerH = constraints.maxHeight,
-            videoW = videoWidth,
-            videoH = videoHeight
-        )
-        val widthDp = with(density) { fittedPx.width.toDp() }
-        val heightDp = with(density) { fittedPx.height.toDp() }
+    key(assetPath) {
+        BoxWithConstraints(
+            contentAlignment = Alignment.Center,
+            modifier = modifier.semantics { contentDescription = mediaDesc }
+        ) {
+            val fittedPx = fitInside(
+                containerW = constraints.maxWidth,
+                containerH = constraints.maxHeight,
+                videoW = videoWidth,
+                videoH = videoHeight
+            )
+            val widthDp = with(density) { fittedPx.width.toDp() }
+            val heightDp = with(density) { fittedPx.height.toDp() }
 
-        AndroidView(
-            factory = { ctx ->
-                TextureView(ctx).apply {
-                    var activeSurface: Surface? = null
-                    surfaceTextureListener = object : TextureView.SurfaceTextureListener {
-                        override fun onSurfaceTextureAvailable(
-                            surfaceTexture: SurfaceTexture,
-                            width: Int,
-                            height: Int
-                        ) {
-                            activeSurface?.release()
-                            val created = Surface(surfaceTexture)
-                            activeSurface = created
-                            adapter.onSurfaceAvailable(created)
-                        }
+            AndroidView(
+                factory = { ctx ->
+                    TextureView(ctx).apply {
+                        var activeSurface: Surface? = null
+                        surfaceTextureListener = object : TextureView.SurfaceTextureListener {
+                            override fun onSurfaceTextureAvailable(
+                                surfaceTexture: SurfaceTexture,
+                                width: Int,
+                                height: Int
+                            ) {
+                                activeSurface?.release()
+                                val created = Surface(surfaceTexture)
+                                activeSurface = created
+                                adapter.onSurfaceAvailable(created)
+                            }
 
-                        override fun onSurfaceTextureSizeChanged(
-                            surfaceTexture: SurfaceTexture,
-                            width: Int,
-                            height: Int
-                        ) {
-                        }
+                            override fun onSurfaceTextureSizeChanged(
+                                surfaceTexture: SurfaceTexture,
+                                width: Int,
+                                height: Int
+                            ) {
+                            }
 
-                        override fun onSurfaceTextureDestroyed(surfaceTexture: SurfaceTexture): Boolean {
-                            adapter.onSurfaceDestroyed()
-                            activeSurface?.release()
-                            activeSurface = null
-                            return true
-                        }
+                            override fun onSurfaceTextureDestroyed(surfaceTexture: SurfaceTexture): Boolean {
+                                adapter.onSurfaceDestroyed()
+                                activeSurface?.release()
+                                activeSurface = null
+                                return true
+                            }
 
-                        override fun onSurfaceTextureUpdated(surfaceTexture: SurfaceTexture) {
+                            override fun onSurfaceTextureUpdated(surfaceTexture: SurfaceTexture) {
+                            }
                         }
                     }
-                }
-            },
-            modifier = Modifier
-                .size(widthDp, heightDp)
-                .testTag("exercise_detail_video_view")
-        )
+                },
+                modifier = Modifier
+                    .size(widthDp, heightDp)
+                    .testTag("exercise_detail_video_view")
+            )
+        }
     }
 }

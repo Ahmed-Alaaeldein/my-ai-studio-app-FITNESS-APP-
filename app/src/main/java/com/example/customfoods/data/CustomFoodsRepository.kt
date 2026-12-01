@@ -13,6 +13,7 @@ import com.example.customfoods.domain.ServingBasis
 import com.example.customfoods.domain.per100g
 import com.example.foods.data.FoodMacros
 import kotlinx.coroutines.flow.Flow
+import java.time.Clock
 import java.util.UUID
 
 class DuplicateBarcodeException(
@@ -42,7 +43,8 @@ interface CustomFoodsRepository {
 }
 
 class DefaultCustomFoodsRepository(
-    private val customFoodDao: CustomFoodDao
+    private val customFoodDao: CustomFoodDao,
+    private val clock: Clock = Clock.systemUTC()
 ) : CustomFoodsRepository {
 
     override fun getAllCustomFoods(): Flow<List<CustomFoodEntity>> {
@@ -133,7 +135,7 @@ class DefaultCustomFoodsRepository(
         existingId: String?
     ): SaveCustomFoodResult {
         val foodId = existingId ?: (CUSTOM_FOOD_ID_PREFIX + UUID.randomUUID().toString())
-        val now = System.currentTimeMillis()
+        val now = clock.millis()
 
         val existing = if (existingId != null) customFoodDao.getCustomFoodByIdDirect(existingId) else null
         val createdAt = existing?.createdAt ?: now

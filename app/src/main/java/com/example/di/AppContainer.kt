@@ -47,6 +47,7 @@ interface AppContainer {
     val weightEntryRepository: com.example.weight.data.WeightEntryRepository
     val nutritionTrendRepository: com.example.nutritiontrend.data.NutritionTrendRepository
     val savedMealsRepository: com.example.savedmeals.data.SavedMealsRepository
+    val recipeRepository: com.example.recipes.data.RecipeRepository
 }
 
 class DefaultAppContainer(private val context: Context) : AppContainer {
@@ -193,6 +194,15 @@ class DefaultAppContainer(private val context: Context) : AppContainer {
     override val savedMealsRepository: com.example.savedmeals.data.SavedMealsRepository by lazy {
         com.example.savedmeals.data.DefaultSavedMealsRepository(
             dao = userDatabase.savedMealDao()
+        )
+    }
+
+    override val recipeRepository: com.example.recipes.data.RecipeRepository by lazy {
+        com.example.recipes.data.DefaultRecipeRepository(
+            database = customFoodDatabase,
+            recipeDao = customFoodDatabase.recipeDao(),
+            customFoodsRepository = customFoodsRepository,
+            foodsRepository = foodsRepository
         )
     }
 }

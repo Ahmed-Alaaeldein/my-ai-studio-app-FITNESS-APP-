@@ -1346,8 +1346,13 @@ class BackupRestoreEngine(
                 )
             }
         } else {
-            if (entryName == BackupArchiveSpec.ENTRY_USER_DB) {
-                val expectedHistoricalHash = KNOWN_USER_DB_SCHEMA_HASHES[backupSqlite.version]
+            val historicalHashes = when (entryName) {
+                BackupArchiveSpec.ENTRY_USER_DB -> KNOWN_USER_DB_SCHEMA_HASHES
+                BackupArchiveSpec.ENTRY_CUSTOM_FOODS_DB -> KNOWN_CUSTOM_FOOD_DB_SCHEMA_HASHES
+                else -> null
+            }
+            if (historicalHashes != null) {
+                val expectedHistoricalHash = historicalHashes[backupSqlite.version]
                 if (expectedHistoricalHash.isNullOrBlank() ||
                     backupSqlite.identityHash != expectedHistoricalHash ||
                     manifestDb.identityHash != expectedHistoricalHash
@@ -1614,6 +1619,17 @@ class BackupRestoreEngine(
             3 to "674f8962d1e214dac769fc40ad347fa7",
             4 to "c5ffa963ecd23e6db713531880ea8505",
             5 to "6b301ad8a6cbad3b9f60efa5a3e05dd0"
+        )
+
+        /**
+         * Identity hashes from exported Room schemas in
+         * `app/schemas/com.example.customfoods.data.CustomFoodDatabase/<version>.json`.
+         */
+        internal val KNOWN_CUSTOM_FOOD_DB_SCHEMA_HASHES: Map<Int, String> = mapOf(
+            1 to "cad008619a35fa3f48caf183aaecf7fc",
+            2 to "1885d446bec44bb2476478166d2dc5c8",
+            3 to "85949e1d60bbe1ac041275e5e67e2d37",
+            4 to "e2584efde14507324d7f59d05daeca68"
         )
     }
 }

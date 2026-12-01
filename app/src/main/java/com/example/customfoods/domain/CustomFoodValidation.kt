@@ -3,6 +3,12 @@ package com.example.customfoods.domain
 import kotlin.math.abs
 
 const val CUSTOM_FOOD_ID_PREFIX = "CUSTOM:"
+const val NUTRIENT_KEY_ENERGY_KCAL = "energy_kcal"
+const val NUTRIENT_KEY_PROTEIN_G = "protein_g"
+const val NUTRIENT_KEY_CARBS_G = "carbs_g"
+const val NUTRIENT_KEY_FAT_G = "fat_g"
+const val MAX_CUSTOM_FOOD_ENERGY_KCAL_PER_100G = 900.0
+const val MAX_CUSTOM_FOOD_MACROS_G_PER_100G = 100.0
 
 fun isCustomId(id: String): Boolean {
     return id.startsWith(CUSTOM_FOOD_ID_PREFIX)
@@ -54,7 +60,7 @@ fun validateCustomFood(draft: CustomFoodDraft): CustomFoodValidationResult {
     }
 
     // 4. Energy required
-    val enteredEnergy = draft.enteredNutrients["energy_kcal"]
+    val enteredEnergy = draft.enteredNutrients[NUTRIENT_KEY_ENERGY_KCAL]
     if (enteredEnergy == null || enteredEnergy < 0.0) {
         errors.add(CustomFoodValidationError.MISSING_ENERGY)
     }
@@ -64,20 +70,20 @@ fun validateCustomFood(draft: CustomFoodDraft): CustomFoodValidationResult {
         // 5. Energy per 100g > 900
         if (enteredEnergy != null && enteredEnergy >= 0.0) {
             val energyPer100g = per100g(enteredEnergy, draft.servingGrams)
-            if (energyPer100g > 900.0) {
+            if (energyPer100g > MAX_CUSTOM_FOOD_ENERGY_KCAL_PER_100G) {
                 errors.add(CustomFoodValidationError.ENERGY_EXCEEDS_MAXIMUM)
             }
         }
 
         // 6. Sum of macros per 100g > 100g
-        val p = draft.enteredNutrients["protein_g"] ?: 0.0
-        val c = draft.enteredNutrients["carbs_g"] ?: 0.0
-        val f = draft.enteredNutrients["fat_g"] ?: 0.0
+        val p = draft.enteredNutrients[NUTRIENT_KEY_PROTEIN_G] ?: 0.0
+        val c = draft.enteredNutrients[NUTRIENT_KEY_CARBS_G] ?: 0.0
+        val f = draft.enteredNutrients[NUTRIENT_KEY_FAT_G] ?: 0.0
         if (p >= 0.0 && c >= 0.0 && f >= 0.0) {
             val pPer100g = per100g(p, draft.servingGrams)
             val cPer100g = per100g(c, draft.servingGrams)
             val fPer100g = per100g(f, draft.servingGrams)
-            if ((pPer100g + cPer100g + fPer100g) > 100.0) {
+            if ((pPer100g + cPer100g + fPer100g) > MAX_CUSTOM_FOOD_MACROS_G_PER_100G) {
                 errors.add(CustomFoodValidationError.MACROS_EXCEED_100G)
             }
         }
@@ -108,9 +114,9 @@ fun validateCustomFood(draft: CustomFoodDraft): CustomFoodValidationResult {
 
     // 8. Warning: Energy vs. macros mismatch (> 25% discrepancy)
     // Only check if energy > 0 and all three macros are entered
-    val proteinEntered = draft.enteredNutrients["protein_g"]
-    val carbsEntered = draft.enteredNutrients["carbs_g"]
-    val fatEntered = draft.enteredNutrients["fat_g"]
+    val proteinEntered = draft.enteredNutrients[NUTRIENT_KEY_PROTEIN_G]
+    val carbsEntered = draft.enteredNutrients[NUTRIENT_KEY_CARBS_G]
+    val fatEntered = draft.enteredNutrients[NUTRIENT_KEY_FAT_G]
 
     if (enteredEnergy != null && enteredEnergy > 0.0 &&
         proteinEntered != null && proteinEntered >= 0.0 &&
