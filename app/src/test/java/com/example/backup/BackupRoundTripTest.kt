@@ -206,7 +206,7 @@ class BackupRoundTripTest {
             assertEquals(BackupArchiveSpec.REQUIRED_ENTRIES, names)
             val manifestJson = zip.getInputStream(zip.getEntry(BackupArchiveSpec.ENTRY_MANIFEST)).readBytes().toString(Charsets.UTF_8)
             val manifest = BackupZipCodec.parseAndValidateManifest(manifestJson, BuildConfig.APPLICATION_ID)
-            val expectedUserSchema = readSchemaFixture("com.example.diary.data.UserDatabase", 4)
+            val expectedUserSchema = readLatestSchemaFixture("com.example.diary.data.UserDatabase")
             val expectedCustomSchema = readSchemaFixture("com.example.customfoods.data.CustomFoodDatabase", 3)
             assertEquals(expectedUserSchema.first, manifest.databases.getValue(BackupArchiveSpec.ENTRY_USER_DB).schemaVersion)
             assertEquals(expectedUserSchema.second, manifest.databases.getValue(BackupArchiveSpec.ENTRY_USER_DB).identityHash)
@@ -1101,6 +1101,18 @@ class BackupRoundTripTest {
         val schemaFile = File(root, "app/schemas/$dbClassFqn/$version.json")
         assertTrue("Missing schema fixture: ${schemaFile.absolutePath}", schemaFile.isFile)
         val dbObj = JSONObject(schemaFile.readText(Charsets.UTF_8)).getJSONObject("database")
+        return dbObj.getInt("version") to dbObj.getString("identityHash")
+    }
+
+    private fun readLatestSchemaFixture(dbClassFqn: String): Pair<Int, String> {
+        val root = resolveProjectRoot()
+        val schemaDir = File(root, "app/schemas/$dbClassFqn")
+        assertTrue("Missing schema dir: ${schemaDir.absolutePath}", schemaDir.isDirectory)
+        val latestFile = schemaDir.listFiles { file ->
+            file.isFile && file.extension == "json" && file.nameWithoutExtension.toIntOrNull() != null
+        }?.maxByOrNull { it.nameWithoutExtension.toInt() }
+        assertNotNull("No numbered schema JSON found in ${schemaDir.absolutePath}", latestFile)
+        val dbObj = JSONObject(latestFile!!.readText(Charsets.UTF_8)).getJSONObject("database")
         return dbObj.getInt("version") to dbObj.getString("identityHash")
     }
 

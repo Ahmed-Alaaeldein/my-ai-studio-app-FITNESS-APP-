@@ -1,3 +1,8 @@
-- [x] 1. strings.xml fixes and ResourceWhitespaceTest
-- [x] 2. run verification tests
-- [x] 3. CHANGELOG.md update
+- [x] 1. data/domain: SavedMealEntities, SavedMealDao, SavedMealsRepository, SavedMealRules, UserDatabase v5
+- [x] 2. di/backup/strings: AppContainer, AppViewModelProvider, BackupRestoreEngine, strings.xml
+- [x] 3. ui: SavedMealsViewModel, SaveMealDialog, SavedMealsBottomSheet, DiaryViewModel, DiaryScreen
+- [x] 4. SavedMealRulesTest and SavedMealsVmTest
+- [x] 5. SavedMealsDaoTest and UserDbMig4To5Test
+- [x] 6. SavedMealsLayoutTest
+- [x] 7. SavedMealsBackupTest and BackupRoundTripTest
+- [x] 8. run pure-JVM tests, clean-code check, CHANGELOG.md

@@ -1268,4 +1268,37 @@
     <string name="diagnostics_first_comp" translatable="false">First comp: %1$d ms</string>
     <string name="diagnostics_slow_msg_item" translatable="false">%1$s [%2$dms]</string>
     <string name="diagnostics_pipe_separator" translatable="false">" | "</string>
+
+    <!-- Phase 18A: Saved Meals -->
+    <string name="action_save_as_meal">Save as meal&#8230;</string>
+    <string name="save_meal_disabled_empty">No entries to save</string>
+    <string name="action_add_saved_meal">Add saved meal&#8230;</string>
+    <string name="dialog_save_meal_title">Save as meal</string>
+    <string name="label_saved_meal_name">Meal name</string>
+    <string name="error_saved_meal_name_empty">Enter a meal name</string>
+    <string name="error_saved_meal_name_too_long">Name must be 60 characters or fewer</string>
+    <string name="error_saved_meal_name_duplicate">That name is already used</string>
+    <string name="error_saved_meal_too_many_items">A saved meal can have at most 50 items</string>
+    <string name="error_saved_meal_empty_items">No entries to save</string>
+    <string name="msg_saved_meal_saved">Saved %1$s</string>
+    <string name="sheet_saved_meals_title">Add saved meal</string>
+    <string name="saved_meals_empty_state">No saved meals yet. Open a meal\'s menu and choose Save as meal.</string>
+    <plurals name="saved_meal_item_count">
+        <item quantity="one">%1$d item</item>
+        <item quantity="other">%1$d items</item>
+    </plurals>
+    <string name="saved_meal_summary">%1$s · %2$s kcal</string>
+    <string name="saved_meal_summary_unavailable">%1$s · %2$d unavailable</string>
+    <string name="content_desc_saved_meal_menu">Saved meal options</string>
+    <string name="action_rename_saved_meal">Rename</string>
+    <string name="action_delete_saved_meal">Delete</string>
+    <string name="dialog_rename_saved_meal_title">Rename saved meal</string>
+    <string name="dialog_delete_saved_meal_title">Delete saved meal?</string>
+    <string name="dialog_delete_saved_meal_message">Delete %1$s? This cannot be undone.</string>
+    <string name="saved_meal_added_success">Added %1$d items</string>
+    <string name="saved_meal_added_success_single">Added 1 item</string>
+    <string name="saved_meal_added_skipped_all">No items added: %1$d foods no longer exist</string>
+    <string name="saved_meal_added_skipped_all_single">No items added: 1 food no longer exists</string>
+    <string name="saved_meal_added_with_skips">Added %1$d items, %2$d skipped</string>
+    <string name="saved_meal_added_with_skips_single_add">Added 1 item, %1$d skipped</string>
 </resources>

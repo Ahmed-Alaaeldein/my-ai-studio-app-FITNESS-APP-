@@ -1,258 +1,266 @@
-# Phase 16A — Body Weight Log + Trend Chart (Step 0 Corrected Plan)
+# Phase 18A — Saved Meals (Step 0 Plan)
 
 ## Title & Summary
-Revised implementation plan for **Phase 16A: Body Weight Log and Trend Chart**, incorporating user conditions W1 through W14. This feature enables users to log daily body weight in kilograms, view historical logs (with edit, delete, and undo), visualize a 7-day smoothed moving average trend line over 30d/90d/All ranges using Compose Canvas, link updates to the profile calorie target without silent overwrites, and access weight tracking from the Progress tab and Diary shortcuts.
+Implementation plan for **Phase 18A: Saved Meals**, enabling users to save logged meals as named templates (1–60 chars, case-insensitively unique, max 50 items) and insert them into any meal on any day in one tap with Undo.
 
 ---
 
-## Corrected Step 0 Delta (Conditions W1–W14)
+## 1. File List
 
-### W1. Same-Day Upsert via Room `@Transaction`
-Room's `@Upsert` resolves conflicts on the Primary Key (`id`), not on a unique table index (`date`).
-We replace `@Upsert` in `WeightEntryDao` with a transactional lookup-and-replace method:
+### New Files
+1. `app/src/main/java/com/example/savedmeals/data/SavedMealEntities.kt` — Entity definitions for `SavedMealEntity`, `SavedMealItemEntity`, and `SavedMealWithItems`.
+2. `app/src/main/java/com/example/savedmeals/data/SavedMealDao.kt` — Room DAO with transactions, ordering, cascade deletes, and unique checks.
+3. `app/src/main/java/com/example/savedmeals/data/SavedMealsRepository.kt` — Repository interface and DefaultSavedMealsRepository.
+4. `app/src/main/java/com/example/savedmeals/domain/SavedMealRules.kt` — Pure validation rules (1–60 chars name trimming, 50-item cap).
+5. `app/src/main/java/com/example/savedmeals/ui/SavedMealsViewModel.kt` — ViewModel managing saved meals list, batch macro calculations, rename, delete, and save actions.
+6. `app/src/main/java/com/example/savedmeals/ui/SaveMealDialog.kt` — Composable dialog to save a meal with name validation.
+7. `app/src/main/java/com/example/savedmeals/ui/SavedMealsBottomSheet.kt` — Composable bottom sheet displaying saved meals, empty state, and item actions.
+8. `app/src/test/java/com/example/savedmeals/domain/SavedMealRulesTest.kt` — Pure JVM tests for validation rules.
+9. `app/src/test/java/com/example/savedmeals/data/SavedMealsDaoTest.kt` — Robolectric DAO tests for Room operations.
+10. `app/src/test/java/com/example/savedmeals/data/UserDbMig4To5Test.kt` — Migration test (v4 -> v5).
+11. `app/src/test/java/com/example/savedmeals/ui/SavedMealsVmTest.kt` — ViewModel unit tests.
+12. `app/src/test/java/com/example/savedmeals/ui/SavedMealsLayoutTest.kt` — Layout matrix tests at 320dp 2.0x.
+13. `app/src/test/java/com/example/savedmeals/data/SavedMealsBackupTest.kt` — Backup and restore compatibility tests.
+
+### Edited Files
+1. `app/src/main/java/com/example/diary/data/UserDatabase.kt` — Bump to version 5, add entities, AutoMigration(4, 5), and `savedMealDao()`.
+2. `app/src/main/java/com/example/diary/ui/DiaryViewModel.kt` — Add single public method:
+   ```kotlin
+   fun addSavedMealEntries(mealType: MealType, items: List<SavedMealItemEntity>)
+   ```
+3. `app/src/main/java/com/example/diary/ui/DiaryScreen.kt` — Add "Save as meal…" and "Add saved meal…" menu items, and compose dialog/sheet conditionally.
+4. `app/src/main/java/com/example/di/AppContainer.kt` — Add `savedMealsRepository: SavedMealsRepository`.
+5. `app/src/main/java/com/example/di/AppViewModelProvider.kt` — Register `SavedMealsViewModel` initializer.
+6. `app/src/main/java/com/example/backup/data/BackupRestoreEngine.kt` — Update `KNOWN_USER_DB_SCHEMA_HASHES` with v5 hash.
+7. `app/src/main/res/values/strings.xml` — Add user-facing strings for Phase 18A.
+8. `app/src/test/java/com/example/backup/BackupRoundTripTest.kt` — Line 209: dynamically resolve highest schema version fixture.
+
+---
+
+## 2. Migration & Entity Definitions
+
+### Entities
 ```kotlin
-@Dao
-interface WeightEntryDao {
-    @Insert(onConflict = OnConflictStrategy.ABORT)
-    suspend fun insert(entry: WeightEntryEntity): Long
+package com.example.savedmeals.data
 
-    @Update
-    suspend fun update(entry: WeightEntryEntity)
+import androidx.room.ColumnInfo
+import androidx.room.Embedded
+import androidx.room.Entity
+import androidx.room.ForeignKey
+import androidx.room.Index
+import androidx.room.PrimaryKey
+import androidx.room.Relation
 
-    @Query("SELECT * FROM weight_entries WHERE date = :epochDay LIMIT 1")
-    suspend fun getByDateSync(epochDay: Long): WeightEntryEntity?
+@Entity(
+    tableName = "saved_meals",
+    indices = [
+        Index(value = ["name"], unique = true, name = "index_saved_meals_name")
+    ]
+)
+data class SavedMealEntity(
+    @PrimaryKey(autoGenerate = true)
+    @ColumnInfo(name = "id")
+    val id: Long = 0L,
 
-    @Transaction
-    suspend fun upsertByDate(entry: WeightEntryEntity): Long {
-        val existing = getByDateSync(entry.date)
-        return if (existing != null) {
-            val updated = entry.copy(id = existing.id, createdAt = existing.createdAt)
-            update(updated)
-            existing.id
-        } else {
-            insert(entry)
+    @ColumnInfo(name = "name", collate = ColumnInfo.NOCASE)
+    val name: String,
+
+    @ColumnInfo(name = "created_at")
+    val createdAt: Long,
+
+    @ColumnInfo(name = "last_used_at")
+    val lastUsedAt: Long? = null
+)
+
+@Entity(
+    tableName = "saved_meal_items",
+    foreignKeys = [
+        ForeignKey(
+            entity = SavedMealEntity::class,
+            parentColumns = ["id"],
+            childColumns = ["meal_id"],
+            onDelete = ForeignKey.CASCADE
+        )
+    ],
+    indices = [
+        Index(value = ["meal_id"], name = "index_saved_meal_items_meal_id")
+    ]
+)
+data class SavedMealItemEntity(
+    @PrimaryKey(autoGenerate = true)
+    @ColumnInfo(name = "id")
+    val id: Long = 0L,
+
+    @ColumnInfo(name = "meal_id")
+    val mealId: Long,
+
+    @ColumnInfo(name = "position")
+    val position: Int,
+
+    @ColumnInfo(name = "food_id")
+    val foodId: String,
+
+    @ColumnInfo(name = "food_name")
+    val foodName: String,
+
+    @ColumnInfo(name = "serving_amount")
+    val servingAmount: Double,
+
+    @ColumnInfo(name = "serving_label")
+    val servingLabel: String,
+
+    @ColumnInfo(name = "grams")
+    val grams: Double
+)
+
+data class SavedMealWithItems(
+    @Embedded val meal: SavedMealEntity,
+    @Relation(
+        parentColumn = "id",
+        entityColumn = "meal_id"
+    )
+    val items: List<SavedMealItemEntity>
+)
+```
+
+### Database Migration
+In `UserDatabase.kt`:
+```kotlin
+@Database(
+    entities = [
+        DiaryEntryEntity::class,
+        WorkoutSessionEntity::class,
+        WorkoutExerciseEntity::class,
+        WorkoutSetEntity::class,
+        RoutineEntity::class,
+        RoutineExerciseEntity::class,
+        WeightEntryEntity::class,
+        SavedMealEntity::class,
+        SavedMealItemEntity::class
+    ],
+    version = 5,
+    autoMigrations = [
+        AutoMigration(from = 1, to = 2),
+        AutoMigration(from = 2, to = 3),
+        AutoMigration(from = 3, to = 4),
+        AutoMigration(from = 4, to = 5)
+    ],
+    exportSchema = true
+)
+```
+
+---
+
+## 3. Kcal Batching & Sheet Loading State
+
+### Batch Computation
+1. Observe all saved meals with items from `SavedMealsRepository`.
+2. Collect distinct `foodId`s across all items of all saved meals:
+   ```kotlin
+   val allFoodIds = savedMeals.flatMap { it.items }.map { it.foodId }.distinct()
+   ```
+3. Fetch macro data in a single batch call via `foodsRepository.getMacrosForFoodIds(allFoodIds)`.
+4. Compute total kcal for each saved meal using:
+   ```kotlin
+   val mealCalories = meal.items.sumOf { item ->
+       val macros = macroMap[item.foodId]
+       if (macros != null) (macros.energyKcal * item.grams / 100.0) else 0.0
+   }
+   ```
+5. Zero individual per-item queries.
+
+### Sheet Loading State
+- `SavedMealsUiState`:
+  - `isLoading: Boolean = true` while initial meals and macro batches are loading.
+  - `meals: List<SavedMealUiModel> = emptyList()` once ready.
+- Loading indicator displayed when `isLoading == true`.
+- Empty state displayed when `!isLoading && meals.isEmpty()`.
+- Populated `LazyColumn` with `items(meals, key = { it.id })` when items exist.
+
+---
+
+## 4. Reusing 15B Copy/Undo Without Constructor Change
+
+`DiaryViewModel` retains its exact constructor. We add a single additive public method:
+```kotlin
+fun addSavedMealEntries(mealType: MealType, items: List<SavedMealItemEntity>) {
+    viewModelScope.launch {
+        val mappedEntries = items.map { item ->
+            DiaryEntryEntity(
+                id = 0,
+                date = _selectedEpochDay.value,
+                meal = mealType.name,
+                foodId = item.foodId,
+                foodName = item.foodName,
+                grams = item.grams,
+                servingLabel = item.servingLabel,
+                servingAmount = item.servingAmount,
+                loggedAt = 0L
+            )
         }
+        executeCopy(
+            sourceEntries = mappedEntries,
+            destEpochDay = _selectedEpochDay.value,
+            overrideMeal = mealType.name
+        )
     }
 }
 ```
-- **Test**: `upsert replaces entry on same date` asserts that after logging twice on the same date:
-  1. Exactly ONE row exists for that date (`SELECT COUNT(*) == 1`).
-  2. The row has the new weight value.
-  3. The row retains the original `id` and `created_at`.
+`executeCopy` handles resolving foods, skipping deleted custom foods, timestamp generation via injected `Clock`, transaction insertion via `diaryRepository.copyEntries`, setting `_activeUndoSession`, and sending `DiaryUiEvent.ShowCopyResult`. When Undo is clicked, existing `undoCopy()` deletes the created IDs.
 
 ---
 
-### W2. Smoothing Edge (Pre-Filter Moving Average)
-- **Calculation Order**: 7-day moving average is computed over ALL available entries (or from `rangeStart - 6`), and then the output points are clipped to the selected visible range (30d, 90d, All).
-- **Window Definition**: The window for an entry on day $D$ is $[D - 6, D]$ (the entry's day and the 6 calendar days before it; 7 calendar days inclusive).
-- **KDoc**:
-  ```kotlin
-  /**
-   * Calculates a 7-calendar-day smoothed moving average for each weight point.
-   *
-   * Window definition:
-   * For an entry on day D, the smoothing window covers [D - 6, D] (the entry's day
-   * and the 6 calendar days before it, 7 calendar days inclusive).
-   *
-   * Smoothing is computed over all available historical entries prior to clipping
-   * to the display range, ensuring that the first visible point of a 30-day or 90-day
-   * window has an identical smoothed value as in the "All" range.
-   */
-  ```
-- **Test**: `first visible point smoothed matches across ranges` asserts that when entries exist prior to the 30-day cutoff, the first visible point's `smoothedWeightKg` is identical across 30d, 90d, and All.
+## 5. Test List & Script-Counted Name Lengths
+
+- **SavedMealRulesTest** (pure JVM, 18 chars)
+  - `trimLeadingAndTrailingWhitespaceFromName` (40 chars)
+  - `rejectBlankOrEmptyMealName` (26 chars)
+  - `rejectNameExceedingSixtyCharacters` (34 chars)
+  - `acceptNameBetweenOneAndSixtyCharacters` (38 chars)
+  - `caseInsensitiveDuplicateNameComparison` (38 chars)
+  - `rejectSavingWhenItemsExceedFifty` (32 chars)
+  - `acceptSavingWhenItemsUpToFifty` (30 chars)
+  - `preserveItemOrderPositionsSequentially` (38 chars)
+
+- **SavedMealsDaoTest** (Robolectric, 17 chars)
+  - `insertMealWithItemsAndQueryFlow` (31 chars)
+  - `cascadeDeleteRemovesItemsWhenMealDeleted` (40 chars)
+  - `caseInsensitiveUniqueConstraintFailsOnDuplicate` (47 chars)
+  - `orderingPlacesRecentlyUsedFirstThenByName` (41 chars)
+  - `renameUpdatesMealNameSuccessfully` (33 chars)
+  - `renameConflictWithExistingNameFails` (35 chars)
+
+- **UserDbMig4To5Test** (Robolectric, 17 chars)
+  - `v4DataSurvivesAndNewTablesExistAndEmpty` (39 chars)
+
+- **SavedMealsVmTest** (Robolectric, 16 chars)
+  - `saveMealValidatesAndInsertsThroughRepo` (38 chars)
+  - `saveMealFailsWhenItemCountExceedsFifty` (38 chars)
+  - `renameMealUpdatesNameSuccessfully` (33 chars)
+  - `deleteMealRemovesMealAndCascadesItems` (37 chars)
+  - `addSavedMealInsertsEntriesInTransaction` (39 chars)
+  - `addSavedMealSkipsMissingFoodsAndReportsCount` (44 chars)
+  - `undoAddSavedMealDeletesCreatedIds` (33 chars)
+  - `cancellationDuringAddDoesNotProduceErrorState` (45 chars)
+
+- **SavedMealsLayoutTest** (Robolectric/Compose, 20 chars)
+  - `mealOverflowMenuContainsTwoNewActions` (37 chars)
+  - `saveAsMealDisabledWhenMealHasNoEntries` (38 chars)
+  - `saveAsMealEnabledWhenMealHasEntries` (35 chars)
+  - `savedMealsSheetDisplaysItemsAt320dpFont2x` (41 chars)
+  - `savedMealsSheetShowsEmptyStateWhenNoMeals` (41 chars)
+  - `renameDialogValidatesInputAt320dpFont2x` (39 chars)
+  - `deleteConfirmationDialogAt320dpFont2x` (37 chars)
+
+- **SavedMealsBackupTest** (Robolectric, 20 chars)
+  - `realV4DatabaseRestoresAndMigratesToV5` (37 chars)
+  - `v5BackupIncludesBothNewTablesInManifest` (39 chars)
+
+**Longest Path Computation:**
+- 34 (temp prefix) + 12 (`robolectric-`) + 20 (longest class name) + 1 (`_`) + 47 (longest method name) + 1 (`_`) + 20 (timestamp) + 1 (`/`) + 22 (subpath) = **158 characters** (well below the 230 character limit).
 
 ---
 
-### W3. Migration Safety (Schema 3 → 4)
-- **`@Database` Annotation Diff**:
-  ```diff
-  --- a/app/src/main/java/com/example/diary/data/UserDatabase.kt
-  +++ b/app/src/main/java/com/example/diary/data/UserDatabase.kt
-  @@ -24,8 +24,10 @@
-           WorkoutSetEntity::class,
-           RoutineEntity::class,
-  -        RoutineExerciseEntity::class
-  +        RoutineExerciseEntity::class,
-  +        WeightEntryEntity::class
-       ],
-  -    version = 3,
-  +    version = 4,
-       autoMigrations = [
-           AutoMigration(from = 1, to = 2),
-  -        AutoMigration(from = 2, to = 3)
-  +        AutoMigration(from = 2, to = 3),
-  +        AutoMigration(from = 3, to = 4)
-       ],
-       exportSchema = true
-   )
-  ```
-- **Schema File Confirmation**:
-  - `app/schemas/com.example.diary.data.UserDatabase/3.json` exists (462 lines, identityHash `"674f8962d1e214dac769fc40ad347fa7"`).
-  - `4.json` will be generated by Room KSP on compilation.
-- **`fallbackToDestructiveMigration` Audit**:
-  - Grepped entire codebase for `fallbackToDestructiveMigration`.
-  - Found only in bundled static asset databases (`ExerciseDatabase.kt` and `FoodDatabase.kt`).
-  - Neither `UserDatabase` nor `CustomFoodDatabase` uses `fallbackToDestructiveMigration`.
-- **Migration Test**:
-  - `WeightMigrationTest` uses Room's `MigrationTestHelper` to create a real v3 database with real rows in `diary_entries`, `workout_sessions`, `workout_exercises`, `workout_sets`, `routines`, and `routine_exercises`.
-  - Migrates v3 → v4 and verifies:
-    1. All existing rows survive unchanged.
-    2. `weight_entries` table is created and empty (`COUNT(*) == 0`).
-
----
-
-### W4. Profile Link & Calorie Target Recalculation
-- **a) Audit of `ProfileEnergyViewModel.save`**:
-  - When user taps "Use %s kcal as my goal", `onSaveTargetClicked()` calls `persistProfileAndTarget(target)` which writes:
-    1. `appSettings.updateProfileSettings(settings)` (saves profile fields to SharedPreferences).
-    2. `appSettings.setProfileSaved(true)`
-    3. `appSettings.setFirstRunDone(true)`
-    4. `appSettings.setCalorieTargetKcal(target.roundToInt().toDouble())` (persists custom target).
-    5. `appSettings.setEnergyMigrationPromptDone(true)`
-  - **Custom Target Detection**: `appSettings.calorieTargetKcal.value != null`. If non-null, the user has explicitly chosen a target. If null, the app uses default or dynamically derived targets.
-- **b) Profile-Derived Target Rule in Weight Log**:
-  - When the user confirms updating profile weight from the weight log:
-    - Update `profileSettings.weightKg` via `appSettings.updateProfileSettings(...)`.
-    - If `profileSaved` was false, set `appSettings.setProfileSaved(true)`.
-    - **CRITICAL**: Do NOT call `setCalorieTargetKcal`! This prevents freezing profile-derived targets as custom overrides.
-    - If `appSettings.calorieTargetKcal.value != null` (custom target active), `calorieTargetKcal` remains untouched.
-- **c) Dialog Copy**:
-  - If custom target is active:
-    `"Update your profile weight to %s?"` (no kcal sentence).
-  - If no custom target and profile complete:
-    `"Update your profile weight to %1$s? Your daily calorie target would change from %2$d to %3$d kcal."`
-    (or if profile weight unset: `"Save %1$s to your profile? Your daily calorie target would be %2$d kcal."`).
-- **d) Incomplete Profile Handling**:
-  - If `calculateDailyTarget(profile)` returns null (e.g. missing age, sex, or height):
-    Dialog shows only the weight sentence: `"Update your profile weight to %s?"` (or `"Save %s to your profile?"`). No kcal line and zero crashes.
-- **e) 0.5 kg Comparison & Re-prompt**:
-  - Checked in kg: `abs(newWeightKg - (profileWeightKg ?: 0.0)) >= 0.5`.
-  - "Do not re-prompt" state is in-memory and scoped per save action. No new preference keys.
-
----
-
-### W5. Input Validation
-- **Unified Range Validation**: Input string is parsed via `parseFlexibleDouble`. If active unit is LB, convert to kg (`UnitConverters.lbToKg(lb)`). Validate `weightKg in 20.0..500.0` (`EnergyValidationConstants.WEIGHT_KG_MIN..WEIGHT_KG_MAX`).
-- **Format Rejection**: Reject `NaN`, empty string, and inputs with $> 2$ decimal places.
-- **Note**: Trim whitespace, truncate at 120 characters (`note.take(120)`).
-- **Date Validation**: Injected `Clock`. Reject dates $> \text{LocalDate.now(clock).toEpochDay()}$. Default date is `LocalDate.now(clock).toEpochDay()`.
-- **Date Picker**: Uses Phase 13A UTC-midnight conversion rule (`Instant.ofEpochMilli(millis).atZone(ZoneOffset.UTC).toLocalDate().toEpochDay()`).
-
----
-
-### W6. Edit, Delete & Undo
-- **Edit**: Weight and note only. Changing date is not permitted in-place; UI copy / comment notes that changing date requires deleting and adding.
-- **Delete**: NO confirmation dialog. Directly removes entry from DB and shows Snackbar with "Undo" action.
-- **Undo Conflict Handling**: When user taps "Undo", check if an entry on that date already exists (e.g. user re-logged that date). If so, keep the newer entry and drop the undo action silently.
-
----
-
-### W7. 7-Day Change on Progress Card
-- **Pure Function**:
-  ```kotlin
-  fun compute7DayChange(
-      latestEntry: WeightPoint?,
-      allEntries: List<WeightPoint>
-  ): Double? {
-      if (latestEntry == null) return null
-      val targetEpochDay = latestEntry.epochDay - 7
-      val candidates = allEntries.filter {
-          it.epochDay != latestEntry.epochDay &&
-          it.epochDay in (targetEpochDay - 3)..(targetEpochDay + 3)
-      }
-      if (candidates.isEmpty()) return null
-      val closest = candidates.minByOrNull { kotlin.math.abs(it.epochDay - targetEpochDay) } ?: return null
-      return latestEntry.weightKg - closest.weightKg
-  }
-  ```
-- **Display**: Neutral text color (`MaterialTheme.colorScheme.onSurface` / `onSurfaceVariant`). Zero green/red good/bad semantic coloring.
-- **Tests**: Exact 7-day match, nearest within $\pm 3$ days, out-of-range ($> 3$ days difference returns null), latest entry excluded.
-
----
-
-### W8. Chart Drawing & Scaling
-- **a) Pure Function `computeChartScale(points: List<SmoothedWeightPoint>): ChartScale`**:
-  - Calculates `minY`, `maxY`, `paddedMinY`, `paddedMaxY`, and `ticks: List<Double>`.
-  - Minimum visible span: **2.0 kg**. If `maxY - minY < 2.0`, expand symmetrically around midpoint.
-  - Symmetrical 10% vertical padding so points never touch top/bottom edges.
-  - Zero division by zero: if all points equal or single day, span defaults to 2.0 kg.
-  - Pure tests: all values equal, single day, span under minimum (< 2.0 kg), normal range.
-- **b) Trend Line**: STRAIGHT segments (`Path.lineTo`), NO Bézier or Catmull splines to prevent overshoot or artificial dips.
-- **c) Coordinate Caching**: Compute path and point coordinates inside `remember(points, canvasSize)` or `Modifier.drawWithCache`.
-- **d) X-Axis Labels**: Density check renders 2 to 4 labels spaced appropriately, readable at 2.0x font scale.
-- **e) Weekly Rate Text**:
-  - Appears ONLY when total span $\ge 14$ days:
-    `ratePerWeek = (lastSmoothed - firstSmoothed) / (spanDays / 7.0)`.
-
----
-
-### W9. Isolation & Existing Tests Audit
-- **a) ViewModel & UiState Isolation**:
-  - Zero changes to constructors or UiState of `ProgressViewModel` and `DiaryViewModel`.
-  - Weight card state is observed via a dedicated lightweight state holder (`ProgressWeightCardViewModel` or Flow collected inside `ProgressBodyWeightCard`).
-- **b) Landscape Layout**:
-  - `ProgressHeader` stays first in the right (non-3D) column.
-  - `ProgressBodyWeightCard` sits directly below `ProgressHeader` in the non-3D column.
-  - The left 3D column, its Filament viewport height, and lifecycle remain completely untouched.
-- **c) Existing Test Audit**:
-  - `UserDatabase` version 3: Grepped `app/src/test`. Zero tests assert `version == 3`.
-  - Table count / list in backup fixtures: `BackupRoundTripTest` queries `liveUser.tableRowCounts` dynamically; `BackupZipCodecAndValidationTest` tests manifest structure without asserting hardcoded live table counts.
-  - `QuickAddAction` enumeration: `QuickAddAndBottomNavTest` tests specific actions explicitly; zero tests loop over `entries`.
-  - Profile prompt card: Zero tests assert on `profile_prompt_card`.
-  - **Conclusion: Strictly 0 existing test files need editing.**
-
----
-
-### W10. UI Additions & Layout Tests
-- **Diary Profile Prompt Card**: Buttons stack or wrap via `FlowRow` at 320 dp and 2.0x font scale.
-- **Quick Add**: `LOG_WEIGHT` uses existing `R.drawable.ic_tab_progress`.
-- **Layout Tests**:
-  - `ProgressWeightCardLayoutTest`: Empty and populated states at 320 dp, 2.0x font scale, light & dark themes.
-  - `DiaryPromptCardLayoutTest`: Two buttons at 320 dp, 2.0x font scale.
-  - `QuickAddSheetLayoutTest`: Verifies sheet layout with new `LOG_WEIGHT` row.
-
----
-
-### W11. Strings and RTL Compliance
-- All UI text in `res/values/strings.xml` with placeholders (`%1$s`, `%2$d`).
-- No string concatenation for sentences with values.
-- Formatted weights respect `Locale.getDefault()`.
-- Use `start`/`end` instead of `left`/`right`.
-- Pure guard test: `WeightStringsGuardTest` verifies zero hardcoded literals in `Text(...)` composables across the `com.example.weight` package.
-
----
-
-### W12. Backup & Restore Compatibility
-- **a) Real v3 Database Restore Test**:
-  - Uses `MigrationTestHelper.createDatabase(..., 3)` to construct a real v3 SQLite database containing sample diary, workout, and routine entries.
-  - Packs into a valid v3 `.fitbak` archive.
-  - Runs through `validateBackup` and `stageValidatedRestore`.
-  - Opens with Room v4 and verifies all data survived and `weight_entries` table was created empty.
-- **b) Restore Validator Room Identity Hash**:
-  - In `BackupRestoreEngine.validateDatabaseAgainstLiveAndManifest`:
-    - For `backupSqlite.version < liveSqlite.version`:
-      Verify `backupSqlite.identityHash == manifestDb.identityHash`.
-      For known version 3, verify `backupSqlite.identityHash == "674f8962d1e214dac769fc40ad347fa7"`.
-      Unknown hashes for version 3 are rejected with `CORRUPT_OR_TAMPERED`.
-- **c) v4 Backup Manifest**:
-  - When creating a v4 backup, `weight_entries` is automatically included in `databases["user_data.db"].tableRowCounts`.
-  - The standard 5-entry zip layout is preserved.
-
----
-
-### W13. Test Names & Windows Path Limit
-- **Name Limits**: Test method names $\le 50$ chars, test class names $\le 30$ chars.
-- **Guard Test**: `WeightTestMethodLengthGuardTest` enforces these limits across `com.example.weight.*Test`.
-- **Path Arithmetic**:
-  - Temp prefix: `C:\Users\ahmed\AppData\Local\Temp\` (34 chars).
-  - Longest computed path: $34\text{ (prefix)} + 12\text{ (robolectric-)} + 21\text{ (class)} + 1\text{ (_)} + 50\text{ (method)} + 19\text{ (suffix)} + 1\text{ (\\)} + 65\text{ (subpath)} = 203\text{ chars} \le 230$.
-
----
-
-### W14. Test Suite Execution & Baseline
-- Baseline test run launched on full suite.
-- Execution report at completion will state:
-  1. Baseline test count.
-  2. Number of new tests added.
-  3. Total final test count.
-  4. Individual test classes executed.
+## 6. Review of Decided Behaviour
+- **Analysis**: None of the decided behaviours are flawed; they fit the existing 15B copy architecture and database conventions cleanly.
+- **Note on Sorting**: For sorting by `last_used_at DESC then name`, SQLite queries should use `ORDER BY (last_used_at IS NULL), last_used_at DESC, name COLLATE NOCASE ASC` so un-used meals appear gracefully after used meals rather than sorted at the top.

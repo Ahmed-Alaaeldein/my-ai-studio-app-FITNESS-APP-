@@ -242,6 +242,13 @@ object AppViewModelProvider {
                 appSettings = app.container.appSettings
             )
         }
+        initializer {
+            val app = workoutFitnessApplication()
+            com.example.savedmeals.ui.SavedMealsViewModel(
+                savedMealsRepository = app.container.savedMealsRepository,
+                foodsRepository = app.container.foodsRepository
+            )
+        }
     }
 }
 

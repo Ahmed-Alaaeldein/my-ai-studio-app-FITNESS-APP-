@@ -1,6 +1,6 @@
 {
-  "summary":  "Revised Step 0 plan for Phase 16A (Body Weight Log + Trend Chart) incorporating conditions W1 through W14, including transactional upsert by date, pre-clip 7-day moving average smoothing, Room v3 to v4 AutoMigration without destructive migration, strict profile and calorie target preservation, pure chart scale function with straight segments, isolated Progress and Diary viewmodels, existing test audit (0 files edited), strings guard, real v3 backup restore validation against known identity hash, and Windows path limits (classes <=30, methods <=50, path <=230).",
-  "updatedAt":  "2026-11-28T14:39:38.541536860Z",
-  "requestFeedback":  true,
-  "userFacing":  true
+  "summary": "Step 0 Implementation Plan for Phase 18A (Saved Meals). Covers UserDatabase v4 -> v5 migration with AutoMigration, SavedMealEntity and SavedMealItemEntity definitions, SavedMealDao, SavedMealsRepository, batch calorie resolution via DayNutrientAggregator, single additive method on DiaryViewModel reusing the 15B copy/undo mechanism with zero constructor change, UI entry points in meal overflow menu, and 6 test classes with names adhering to limits.",
+  "updatedAt": "2026-12-01T12:43:07.360059681Z",
+  "requestFeedback": true,
+  "userFacing": true
 }

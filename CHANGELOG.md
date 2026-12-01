@@ -1,6 +1,14 @@
 # Changelog
 Newest phase first. Seeded from phase reviews; earlier phases (before 12H) are not listed.
 
+## Phase 18A — Saved meals
+Added
+- Save any logged meal as a named saved meal from the meal menu
+- Add a saved meal to any meal on any day in one tap, with Undo
+- Rename and delete saved meals; each shows its item count and calories
+Technical
+- UserDatabase schema 4 to 5 (saved_meals, saved_meal_items); backup and restore cover v4 and v5
+
 ## Phase 17A — Text cleanup
 Changed
 - All remaining on-screen texts moved into translatable resources (no visible change)

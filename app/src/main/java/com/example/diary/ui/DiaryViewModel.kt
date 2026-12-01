@@ -13,6 +13,7 @@ import com.example.diary.domain.CopyMealRequest
 import com.example.diary.domain.CopyUndoSession
 import com.example.foods.data.FoodsRepository
 import com.example.foods.domain.ServingCalculator
+import com.example.savedmeals.data.SavedMealItemEntity
 import com.example.settings.data.AppSettings
 import com.example.settings.data.ProfileSettings
 import com.example.settings.domain.calculateDailyTarget
@@ -76,12 +77,18 @@ data class DiaryUiState(
     val migrationPromptTarget: Double? = null
 )
 
+enum class CopySource {
+    COPY,
+    SAVED_MEAL
+}
+
 sealed interface DiaryUiEvent {
     data class ShowMessage(@StringRes val messageResId: Int) : DiaryUiEvent
     data class ShowCopyResult(
         val copiedCount: Int,
         val skippedCount: Int,
-        val canUndo: Boolean
+        val canUndo: Boolean,
+        val source: CopySource = CopySource.COPY
     ) : DiaryUiEvent
 }
 
@@ -355,10 +362,37 @@ class DiaryViewModel(
         }
     }
 
+    fun addSavedMealEntries(mealType: MealType, items: List<SavedMealItemEntity>) {
+        if (items.isEmpty()) return
+        viewModelScope.launch {
+            val destEpochDay = _selectedEpochDay.value
+            val mappedEntries = items.map { item ->
+                DiaryEntryEntity(
+                    id = 0L,
+                    date = destEpochDay,
+                    meal = mealType.name,
+                    foodId = item.foodId,
+                    foodName = item.foodName,
+                    grams = item.grams,
+                    servingLabel = item.servingLabel,
+                    servingAmount = item.servingAmount,
+                    loggedAt = 0L
+                )
+            }
+            executeCopy(
+                sourceEntries = mappedEntries,
+                destEpochDay = destEpochDay,
+                overrideMeal = mealType.name,
+                source = CopySource.SAVED_MEAL
+            )
+        }
+    }
+
     private suspend fun executeCopy(
         sourceEntries: List<DiaryEntryEntity>,
         destEpochDay: Long,
-        overrideMeal: String?
+        overrideMeal: String?,
+        source: CopySource = CopySource.COPY
     ) {
         val foodIds = sourceEntries.map { it.foodId }.distinct()
         val existingFoods = foodsRepository.getFoodsByIds(foodIds)
@@ -394,7 +428,8 @@ class DiaryViewModel(
                 DiaryUiEvent.ShowCopyResult(
                     copiedCount = 0,
                     skippedCount = skippedCount,
-                    canUndo = false
+                    canUndo = false,
+                    source = source
                 )
             )
             return
@@ -416,7 +451,8 @@ class DiaryViewModel(
             DiaryUiEvent.ShowCopyResult(
                 copiedCount = copiedCount,
                 skippedCount = skippedCount,
-                canUndo = createdIds.isNotEmpty()
+                canUndo = createdIds.isNotEmpty(),
+                source = source
             )
         )
     }

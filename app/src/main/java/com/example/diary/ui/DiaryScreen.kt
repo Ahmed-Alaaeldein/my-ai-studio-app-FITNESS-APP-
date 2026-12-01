@@ -92,7 +92,11 @@ import com.example.ui.theme.Spacing24
 import com.example.ui.theme.Spacing32
 import com.example.ui.theme.Spacing4
 import com.example.ui.theme.Spacing8
+import androidx.compose.runtime.rememberCoroutineScope
+import com.example.savedmeals.ui.SaveMealDialog
+import com.example.savedmeals.ui.SavedMealsBottomSheet
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.launch
 import java.time.LocalDate
 import java.util.Locale
 
@@ -117,7 +121,10 @@ fun DiaryScreen(
     var expandedMealMenu by remember { mutableStateOf<MealType?>(null) }
     var copyMealTarget by remember { mutableStateOf<MealType?>(null) }
     var showCopyDayDialog by remember { mutableStateOf(false) }
+    var saveMealTarget by remember { mutableStateOf<MealType?>(null) }
+    var addSavedMealTarget by remember { mutableStateOf<MealType?>(null) }
 
+    val coroutineScope = rememberCoroutineScope()
     val fallbackSnackbarHostState = remember { SnackbarHostState() }
     val activeSnackbarHostState = snackbarHostState ?: fallbackSnackbarHostState
 
@@ -128,32 +135,57 @@ fun DiaryScreen(
                     Toast.makeText(context, context.getString(event.messageResId), Toast.LENGTH_SHORT).show()
                 }
                 is DiaryUiEvent.ShowCopyResult -> {
-                    val message = when {
-                        event.copiedCount == 0 && event.skippedCount > 0 -> {
-                            if (event.skippedCount == 1) {
-                                context.getString(R.string.copy_snackbar_skipped_all_single)
-                            } else {
-                                context.getString(R.string.copy_snackbar_skipped_all, event.skippedCount)
+                    val message = if (event.source == CopySource.SAVED_MEAL) {
+                        when {
+                            event.copiedCount == 0 && event.skippedCount > 0 -> {
+                                if (event.skippedCount == 1) {
+                                    context.getString(R.string.saved_meal_added_skipped_all_single)
+                                } else {
+                                    context.getString(R.string.saved_meal_added_skipped_all, event.skippedCount)
+                                }
+                            }
+                            event.copiedCount > 0 && event.skippedCount == 0 -> {
+                                if (event.copiedCount == 1) {
+                                    context.getString(R.string.saved_meal_added_success_single)
+                                } else {
+                                    context.getString(R.string.saved_meal_added_success, event.copiedCount)
+                                }
+                            }
+                            event.copiedCount == 1 -> {
+                                context.getString(R.string.saved_meal_added_with_skips_single_add, event.skippedCount)
+                            }
+                            else -> {
+                                context.getString(R.string.saved_meal_added_with_skips, event.copiedCount, event.skippedCount)
                             }
                         }
-                        event.copiedCount > 0 && event.skippedCount == 0 -> {
-                            if (event.copiedCount == 1) {
-                                context.getString(R.string.copy_snackbar_success_single)
-                            } else {
-                                context.getString(R.string.copy_snackbar_success, event.copiedCount)
+                    } else {
+                        when {
+                            event.copiedCount == 0 && event.skippedCount > 0 -> {
+                                if (event.skippedCount == 1) {
+                                    context.getString(R.string.copy_snackbar_skipped_all_single)
+                                } else {
+                                    context.getString(R.string.copy_snackbar_skipped_all, event.skippedCount)
+                                }
                             }
-                        }
-                        event.copiedCount == 1 && event.skippedCount == 1 -> {
-                            context.getString(R.string.copy_snackbar_with_skips_single_both)
-                        }
-                        event.copiedCount == 1 -> {
-                            context.getString(R.string.copy_snackbar_with_skips_single_copy, event.skippedCount)
-                        }
-                        event.skippedCount == 1 -> {
-                            context.getString(R.string.copy_snackbar_with_skips_single_skip, event.copiedCount)
-                        }
-                        else -> {
-                            context.getString(R.string.copy_snackbar_with_skips, event.copiedCount, event.skippedCount)
+                            event.copiedCount > 0 && event.skippedCount == 0 -> {
+                                if (event.copiedCount == 1) {
+                                    context.getString(R.string.copy_snackbar_success_single)
+                                } else {
+                                    context.getString(R.string.copy_snackbar_success, event.copiedCount)
+                                }
+                            }
+                            event.copiedCount == 1 && event.skippedCount == 1 -> {
+                                context.getString(R.string.copy_snackbar_with_skips_single_both)
+                            }
+                            event.copiedCount == 1 -> {
+                                context.getString(R.string.copy_snackbar_with_skips_single_copy, event.skippedCount)
+                            }
+                            event.skippedCount == 1 -> {
+                                context.getString(R.string.copy_snackbar_with_skips_single_skip, event.copiedCount)
+                            }
+                            else -> {
+                                context.getString(R.string.copy_snackbar_with_skips, event.copiedCount, event.skippedCount)
+                            }
                         }
                     }
                     val actionLabel = if (event.canUndo) context.getString(R.string.action_undo) else null
@@ -225,6 +257,33 @@ fun DiaryScreen(
                     )
                 )
                 showCopyDayDialog = false
+            }
+        )
+    }
+
+    saveMealTarget?.let { sourceMeal ->
+        val entries = uiState.meals.firstOrNull { it.mealType == sourceMeal }?.entries.orEmpty()
+        SaveMealDialog(
+            entries = entries,
+            onDismiss = { saveMealTarget = null },
+            onSaved = { savedName ->
+                saveMealTarget = null
+                coroutineScope.launch {
+                    activeSnackbarHostState.currentSnackbarData?.dismiss()
+                    activeSnackbarHostState.showSnackbar(
+                        message = context.getString(R.string.msg_saved_meal_saved, savedName)
+                    )
+                }
+            }
+        )
+    }
+
+    addSavedMealTarget?.let { destMeal ->
+        SavedMealsBottomSheet(
+            onDismiss = { addSavedMealTarget = null },
+            onSelectMeal = { items ->
+                viewModel.addSavedMealEntries(destMeal, items)
+                addSavedMealTarget = null
             }
         )
     }
@@ -783,6 +842,36 @@ fun DiaryScreen(
                                             copyMealTarget = mealSection.mealType
                                         },
                                         modifier = Modifier.testTag("menu_item_copy_meal_$mealTagSuffix")
+                                    )
+                                    DropdownMenuItem(
+                                        text = {
+                                            Column {
+                                                Text(text = stringResource(R.string.action_save_as_meal))
+                                                if (!mealHasEntries) {
+                                                    Text(
+                                                        text = stringResource(R.string.save_meal_disabled_empty),
+                                                        style = MaterialTheme.typography.bodySmall,
+                                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                                    )
+                                                }
+                                            }
+                                        },
+                                        enabled = mealHasEntries,
+                                        onClick = {
+                                            expandedMealMenu = null
+                                            saveMealTarget = mealSection.mealType
+                                        },
+                                        modifier = Modifier.testTag("menu_item_save_meal_$mealTagSuffix")
+                                    )
+                                    DropdownMenuItem(
+                                        text = {
+                                            Text(text = stringResource(R.string.action_add_saved_meal))
+                                        },
+                                        onClick = {
+                                            expandedMealMenu = null
+                                            addSavedMealTarget = mealSection.mealType
+                                        },
+                                        modifier = Modifier.testTag("menu_item_add_saved_meal_$mealTagSuffix")
                                     )
                                 }
                             }
