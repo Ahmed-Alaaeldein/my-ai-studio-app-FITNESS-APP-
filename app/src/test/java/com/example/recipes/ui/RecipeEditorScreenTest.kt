@@ -302,6 +302,45 @@ class RecipeEditorScreenTest {
         composeRule.waitForIdle()
         composeRule.onNodeWithText("Big Font Recipe").assertIsDisplayed()
     }
+
+    @Test
+    fun bundledNoticeShownInEditorScreen() {
+        val recipeRepo = FakeRecipeRepo().apply {
+            loadedRecipe = LoadedRecipe(
+                foodId = "custom_bundled_porridge",
+                name = "Porridge",
+                servings = 2,
+                cookedWeightG = null,
+                ingredients = listOf(RecipeIngredientDraft("usda_oats", "Rolled Oats", 100.0)),
+                unavailableIngredientIds = emptySet(),
+                createdAt = 1L,
+                updatedAt = 2L,
+                source = "BUNDLED",
+                isEstimate = true
+            )
+        }
+        val vm = RecipeEditorViewModel(
+            SavedStateHandle(mapOf("foodId" to "custom_bundled_porridge")),
+            recipeRepo,
+            FakeFoodsRepo()
+        )
+
+        composeRule.setContent {
+            WorkoutFitnessTheme {
+                Box(modifier = Modifier.width(360.dp).height(760.dp)) {
+                    RecipeEditorScreen(
+                        viewModel = vm,
+                        onNavigateBack = {},
+                        onSaved = { _, _ -> }
+                    )
+                }
+            }
+        }
+        composeRule.waitForIdle()
+
+        composeRule.onNodeWithTag("recipe_editor_bundled_notice").assertIsDisplayed()
+        composeRule.onNodeWithTag("recipe_edit_history_notice").assertIsDisplayed()
+    }
 }
 
 private typealias StringListAlias = List<String>

@@ -106,7 +106,8 @@ data class RecipeEditorUiState(
     val isPickerOpen: Boolean = false,
     val pickerQuery: String = "",
     val pickerResults: List<RecipePickerResultUi> = emptyList(),
-    val pendingFocusFoodId: String? = null
+    val pendingFocusFoodId: String? = null,
+    val showBundledNotice: Boolean = false
 ) {
     val isSaveButtonEnabled: Boolean
         get() = !isSaving && !isLoading && !isNotFound && blockingError == null
@@ -138,7 +139,8 @@ private data class RecipeFormState(
     val showDiscardDialog: Boolean = false,
     val showEditConfirmDialog: Boolean = false,
     val isPickerOpen: Boolean = false,
-    val pendingFocusFoodId: String? = null
+    val pendingFocusFoodId: String? = null,
+    val showBundledNotice: Boolean = false
 )
 
 fun mapSaveRecipeErrorToMessage(
@@ -298,7 +300,8 @@ class RecipeEditorViewModel(
                         servingsText = servingsStr,
                         cookedWeightText = cookedStr,
                         ingredients = uiIngredients,
-                        initialSnapshot = snapshot
+                        initialSnapshot = snapshot,
+                        showBundledNotice = loaded.source == "BUNDLED"
                     )
                 }
             } catch (e: CancellationException) {
@@ -728,7 +731,8 @@ class RecipeEditorViewModel(
             isPickerOpen = form.isPickerOpen,
             pickerQuery = pickerQuery,
             pickerResults = pickerResults,
-            pendingFocusFoodId = form.pendingFocusFoodId
+            pendingFocusFoodId = form.pendingFocusFoodId,
+            showBundledNotice = form.showBundledNotice
         )
     }
 

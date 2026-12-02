@@ -1359,4 +1359,9 @@
     <string name="recipe_error_macros_exceed_100g">Per-100 g protein, carbs, and fat exceed 100 g. Check cooked weight or ingredients.</string>
     <string name="recipe_error_rejected_custom_rules">Recipe nutrients or details do not meet custom food limits</string>
     <string name="recipe_error_save_failed">Could not save recipe. No changes were kept.</string>
+
+    <!-- Phase 18C Part 2: Bundled Recipe Estimate Labels -->
+    <string name="recipe_label_estimate">Estimate</string>
+    <string name="recipe_detail_estimate_note">Estimated values from typical ingredients and amounts. Edit the recipe to match yours.</string>
+    <string name="recipe_editor_bundled_notice">This dish came with the app and its values are estimates. Saving your changes makes it your own recipe.</string>
 </resources>

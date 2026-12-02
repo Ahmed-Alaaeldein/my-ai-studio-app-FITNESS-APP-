@@ -525,4 +525,65 @@ class RecipeEditorViewModelTest {
         assertTrue(state.isNotFound)
         assertFalse(state.isSaveButtonEnabled)
     }
+
+    @Test
+    fun bundledRecipeSetsNoticeFlag() = runTest(testDispatcher) {
+        val foodsRepo = FakeFoodsRepo().also(::seedOatsAndMilk)
+        val recipeRepo = FakeRecipeRepo().apply {
+            loadedById["custom_bundled_porridge"] = LoadedRecipe(
+                foodId = "custom_bundled_porridge",
+                name = "Porridge",
+                servings = 2,
+                cookedWeightG = null,
+                ingredients = listOf(RecipeIngredientDraft("usda_oats", "Rolled Oats", 100.0)),
+                unavailableIngredientIds = emptySet(),
+                createdAt = 1000L,
+                updatedAt = 2000L,
+                source = "BUNDLED",
+                isEstimate = true
+            )
+        }
+        val (vm, _, _) = attachVm(
+            foodId = "custom_bundled_porridge",
+            foodsRepo = foodsRepo,
+            recipeRepo = recipeRepo
+        )
+
+        assertTrue(vm.uiState.value.showBundledNotice)
+        assertTrue(vm.uiState.value.isEditMode)
+
+        // Editing fields preserves the bundled notice until saved
+        vm.onNameChange("My Porridge")
+        vm.onServingsChange("3")
+        assertTrue(vm.uiState.value.showBundledNotice)
+        assertTrue(vm.uiState.value.isDirty)
+    }
+
+    @Test
+    fun userRecipeOmitsBundledNotice() = runTest(testDispatcher) {
+        val foodsRepo = FakeFoodsRepo().also(::seedOatsAndMilk)
+        val recipeRepo = FakeRecipeRepo().apply {
+            loadedById["CUSTOM:r1"] = LoadedRecipe(
+                foodId = "CUSTOM:r1",
+                name = "User Porridge",
+                servings = 2,
+                cookedWeightG = null,
+                ingredients = listOf(RecipeIngredientDraft("usda_oats", "Rolled Oats", 100.0)),
+                unavailableIngredientIds = emptySet(),
+                createdAt = 1000L,
+                updatedAt = 2000L,
+                source = "USER",
+                isEstimate = false
+            )
+        }
+        val (vmUser, _, _) = attachVm(
+            foodId = "CUSTOM:r1",
+            foodsRepo = foodsRepo,
+            recipeRepo = recipeRepo
+        )
+        assertFalse(vmUser.uiState.value.showBundledNotice)
+
+        val (vmNew, _, _) = attachVm(foodId = null, foodsRepo = foodsRepo, recipeRepo = recipeRepo)
+        assertFalse(vmNew.uiState.value.showBundledNotice)
+    }
 }

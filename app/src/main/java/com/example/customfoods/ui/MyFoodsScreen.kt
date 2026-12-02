@@ -246,6 +246,7 @@ fun MyFoodsScreen(
                             items(uiState.foods, key = { it.id }) { item ->
                                 MyFoodItemCard(
                                     item = item,
+                                    isEstimate = item.id in uiState.estimateFoodIds,
                                     onFoodClick = onFoodClick,
                                     onEditFood = routeEdit,
                                     onDeleteClick = { viewModel.onDeleteClicked(item) }
@@ -400,6 +401,7 @@ private fun MyFoodsLandscapeCompactContent(
             items(uiState.foods, key = { it.id }) { item ->
                 MyFoodItemCard(
                     item = item,
+                    isEstimate = item.id in uiState.estimateFoodIds,
                     onFoodClick = onFoodClick,
                     onEditFood = onEditFood,
                     onDeleteClick = { onDeleteClick(item) }
@@ -409,9 +411,11 @@ private fun MyFoodsLandscapeCompactContent(
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun MyFoodItemCard(
     item: CustomFoodItemUi,
+    isEstimate: Boolean,
     onFoodClick: (String) -> Unit,
     onEditFood: (String) -> Unit,
     onDeleteClick: () -> Unit
@@ -482,11 +486,33 @@ private fun MyFoodItemCard(
                     item.category
                 }
 
-                Text(
-                    text = categorySubtitle,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(Spacing8),
+                    verticalArrangement = Arrangement.spacedBy(Spacing4)
+                ) {
+                    Text(
+                        text = categorySubtitle,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.align(Alignment.CenterVertically)
+                    )
+                    if (isEstimate) {
+                        Surface(
+                            shape = RoundedCornerShape(4.dp),
+                            color = MaterialTheme.colorScheme.tertiaryContainer,
+                            modifier = Modifier
+                                .align(Alignment.CenterVertically)
+                                .testTag("custom_food_estimate_badge_${item.id}")
+                        ) {
+                            Text(
+                                text = stringResource(R.string.recipe_label_estimate),
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.onTertiaryContainer,
+                                modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
+                            )
+                        }
+                    }
+                }
 
                 Text(
                     text = stringResource(R.string.format_kcal_per_100g, String.format(Locale.US, "%.0f", item.caloriesKcal)),

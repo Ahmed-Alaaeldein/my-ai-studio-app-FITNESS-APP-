@@ -1,6 +1,14 @@
 # Changelog
 Newest phase first. Seeded from phase reviews; earlier phases (before 12H) are not listed.
 
+## Phase 18C — Bundled recipes (labels)
+Added
+- An "Estimate" label on ready-made dishes in My foods
+- An explanation under the title on Food detail
+- A notice in the recipe editor when you edit a ready-made dish
+Technical
+- `observeEstimateFoodIds`, `LoadedRecipe` `source` and `isEstimate`
+
 ## Phase 18C — Bundled recipes (loader)
 Added
 - The app can import a bundled pack of ready-made dishes, marked as estimates, on startup (no dishes included yet)

@@ -255,6 +255,16 @@ private fun RecipeEditorContent(
         verticalArrangement = Arrangement.spacedBy(Spacing12),
         contentPadding = PaddingValues(top = Spacing8, bottom = Spacing24)
     ) {
+        if (uiState.showBundledNotice) {
+            item(key = "recipe_bundled_notice") {
+                RecipeNoticeBanner(
+                    text = stringResource(R.string.recipe_editor_bundled_notice),
+                    isError = false,
+                    modifier = Modifier.testTag("recipe_editor_bundled_notice")
+                )
+            }
+        }
+
         if (uiState.isEditMode) {
             item(key = "recipe_history_notice") {
                 RecipeNoticeBanner(

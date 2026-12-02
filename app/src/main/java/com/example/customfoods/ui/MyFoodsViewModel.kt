@@ -41,7 +41,8 @@ data class MyFoodsUiState(
     val showDeleteDialog: Boolean = false,
     val isDeleting: Boolean = false,
     val snackbarMessageRes: Int? = null,
-    val recipeFoodIds: Set<String> = emptySet()
+    val recipeFoodIds: Set<String> = emptySet(),
+    val estimateFoodIds: Set<String> = emptySet()
 )
 
 class MyFoodsViewModel(
@@ -70,13 +71,29 @@ class MyFoodsViewModel(
         val snackbarMessageRes: Int?
     )
 
+    private data class RecipeIdSets(
+        val recipeIds: Set<String> = emptySet(),
+        val estimateIds: Set<String> = emptySet()
+    )
+
+    private val recipeIdSetsFlow = if (recipeRepository != null) {
+        combine(
+            recipeRepository.observeRecipeFoodIds(),
+            recipeRepository.observeEstimateFoodIds()
+        ) { recipeIds, estimateIds ->
+            RecipeIdSets(recipeIds = recipeIds, estimateIds = estimateIds)
+        }
+    } else {
+        flowOf(RecipeIdSets())
+    }
+
     val uiState: StateFlow<MyFoodsUiState> = combine(
         customFoodsRepository.getAllCustomFoods(),
-        recipeRepository?.observeRecipeFoodIds() ?: flowOf(emptySet()),
+        recipeIdSetsFlow,
         _searchQuery,
         _filter,
         _dialogState
-    ) { allFoods, recipeIds, query, filter, dialog ->
+    ) { allFoods, recipeIdSets, query, filter, dialog ->
         val foodIds = allFoods.map { it.id }
         val macros = customFoodsRepository.getMacrosForFoodIds(foodIds)
 
@@ -113,7 +130,8 @@ class MyFoodsViewModel(
             showDeleteDialog = dialog.showDeleteDialog,
             isDeleting = dialog.isDeleting,
             snackbarMessageRes = dialog.snackbarMessageRes,
-            recipeFoodIds = recipeIds
+            recipeFoodIds = recipeIdSets.recipeIds,
+            estimateFoodIds = recipeIdSets.estimateIds
         )
     }.stateIn(
         scope = viewModelScope,

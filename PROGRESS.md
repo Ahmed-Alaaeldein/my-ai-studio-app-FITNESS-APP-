@@ -1,8 +1,8 @@
-- [x] 1. Item 0 housekeeping: RecipeEditorViewModel, RecipeRepository, tests
-- [x] 2. Room v5 schema: BundledRecipeLogEntity, BundledRecipeDao, CustomFoodDatabase, 5.json, Backup hashes
-- [x] 3. Bundled domain: BundledPackParser, BundledImportPlan, isCustomId
-- [x] 4. Pure-JVM tests: BundledPackParserTest, BundledImportPlanTest
-- [x] 5. Importer & wiring: BundledImporter, RecipeRepository helper, AppContainer, WorkoutFitnessApplication, assets
-- [x] 6. Robolectric tests: BundledImporterTest, CustomDbMig4To5Test, BundledBackupTest
-- [x] 7. Run pure-JVM tests & verify clean-code checklist
-- [x] 8. Update CHANGELOG.md (Phase 18C — Bundled recipes (loader))
+- [x] 1. Strings resources: recipe_label_estimate, recipe_detail_estimate_note, recipe_editor_bundled_notice
+- [x] 2. Data layer: RecipeDao, RecipeRepository, DefaultRecipeRepository, LoadedRecipe
+- [x] 3. My Foods UI: MyFoodsViewModel (RecipeIdSets), MyFoodsScreen (FlowRow Estimate label)
+- [x] 4. Food Detail UI: FoodDetailViewModel (RecipeFlags), FoodDetailScreen (estimate note)
+- [x] 5. Recipe Editor UI: RecipeEditorViewModel, RecipeEditorScreen (bundled notice)
+- [x] 6. Pure-JVM tests: RecipeEditorViewModelTest
+- [x] 7. Robolectric tests: MyFoodsEstimateLabelTest, FoodDetailEstimateNoteTest, RecipeEstimateRepoTest
+- [x] 8. Run pure-JVM tests, verify checklist, update CHANGELOG.md (Phase 18C — Bundled recipes (labels))

@@ -12,6 +12,9 @@ interface RecipeDao {
     @Query("SELECT food_id FROM recipes")
     fun observeRecipeFoodIds(): Flow<List<String>>
 
+    @Query("SELECT food_id FROM recipes WHERE is_estimate = 1")
+    fun observeEstimateFoodIds(): Flow<List<String>>
+
     @Query("SELECT * FROM recipes WHERE food_id = :foodId LIMIT 1")
     suspend fun getRecipeByFoodId(foodId: String): RecipeEntity?
 

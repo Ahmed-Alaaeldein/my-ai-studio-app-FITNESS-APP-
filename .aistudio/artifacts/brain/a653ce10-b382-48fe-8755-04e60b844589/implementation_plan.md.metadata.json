@@ -1,6 +1,6 @@
 {
-  "summary": "Phase 18C Part 1 implementation plan for bundled recipes loader (data layer), database migration v4 to v5, import decision engine, asset parsing, and repository helper extraction.",
-  "updatedAt": "2026-12-02T01:16:44.696048066Z",
+  "summary": "Implementation plan for Phase 18C Part 2: Estimate label for bundled dishes and editor notice.",
+  "updatedAt": "2026-12-02T01:49:18.871560282Z",
   "requestFeedback": true,
   "userFacing": true
 }

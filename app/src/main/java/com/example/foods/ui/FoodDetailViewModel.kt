@@ -24,7 +24,6 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.firstOrNull
-import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
@@ -54,7 +53,8 @@ data class FoodDetailUiState(
     val isCustomFood: Boolean = false,
     val isSupplement: Boolean = false,
     val supplementForm: String? = null,
-    val isRecipe: Boolean = false
+    val isRecipe: Boolean = false,
+    val isEstimateRecipe: Boolean = false
 )
 
 sealed interface FoodDetailEvent {
@@ -68,7 +68,13 @@ private data class FoodReferenceData(
     val nutrients: List<FoodNutrientDetail> = emptyList(),
     val isSupplement: Boolean = false,
     val supplementForm: String? = null,
-    val isRecipe: Boolean = false
+    val isRecipe: Boolean = false,
+    val isEstimateRecipe: Boolean = false
+)
+
+private data class RecipeFlags(
+    val isRecipe: Boolean = false,
+    val isEstimate: Boolean = false
 )
 
 private data class ServingInputData(
@@ -123,10 +129,18 @@ class FoodDetailViewModel(
         kotlinx.coroutines.flow.flowOf(null)
     }
 
-    private val isRecipeFlow: Flow<Boolean> = if (isCustom && recipeRepository != null) {
-        recipeRepository.observeRecipeFoodIds().map { foodId in it }
+    private val recipeFlagsFlow: Flow<RecipeFlags> = if (isCustom && recipeRepository != null) {
+        combine(
+            recipeRepository.observeRecipeFoodIds(),
+            recipeRepository.observeEstimateFoodIds()
+        ) { recipeIds, estimateIds ->
+            RecipeFlags(
+                isRecipe = foodId in recipeIds,
+                isEstimate = foodId in estimateIds
+            )
+        }
     } else {
-        kotlinx.coroutines.flow.flowOf(false)
+        kotlinx.coroutines.flow.flowOf(RecipeFlags())
     }
 
     private val foodReferenceFlow: Flow<FoodReferenceData> = combine(
@@ -134,15 +148,16 @@ class FoodDetailViewModel(
         foodsRepository.getPortions(foodId),
         foodsRepository.getNutrients(foodId),
         customFoodFlow,
-        isRecipeFlow
-    ) { food, portions, nutrients, customFood, isRecipe ->
+        recipeFlagsFlow
+    ) { food, portions, nutrients, customFood, recipeFlags ->
         FoodReferenceData(
             food = food,
             portions = portions,
             nutrients = nutrients,
             isSupplement = customFood?.isSupplement ?: false,
             supplementForm = customFood?.supplementForm,
-            isRecipe = isRecipe
+            isRecipe = recipeFlags.isRecipe,
+            isEstimateRecipe = recipeFlags.isEstimate
         )
     }
 
@@ -243,7 +258,8 @@ class FoodDetailViewModel(
             isCustomFood = isCustom,
             isSupplement = ref.isSupplement,
             supplementForm = ref.supplementForm,
-            isRecipe = ref.isRecipe
+            isRecipe = ref.isRecipe,
+            isEstimateRecipe = ref.isEstimateRecipe
         )
     }.stateIn(
         scope = viewModelScope,

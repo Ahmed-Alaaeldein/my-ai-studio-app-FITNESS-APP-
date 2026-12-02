@@ -29,6 +29,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
 import java.time.Clock
@@ -54,7 +55,9 @@ data class LoadedRecipe(
     val ingredients: List<RecipeIngredientDraft>,
     val unavailableIngredientIds: Set<String>,
     val createdAt: Long,
-    val updatedAt: Long
+    val updatedAt: Long,
+    val source: String = "USER",
+    val isEstimate: Boolean = false
 )
 
 sealed interface SaveRecipeResult {
@@ -98,6 +101,7 @@ interface RecipeRepository {
     suspend fun loadRecipe(foodId: String): LoadedRecipe?
     suspend fun deleteRecipe(foodId: String): Boolean
     fun observeRecipeFoodIds(): Flow<Set<String>>
+    fun observeEstimateFoodIds(): Flow<Set<String>> = flowOf(emptySet())
 }
 
 private class RecipeRollbackSignal(
@@ -360,7 +364,9 @@ class DefaultRecipeRepository(
             },
             unavailableIngredientIds = unavailableIds,
             createdAt = recipe.createdAt,
-            updatedAt = recipe.updatedAt
+            updatedAt = recipe.updatedAt,
+            source = recipe.source,
+            isEstimate = recipe.isEstimate != 0
         )
     }
 
@@ -374,6 +380,9 @@ class DefaultRecipeRepository(
 
     override fun observeRecipeFoodIds(): Flow<Set<String>> =
         recipeDao.observeRecipeFoodIds().map { it.toSet() }
+
+    override fun observeEstimateFoodIds(): Flow<Set<String>> =
+        recipeDao.observeEstimateFoodIds().map { it.toSet() }
 
     private suspend fun fetchFoodsChunked(foodIds: List<String>): Map<String, FoodEntity> =
         fetchRecipeFoodsChunked(foodIds, foodsRepository)

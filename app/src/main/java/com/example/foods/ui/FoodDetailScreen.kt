@@ -276,6 +276,16 @@ fun FoodDetailScreen(
                         }
                     }
 
+                    if (uiState.isCustomFood && uiState.isEstimateRecipe) {
+                        Spacer(modifier = Modifier.height(Spacing4))
+                        Text(
+                            text = stringResource(R.string.recipe_detail_estimate_note),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.testTag("food_detail_estimate_note")
+                        )
+                    }
+
                     Spacer(modifier = Modifier.height(Spacing8))
 
                     val categoryText = if (uiState.isSupplement) {
