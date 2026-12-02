@@ -54,7 +54,7 @@ class UserDbMig4To5Test {
             assertTrue(c.moveToFirst())
             c.getInt(0)
         }
-        assertEquals(5, migratedVersion)
+        assertEquals(readLatestSchemaVersion("com.example.diary.data.UserDatabase"), migratedVersion)
 
         val diaryEntries = db.diaryDao().getEntriesForDateSync(20050L)
         assertEquals(1, diaryEntries.size)
@@ -163,6 +163,18 @@ class UserDbMig4To5Test {
             )
             db.version = 4
         }
+    }
+
+    private fun readLatestSchemaVersion(dbClassFqn: String): Int {
+        val schemaDir = File(resolveProjectRoot(), "app/schemas/$dbClassFqn")
+        assertTrue("Missing schema dir: ${schemaDir.absolutePath}", schemaDir.isDirectory)
+        val latestFile = schemaDir.listFiles { file ->
+            file.isFile && file.extension == "json" && file.nameWithoutExtension.toIntOrNull() != null
+        }?.maxByOrNull { it.nameWithoutExtension.toInt() }
+        requireNotNull(latestFile) { "No numbered schema JSON found in ${schemaDir.absolutePath}" }
+        return JSONObject(latestFile.readText(Charsets.UTF_8))
+            .getJSONObject("database")
+            .getInt("version")
     }
 
     private fun resolveProjectRoot(): File {

@@ -11,6 +11,8 @@ import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Before
 import org.junit.Test
+import org.json.JSONObject
+import org.junit.Assert.assertTrue
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import java.io.File
@@ -98,9 +100,9 @@ class ExerciseDatabaseFileUpgradeTest {
 
         val dao = db.exerciseDao()
 
-        // Verify version upgraded to 2 on disk
+        // Verify version upgraded to latest exported schema on disk
         val currentVersion = db.openHelper.readableDatabase.version
-        assertEquals(2, currentVersion)
+        assertEquals(readLatestSchemaVersion("com.example.workouts.data.ExerciseDatabase"), currentVersion)
 
         // Verify old v1 data was cleanly dropped during destructive migration
         val oldMeta = dao.getPackMeta("LEGACY_SRC")
@@ -121,5 +123,26 @@ class ExerciseDatabaseFileUpgradeTest {
         assertNotNull(retrievedMeta)
         assertEquals("SRC_V2", retrievedMeta!!.source)
         assertEquals("custom_pack_folder", retrievedMeta.packFolder)
+    }
+
+    private fun readLatestSchemaVersion(dbClassFqn: String): Int {
+        val schemaDir = File(resolveProjectRoot(), "app/schemas/$dbClassFqn")
+        assertTrue("Missing schema dir: ${schemaDir.absolutePath}", schemaDir.isDirectory)
+        val latestFile = schemaDir.listFiles { file ->
+            file.isFile && file.extension == "json" && file.nameWithoutExtension.toIntOrNull() != null
+        }?.maxByOrNull { it.nameWithoutExtension.toInt() }
+        requireNotNull(latestFile) { "No numbered schema JSON found in ${schemaDir.absolutePath}" }
+        return JSONObject(latestFile.readText(Charsets.UTF_8))
+            .getJSONObject("database")
+            .getInt("version")
+    }
+
+    private fun resolveProjectRoot(): File {
+        var cur: File? = File(System.getProperty("user.dir") ?: ".")
+        while (cur != null) {
+            if (File(cur, "app/schemas").isDirectory) return cur
+            cur = cur.parentFile
+        }
+        return File(System.getProperty("user.dir") ?: ".")
     }
 }

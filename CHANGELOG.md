@@ -1,6 +1,14 @@
 # Changelog
 Newest phase first. Seeded from phase reviews; earlier phases (before 12H) are not listed.
 
+## Phase 18D — Test repair
+Fixed
+- Stale schema-version assertions replaced with dynamic exported-schema lookup
+- Recipe editor now scrolls newly added off-screen ingredients into view before focusing their grams field
+- `SavedMealsLayoutTest` and `MyFoodsEstimateLabelTest` assertions repaired
+Technical
+- Unit-test JVM configured with 2 GB heap and `forkEvery = 200`
+
 ## Phase 18C — Bundled recipes (labels)
 Added
 - An "Estimate" label on ready-made dishes in My foods

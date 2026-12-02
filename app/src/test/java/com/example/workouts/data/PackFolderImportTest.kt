@@ -10,9 +10,12 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Before
 import org.junit.Test
+import org.json.JSONObject
+import org.junit.Assert.assertTrue
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import java.io.ByteArrayInputStream
+import java.io.File
 import java.io.InputStream
 
 @RunWith(RobolectricTestRunner::class)
@@ -99,7 +102,31 @@ class PackFolderImportTest {
         val db = Room.inMemoryDatabaseBuilder(context, ExerciseDatabase::class.java)
             .fallbackToDestructiveMigration(dropAllTables = true)
             .build()
-        assertEquals(2, db.openHelper.readableDatabase.version)
+        assertEquals(
+            readLatestSchemaVersion("com.example.workouts.data.ExerciseDatabase"),
+            db.openHelper.readableDatabase.version
+        )
         db.close()
+    }
+
+    private fun readLatestSchemaVersion(dbClassFqn: String): Int {
+        val schemaDir = File(resolveProjectRoot(), "app/schemas/$dbClassFqn")
+        assertTrue("Missing schema dir: ${schemaDir.absolutePath}", schemaDir.isDirectory)
+        val latestFile = schemaDir.listFiles { file ->
+            file.isFile && file.extension == "json" && file.nameWithoutExtension.toIntOrNull() != null
+        }?.maxByOrNull { it.nameWithoutExtension.toInt() }
+        requireNotNull(latestFile) { "No numbered schema JSON found in ${schemaDir.absolutePath}" }
+        return JSONObject(latestFile.readText(Charsets.UTF_8))
+            .getJSONObject("database")
+            .getInt("version")
+    }
+
+    private fun resolveProjectRoot(): File {
+        var cur: File? = File(System.getProperty("user.dir") ?: ".")
+        while (cur != null) {
+            if (File(cur, "app/schemas").isDirectory) return cur
+            cur = cur.parentFile
+        }
+        return File(System.getProperty("user.dir") ?: ".")
     }
 }

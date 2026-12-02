@@ -13,13 +13,16 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertWidthIsAtLeast
+import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextClearance
 import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.printToLog
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ApplicationProvider
@@ -281,7 +284,7 @@ class SavedMealsLayoutTest {
 
     @Test
     @Config(qualifiers = "w320dp-h640dp")
-    fun mealMenusShowSaveAndAddItemsAt320dp2x() {
+    fun populatedMealMenuShowsSaveAndAdd320dp2x() {
         val entry = DiaryEntryEntity(
             id = 1L,
             date = fixedDate.toEpochDay(),
@@ -307,36 +310,46 @@ class SavedMealsLayoutTest {
         }
         composeRule.waitForIdle()
 
+        composeRule.onNodeWithTag("meal_actions_breakfast").performScrollTo().performClick()
+        composeRule.waitForIdle()
+
         for (dark in listOf(false, true)) {
             composeRule.runOnIdle { isDark.value = dark }
-            composeRule.waitForIdle()
-
-            // Populated Breakfast menu: both Save as meal and Add saved meal enabled
-            composeRule.onNodeWithTag("meal_actions_breakfast").performScrollTo().performClick()
             composeRule.waitForIdle()
             composeRule.onNodeWithTag("menu_item_save_meal_breakfast").assertIsDisplayed().assertIsEnabled()
             composeRule.onNodeWithTag("menu_item_add_saved_meal_breakfast").assertIsDisplayed().assertIsEnabled()
             composeRule.onNodeWithText(context.getString(R.string.action_save_as_meal)).assertIsDisplayed()
             composeRule.onNodeWithText(context.getString(R.string.action_add_saved_meal)).assertIsDisplayed()
-
-            // Dismiss via second tap or navigate to Lunch: click lunch actions directly after dismissing back/re-setting
-            composeRule.runOnIdle { /* close dropdown cleanly by toggling theme later or clicking outside */ }
         }
+    }
 
-        // Empty Lunch menu: Save as meal disabled with hint, Add saved meal enabled
+    @Test
+    @Config(qualifiers = "w320dp-h640dp")
+    fun emptyMealMenuDisablesSaveShowsAdd320dp2x() {
+        val (vm, _) = buildDiaryVm(emptyList())
+        val isDark = mutableStateOf(false)
+
         composeRule.setContent {
             CompositionLocalProvider(LocalDensity provides Density(1f, fontScale = 2.0f)) {
-                WorkoutFitnessTheme(themeMode = ThemeMode.DARK) {
+                WorkoutFitnessTheme(
+                    themeMode = if (isDark.value) ThemeMode.DARK else ThemeMode.LIGHT
+                ) {
                     DiaryScreen(viewModel = vm)
                 }
             }
         }
         composeRule.waitForIdle()
+
         composeRule.onNodeWithTag("meal_actions_lunch").performScrollTo().performClick()
         composeRule.waitForIdle()
-        composeRule.onNodeWithTag("menu_item_save_meal_lunch").assertIsDisplayed().assertIsNotEnabled()
-        composeRule.onNodeWithText(context.getString(R.string.save_meal_disabled_empty)).assertIsDisplayed()
-        composeRule.onNodeWithTag("menu_item_add_saved_meal_lunch").assertIsDisplayed().assertIsEnabled()
+
+        for (dark in listOf(false, true)) {
+            composeRule.runOnIdle { isDark.value = dark }
+            composeRule.waitForIdle()
+            composeRule.onNodeWithTag("menu_item_save_meal_lunch").assertIsDisplayed().assertIsNotEnabled()
+            composeRule.onNodeWithText(context.getString(R.string.save_meal_disabled_empty)).assertIsDisplayed()
+            composeRule.onNodeWithTag("menu_item_add_saved_meal_lunch").assertIsDisplayed().assertIsEnabled()
+        }
     }
 
     @Test
@@ -384,15 +397,22 @@ class SavedMealsLayoutTest {
         for (dark in listOf(false, true)) {
             composeRule.runOnIdle { isDark.value = dark }
             composeRule.waitForIdle()
+            composeRule.onNodeWithTag("saved_meals_list")
+                .performScrollToNode(hasTestTag("saved_meal_row_7"))
+            composeRule.onNodeWithTag("saved_meal_row_7", useUnmergedTree = true)
+                .printToLog("SAVED_MEAL_ROW")
             composeRule.onNodeWithTag("saved_meal_row_7").assertIsDisplayed()
-            composeRule.onNodeWithTag("saved_meal_summary_7")
-                .assertIsDisplayed()
-                .assert(
-                    SemanticsMatcher("summary has items, kcal, unavailable") { node ->
-                        val text = node.config[SemanticsProperties.Text].joinToString(" ") { it.text }
-                        text.contains("2 items") && text.contains("190 kcal") && text.contains("1 unavailable")
-                    }
-                )
+            val summaryNode = composeRule.onNodeWithTag("saved_meal_summary_7", useUnmergedTree = true)
+            summaryNode.performScrollTo().assertIsDisplayed()
+            val summaryBounds = summaryNode.fetchSemanticsNode().boundsInRoot
+            println("SAVED_MEAL_SUMMARY_BOUNDS=$summaryBounds")
+            assertTrue("saved_meal_summary_7 must have positive bounds", summaryBounds.width > 0f && summaryBounds.height > 0f)
+            summaryNode.assert(
+                SemanticsMatcher("summary has items, kcal, unavailable") { node ->
+                    val text = node.config[SemanticsProperties.Text].joinToString(" ") { it.text }
+                    text.contains("2 items") && text.contains("190 kcal") && text.contains("1 unavailable")
+                }
+            )
             composeRule.onNodeWithTag("saved_meal_menu_btn_7")
                 .assertIsDisplayed()
                 .assertWidthIsAtLeast(48.dp)

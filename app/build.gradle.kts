@@ -57,7 +57,15 @@ android {
     compose = true
     buildConfig = true
   }
-  testOptions { unitTests { isIncludeAndroidResources = true } }
+  testOptions {
+    unitTests {
+      isIncludeAndroidResources = true
+      all {
+        it.maxHeapSize = "2g"
+        it.forkEvery = 200
+      }
+    }
+  }
   androidResources {
     noCompress += listOf("mp4")
   }

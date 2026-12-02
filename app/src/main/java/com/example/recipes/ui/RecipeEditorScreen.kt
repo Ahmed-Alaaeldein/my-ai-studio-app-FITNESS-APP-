@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.relocation.BringIntoViewRequester
 import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.rememberScrollState
@@ -245,7 +246,35 @@ private fun RecipeEditorContent(
     onRemoveIngredient: (String) -> Unit,
     onConsumePendingFocus: () -> Unit
 ) {
+    val listState = rememberLazyListState()
+    val displayedError = uiState.blockingError ?: uiState.saveErrorMessage
+    var headerItemsCount = 4
+    if (uiState.showBundledNotice) headerItemsCount++
+    if (uiState.isEditMode) headerItemsCount++
+    if (displayedError != null) headerItemsCount++
+    if (uiState.hasUnavailableIngredients) headerItemsCount++
+    if (uiState.isIngredientLimitReached) headerItemsCount++
+
+    var pendingFocusScrollDoneForId by remember { mutableStateOf<String?>(null) }
+
+    LaunchedEffect(uiState.pendingFocusFoodId) {
+        val targetFoodId = uiState.pendingFocusFoodId
+        if (targetFoodId == null) {
+            pendingFocusScrollDoneForId = null
+            return@LaunchedEffect
+        }
+        val ingredientIndex = uiState.ingredients.indexOfFirst { it.foodId == targetFoodId }
+        if (ingredientIndex >= 0) {
+            val alreadyVisible = listState.layoutInfo.visibleItemsInfo.any { it.key == targetFoodId }
+            if (!alreadyVisible) {
+                listState.animateScrollToItem(headerItemsCount + ingredientIndex)
+            }
+            pendingFocusScrollDoneForId = targetFoodId
+        }
+    }
+
     LazyColumn(
+        state = listState,
         modifier = Modifier
             .fillMaxSize()
             .widthIn(max = ScreenMaxWidth)
@@ -275,7 +304,6 @@ private fun RecipeEditorContent(
             }
         }
 
-        val displayedError = uiState.blockingError ?: uiState.saveErrorMessage
         if (displayedError != null) {
             item(key = "recipe_error_banner") {
                 RecipeNoticeBanner(
@@ -405,7 +433,8 @@ private fun RecipeEditorContent(
                 RecipeIngredientRow(
                     ingredient = ingredient,
                     enabled = !uiState.isSaving,
-                    shouldFocusAndSelect = uiState.pendingFocusFoodId == ingredient.foodId,
+                    shouldFocusAndSelect = uiState.pendingFocusFoodId == ingredient.foodId &&
+                        pendingFocusScrollDoneForId == ingredient.foodId,
                     onGramsChange = { text -> onIngredientGramsChange(ingredient.foodId, text) },
                     onRemove = { onRemoveIngredient(ingredient.foodId) },
                     onFocusConsumed = onConsumePendingFocus

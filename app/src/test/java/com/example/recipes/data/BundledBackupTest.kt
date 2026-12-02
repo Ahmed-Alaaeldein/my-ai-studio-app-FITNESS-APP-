@@ -172,7 +172,10 @@ class BundledBackupTest {
             expectedAppId = BuildConfig.APPLICATION_ID
         )
         val customManifest = manifest.databases.getValue(BackupArchiveSpec.ENTRY_CUSTOM_FOODS_DB)
-        assertEquals(5, customManifest.schemaVersion)
+        assertEquals(
+            readLatestSchemaVersion("com.example.customfoods.data.CustomFoodDatabase"),
+            customManifest.schemaVersion
+        )
         assertEquals(1L, customManifest.tableRowCounts["bundled_recipe_log"])
         assertEquals(1L, customManifest.tableRowCounts["recipes"])
 
@@ -363,6 +366,18 @@ class BundledBackupTest {
             db.version = version
         }
         return actualHash
+    }
+
+    private fun readLatestSchemaVersion(dbClassFqn: String): Int {
+        val schemaDir = File(resolveProjectRoot(), "app/schemas/$dbClassFqn")
+        assertTrue("Missing schema dir: ${schemaDir.absolutePath}", schemaDir.isDirectory)
+        val latestFile = schemaDir.listFiles { file ->
+            file.isFile && file.extension == "json" && file.nameWithoutExtension.toIntOrNull() != null
+        }?.maxByOrNull { it.nameWithoutExtension.toInt() }
+        requireNotNull(latestFile) { "No numbered schema JSON found in ${schemaDir.absolutePath}" }
+        return JSONObject(latestFile.readText(Charsets.UTF_8))
+            .getJSONObject("database")
+            .getInt("version")
     }
 
     private fun resolveProjectRoot(): File {

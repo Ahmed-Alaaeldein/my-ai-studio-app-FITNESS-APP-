@@ -153,7 +153,10 @@ class SavedMealsBackupTest {
             expectedAppId = BuildConfig.APPLICATION_ID
         )
         val userManifest = manifest.databases.getValue(BackupArchiveSpec.ENTRY_USER_DB)
-        assertEquals(5, userManifest.schemaVersion)
+        assertEquals(
+            readLatestSchemaVersion("com.example.diary.data.UserDatabase"),
+            userManifest.schemaVersion
+        )
         assertEquals(1L, userManifest.tableRowCounts["saved_meals"])
         assertEquals(2L, userManifest.tableRowCounts["saved_meal_items"])
     }
@@ -398,6 +401,18 @@ class SavedMealsBackupTest {
             db.version = version
         }
         return actualHash
+    }
+
+    private fun readLatestSchemaVersion(dbClassFqn: String): Int {
+        val schemaDir = File(resolveProjectRoot(), "app/schemas/$dbClassFqn")
+        assertTrue("Missing schema dir: ${schemaDir.absolutePath}", schemaDir.isDirectory)
+        val latestFile = schemaDir.listFiles { file ->
+            file.isFile && file.extension == "json" && file.nameWithoutExtension.toIntOrNull() != null
+        }?.maxByOrNull { it.nameWithoutExtension.toInt() }
+        requireNotNull(latestFile) { "No numbered schema JSON found in ${schemaDir.absolutePath}" }
+        return JSONObject(latestFile.readText(Charsets.UTF_8))
+            .getJSONObject("database")
+            .getInt("version")
     }
 
     private fun resolveProjectRoot(): File {

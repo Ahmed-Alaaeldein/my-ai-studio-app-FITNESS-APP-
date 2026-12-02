@@ -56,7 +56,7 @@ class CustomDbMig4To5Test {
             assertTrue(cursor.moveToFirst())
             cursor.getInt(0)
         }
-        assertEquals(5, version)
+        assertEquals(readLatestSchemaVersion("com.example.customfoods.data.CustomFoodDatabase"), version)
 
         // Existing v4 custom_foods, recipes, and ingredients survive
         val customFoodDao = db.customFoodDao()
@@ -151,6 +151,18 @@ class CustomDbMig4To5Test {
             )
             db.version = 4
         }
+    }
+
+    private fun readLatestSchemaVersion(dbClassFqn: String): Int {
+        val schemaDir = File(resolveProjectRoot(), "app/schemas/$dbClassFqn")
+        assertTrue("Missing schema dir: ${schemaDir.absolutePath}", schemaDir.isDirectory)
+        val latestFile = schemaDir.listFiles { file ->
+            file.isFile && file.extension == "json" && file.nameWithoutExtension.toIntOrNull() != null
+        }?.maxByOrNull { it.nameWithoutExtension.toInt() }
+        requireNotNull(latestFile) { "No numbered schema JSON found in ${schemaDir.absolutePath}" }
+        return JSONObject(latestFile.readText(Charsets.UTF_8))
+            .getJSONObject("database")
+            .getInt("version")
     }
 
     private fun resolveProjectRoot(): File {

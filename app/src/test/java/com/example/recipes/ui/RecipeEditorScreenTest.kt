@@ -15,12 +15,14 @@ import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.unit.Density
@@ -296,10 +298,16 @@ class RecipeEditorScreenTest {
         composeRule.waitForIdle()
 
         composeRule.onNodeWithTag("recipe_save_button").assertIsNotEnabled()
+        composeRule.onNodeWithTag("recipe_editor_list")
+            .performScrollToNode(hasTestTag("recipe_name_input"))
         composeRule.onNodeWithTag("recipe_name_input").assertIsNotEnabled()
-        composeRule.onNodeWithTag("recipe_ingredient_grams_usda_oats").performScrollTo().assertIsNotEnabled()
+        composeRule.onNodeWithTag("recipe_editor_list")
+            .performScrollToNode(hasTestTag("recipe_ingredient_grams_usda_oats"))
+        composeRule.onNodeWithTag("recipe_ingredient_grams_usda_oats").assertIsNotEnabled()
         gate.complete(Unit)
         composeRule.waitForIdle()
+        composeRule.onNodeWithTag("recipe_editor_list")
+            .performScrollToNode(hasTestTag("recipe_name_input"))
         composeRule.onNodeWithText("Big Font Recipe").assertIsDisplayed()
     }
 

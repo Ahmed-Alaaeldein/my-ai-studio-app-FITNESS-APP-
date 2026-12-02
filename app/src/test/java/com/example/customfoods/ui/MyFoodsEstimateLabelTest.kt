@@ -9,7 +9,9 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.test.assertIsDisplayed
-import androidx.compose.ui.test.assertTextEquals
+import androidx.compose.ui.test.hasAnyAncestor
+import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performScrollTo
@@ -156,14 +158,22 @@ class MyFoodsEstimateLabelTest {
         }
         composeRule.waitForIdle()
 
-        val estimateNode = composeRule.onNodeWithTag(
+        val estimateBadge = composeRule.onNodeWithTag(
             "custom_food_estimate_badge_$bundledId",
             useUnmergedTree = true
         )
-        estimateNode.performScrollTo().assertIsDisplayed()
-        estimateNode.assertTextEquals(composeRule.activity.getString(R.string.recipe_label_estimate))
+        estimateBadge.performScrollTo().assertIsDisplayed()
 
-        val badgeBounds = estimateNode.fetchSemanticsNode().boundsInRoot
+        val estimateLabel = composeRule.activity.getString(R.string.recipe_label_estimate)
+        val estimateTextNode = composeRule.onNode(
+            hasText(estimateLabel) and hasAnyAncestor(hasTestTag("custom_food_estimate_badge_$bundledId")),
+            useUnmergedTree = true
+        )
+        estimateTextNode.assertIsDisplayed()
+
+        val badgeBounds = estimateBadge.fetchSemanticsNode().boundsInRoot
+        val textBounds = estimateTextNode.fetchSemanticsNode().boundsInRoot
+        println("MY_FOODS_ESTIMATE_BOUNDS badge=$badgeBounds text=$textBounds")
         val editBounds = composeRule.onNodeWithTag(
             "custom_food_item_edit_$bundledId",
             useUnmergedTree = true
@@ -171,6 +181,11 @@ class MyFoodsEstimateLabelTest {
         val containerWidthPx = with(composeRule.density) { 360.dp.toPx() }
 
         assertTrue("Estimate badge must have positive size", badgeBounds.width > 0f && badgeBounds.height > 0f)
+        assertTrue("Estimate text must have positive size", textBounds.width > 0f && textBounds.height > 0f)
+        assertTrue(
+            "Estimate badge ($badgeBounds) must not clip text ($textBounds)",
+            badgeBounds.width >= textBounds.width - 0.5f && badgeBounds.height >= textBounds.height - 0.5f
+        )
         assertTrue("Estimate badge right (${badgeBounds.right}) must fit in 360dp", badgeBounds.right <= containerWidthPx + 1f)
         assertTrue("Estimate badge must not overlap edit icon", badgeBounds.right <= editBounds.left + 1f)
 

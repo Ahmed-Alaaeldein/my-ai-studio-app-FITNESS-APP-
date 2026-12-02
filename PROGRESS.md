@@ -1,8 +1,7 @@
-- [x] 1. Strings resources: recipe_label_estimate, recipe_detail_estimate_note, recipe_editor_bundled_notice
-- [x] 2. Data layer: RecipeDao, RecipeRepository, DefaultRecipeRepository, LoadedRecipe
-- [x] 3. My Foods UI: MyFoodsViewModel (RecipeIdSets), MyFoodsScreen (FlowRow Estimate label)
-- [x] 4. Food Detail UI: FoodDetailViewModel (RecipeFlags), FoodDetailScreen (estimate note)
-- [x] 5. Recipe Editor UI: RecipeEditorViewModel, RecipeEditorScreen (bundled notice)
-- [x] 6. Pure-JVM tests: RecipeEditorViewModelTest
-- [x] 7. Robolectric tests: MyFoodsEstimateLabelTest, FoodDetailEstimateNoteTest, RecipeEstimateRepoTest
-- [x] 8. Run pure-JVM tests, verify checklist, update CHANGELOG.md (Phase 18C — Bundled recipes (labels))
+- [x] T1. Fix stale schema version numbers across tests using dynamic schema lookup
+- [x] T2. Repair SavedMealsLayoutTest (split setContent, fix/scroll saved_meal_summary_7)
+- [x] T3. Fix RecipeEditorScreen off-screen ingredient focus and RecipeEditorScreenTest
+- [x] T4. Fix MyFoodsEstimateLabelTest child text assertion and check estimate badge layout
+- [x] T5. Configure unitTests maxHeapSize = "2g" and forkEvery = 200 in app/build.gradle.kts
+- [x] T6. Audit Dispatchers.setMain/resetMain and ViewModel scopes across all tests
+- [x] T7. Update CHANGELOG.md with Phase 18D — Test repair
