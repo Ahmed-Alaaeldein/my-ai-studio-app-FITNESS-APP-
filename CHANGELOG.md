@@ -1,6 +1,17 @@
 # Changelog
 Newest phase first. Seeded from phase reviews; earlier phases (before 12H) are not listed.
 
+## Phase 18C — Bundled recipes (loader)
+Added
+- The app can import a bundled pack of ready-made dishes, marked as estimates, on startup (no dishes included yet)
+Changed
+- Editing a bundled dish makes it your own recipe
+Fixed
+- The recipe editor no longer crashes if loading a recipe fails
+- A recipe save that fails before writing now shows the save-failed message
+Technical
+- `bundled_recipe_log` table, `CustomFoodDatabase` v4 to v5, and backup accepts v4 and v5
+
 ## Phase 18B — Recipes (editor)
 Added
 - Create recipe from My foods

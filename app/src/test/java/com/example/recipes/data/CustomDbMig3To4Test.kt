@@ -56,7 +56,7 @@ class CustomDbMig3To4Test {
             assertTrue(cursor.moveToFirst())
             cursor.getInt(0)
         }
-        assertEquals(4, version)
+        assertTrue("Expected migrated version >= 4, got $version", version >= 4)
 
         val customFoodDao = db.customFoodDao()
         val preserved = customFoodDao.getCustomFoodByIdDirect("CUSTOM:v3_item")

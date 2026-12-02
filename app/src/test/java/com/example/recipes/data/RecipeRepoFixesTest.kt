@@ -85,17 +85,18 @@ class RecipeRepoFixesTest {
 
     private fun newRepo(
         customFoodsRepo: CustomFoodsRepository = DefaultCustomFoodsRepository(customDb.customFoodDao(), fixedClock),
+        foodsRepo: com.example.foods.data.FoodsRepository = RoutingFoodsRepository(
+            defaultFoodsRepository = DefaultFoodsRepository(context, foodDb),
+            customFoodsRepository = customFoodsRepo,
+            foodDao = foodDb.foodDao()
+        ),
         beforeCommitHook: (() -> Unit)? = null
     ): RecipeRepository {
         return DefaultRecipeRepository(
             database = customDb,
             recipeDao = customDb.recipeDao(),
             customFoodsRepository = customFoodsRepo,
-            foodsRepository = RoutingFoodsRepository(
-                defaultFoodsRepository = DefaultFoodsRepository(context, foodDb),
-                customFoodsRepository = customFoodsRepo,
-                foodDao = foodDb.foodDao()
-            ),
+            foodsRepository = foodsRepo,
             clock = fixedClock,
             ioDispatcher = Dispatchers.Unconfined,
             beforeCommitHook = beforeCommitHook
@@ -209,5 +210,76 @@ class RecipeRepoFixesTest {
 
         assertTrue(repo.deleteRecipe(saved.foodId))
         assertEquals(emptySet<String>(), repo.observeRecipeFoodIds().first())
+    }
+
+    @Test
+    fun preTransactionLookupFailureReturnsSaveFailed() = runBlocking {
+        val customFoodsRepo = DefaultCustomFoodsRepository(customDb.customFoodDao(), fixedClock)
+        val baseFoods = RoutingFoodsRepository(
+            defaultFoodsRepository = DefaultFoodsRepository(context, foodDb),
+            customFoodsRepository = customFoodsRepo,
+            foodDao = foodDb.foodDao()
+        )
+        val failingFoods = object : com.example.foods.data.FoodsRepository by baseFoods {
+            override suspend fun getFoodsByIds(foodIds: List<String>): Map<String, FoodEntity> {
+                throw IllegalStateException("Simulated pre-tx lookup crash")
+            }
+        }
+        val repo = newRepo(customFoodsRepo = customFoodsRepo, foodsRepo = failingFoods)
+
+        val result = repo.saveRecipe(
+            RecipeDraft(
+                name = "Lookup Crash",
+                ingredients = listOf(RecipeIngredientDraft("usda_oats", "Rolled Oats", 100.0)),
+                servings = 1
+            )
+        )
+
+        assertEquals(SaveRecipeResult.SaveFailed, result)
+        assertEquals(0, customDb.customFoodDao().getFoodCount())
+        assertEquals(0, customDb.recipeDao().getRecipeCount())
+    }
+
+    @Test
+    fun updateBundledRecipeConvertsToUserNonEstimate() = runBlocking {
+        val customFoodsRepo = DefaultCustomFoodsRepository(customDb.customFoodDao(), fixedClock)
+        val bundledId = "custom_bundled_ful"
+        customDb.customFoodDao().insertCustomFood(
+            com.example.customfoods.data.CustomFoodEntity(
+                id = bundledId,
+                name = "Ful Medames",
+                category = "Recipe",
+                createdAt = 1_000L,
+                updatedAt = 1_000L
+            )
+        )
+        customDb.recipeDao().insertRecipe(
+            RecipeEntity(
+                foodId = bundledId,
+                servings = 2,
+                cookedWeightG = null,
+                source = "BUNDLED",
+                isEstimate = 1,
+                createdAt = 1_000L,
+                updatedAt = 1_000L
+            )
+        )
+
+        val repo = newRepo(customFoodsRepo = customFoodsRepo)
+        val result = repo.saveRecipe(
+            RecipeDraft(
+                name = "My Ful Medames",
+                ingredients = listOf(RecipeIngredientDraft("usda_oats", "Rolled Oats", 150.0)),
+                servings = 2
+            ),
+            existingFoodId = bundledId
+        )
+
+        assertEquals(SaveRecipeResult.Success(bundledId), result)
+        val updated = customDb.recipeDao().getRecipeByFoodId(bundledId)
+        assertNotNull(updated)
+        assertEquals("USER", updated!!.source)
+        assertEquals(0, updated.isEstimate)
+        assertEquals(1_000L, updated.createdAt)
     }
 }

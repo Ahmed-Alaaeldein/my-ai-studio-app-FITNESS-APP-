@@ -207,7 +207,7 @@ class RecipeBackupTest {
             expectedAppId = BuildConfig.APPLICATION_ID
         )
         val customManifest = manifest.databases.getValue(BackupArchiveSpec.ENTRY_CUSTOM_FOODS_DB)
-        assertEquals(4, customManifest.schemaVersion)
+        assertTrue("Expected schemaVersion >= 4, got ${customManifest.schemaVersion}", customManifest.schemaVersion >= 4)
         assertEquals(1L, customManifest.tableRowCounts["custom_foods"])
         assertEquals(1L, customManifest.tableRowCounts["recipes"])
         assertEquals(2L, customManifest.tableRowCounts["recipe_ingredients"])

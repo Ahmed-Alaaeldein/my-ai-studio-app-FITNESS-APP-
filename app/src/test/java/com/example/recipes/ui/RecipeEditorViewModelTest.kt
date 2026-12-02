@@ -98,6 +98,7 @@ class RecipeEditorViewModelTest {
         var lastExistingFoodId: String? = null
         var nextSaveResult: SaveRecipeResult = SaveRecipeResult.Success("CUSTOM:r1")
         var saveGate: CompletableDeferred<Unit>? = null
+        var loadException: Throwable? = null
         private val recipeIdsFlow = MutableStateFlow<Set<String>>(emptySet())
 
         override suspend fun saveRecipe(draft: RecipeDraft, existingFoodId: String?): SaveRecipeResult {
@@ -108,7 +109,10 @@ class RecipeEditorViewModelTest {
             return nextSaveResult
         }
 
-        override suspend fun loadRecipe(foodId: String): LoadedRecipe? = loadedById[foodId]
+        override suspend fun loadRecipe(foodId: String): LoadedRecipe? {
+            loadException?.let { throw it }
+            return loadedById[foodId]
+        }
 
         override suspend fun deleteRecipe(foodId: String): Boolean = false
 
@@ -505,5 +509,20 @@ class RecipeEditorViewModelTest {
         assertEquals("2", state.servingsText)
         assertEquals("250,5", state.cookedWeightText)
         assertEquals("85,5", state.ingredients.single().gramsText)
+    }
+
+    @Test
+    fun loadExistingRecipeExceptionShowsNotFound() = runTest(testDispatcher) {
+        val foodsRepo = FakeFoodsRepo().also(::seedOatsAndMilk)
+        val recipeRepo = FakeRecipeRepo().apply {
+            loadException = IllegalStateException("Simulated DB read error")
+        }
+        val (vm, _, _) = attachVm(foodId = "CUSTOM:broken", foodsRepo = foodsRepo, recipeRepo = recipeRepo)
+
+        val state = vm.uiState.value
+        assertTrue(state.isEditMode)
+        assertFalse(state.isLoading)
+        assertTrue(state.isNotFound)
+        assertFalse(state.isSaveButtonEnabled)
     }
 }

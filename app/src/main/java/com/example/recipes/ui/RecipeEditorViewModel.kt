@@ -28,6 +28,7 @@ import com.example.recipes.domain.calculateRecipeNutrients
 import com.example.recipes.domain.filterPickerFoods
 import com.example.recipes.domain.isRecipeIngredientLimitReached
 import com.example.recipes.domain.validateRecipeDraft
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
@@ -256,48 +257,59 @@ class RecipeEditorViewModel(
 
     private fun loadExistingRecipe(foodId: String) {
         viewModelScope.launch {
-            val loaded = recipeRepository.loadRecipe(foodId)
-            if (loaded == null) {
+            try {
+                val loaded = recipeRepository.loadRecipe(foodId)
+                if (loaded == null) {
+                    _formState.update {
+                        it.copy(
+                            isLoading = false,
+                            isNotFound = true
+                        )
+                    }
+                    return@launch
+                }
+
+                val ingredientIds = loaded.ingredients.map { it.foodId }.distinct()
+                val nutrients = fetchNutrientsMap(ingredientIds)
+                val cachedNutrients = ingredientIds.associateWith { nutrients[it] ?: emptyMap() }
+                _nutrientCache.update { existing -> existing + cachedNutrients }
+
+                val uiIngredients = loaded.ingredients.map { ing ->
+                    RecipeIngredientUiItem(
+                        foodId = ing.foodId,
+                        name = ing.name,
+                        gramsText = formatDecimalInput(ing.grams),
+                        isUnavailable = ing.foodId in loaded.unavailableIngredientIds
+                    )
+                }
+                val servingsStr = loaded.servings.toString()
+                val cookedStr = loaded.cookedWeightG?.let(::formatDecimalInput) ?: ""
+                val snapshot = RecipeSnapshot(
+                    name = loaded.name,
+                    servingsText = servingsStr,
+                    cookedWeightText = cookedStr,
+                    ingredients = uiIngredients.map { it.foodId to it.gramsText }
+                )
+                _formState.update {
+                    it.copy(
+                        isLoading = false,
+                        isNotFound = false,
+                        name = loaded.name,
+                        servingsText = servingsStr,
+                        cookedWeightText = cookedStr,
+                        ingredients = uiIngredients,
+                        initialSnapshot = snapshot
+                    )
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
                 _formState.update {
                     it.copy(
                         isLoading = false,
                         isNotFound = true
                     )
                 }
-                return@launch
-            }
-
-            val ingredientIds = loaded.ingredients.map { it.foodId }.distinct()
-            val nutrients = fetchNutrientsMap(ingredientIds)
-            val cachedNutrients = ingredientIds.associateWith { nutrients[it] ?: emptyMap() }
-            _nutrientCache.update { existing -> existing + cachedNutrients }
-
-            val uiIngredients = loaded.ingredients.map { ing ->
-                RecipeIngredientUiItem(
-                    foodId = ing.foodId,
-                    name = ing.name,
-                    gramsText = formatDecimalInput(ing.grams),
-                    isUnavailable = ing.foodId in loaded.unavailableIngredientIds
-                )
-            }
-            val servingsStr = loaded.servings.toString()
-            val cookedStr = loaded.cookedWeightG?.let(::formatDecimalInput) ?: ""
-            val snapshot = RecipeSnapshot(
-                name = loaded.name,
-                servingsText = servingsStr,
-                cookedWeightText = cookedStr,
-                ingredients = uiIngredients.map { it.foodId to it.gramsText }
-            )
-            _formState.update {
-                it.copy(
-                    isLoading = false,
-                    isNotFound = false,
-                    name = loaded.name,
-                    servingsText = servingsStr,
-                    cookedWeightText = cookedStr,
-                    ingredients = uiIngredients,
-                    initialSnapshot = snapshot
-                )
             }
         }
     }

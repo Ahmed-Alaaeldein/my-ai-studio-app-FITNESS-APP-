@@ -3,6 +3,7 @@ package com.example.customfoods.domain
 import kotlin.math.abs
 
 const val CUSTOM_FOOD_ID_PREFIX = "CUSTOM:"
+const val BUNDLED_FOOD_ID_PREFIX = "custom_bundled_"
 const val NUTRIENT_KEY_ENERGY_KCAL = "energy_kcal"
 const val NUTRIENT_KEY_PROTEIN_G = "protein_g"
 const val NUTRIENT_KEY_CARBS_G = "carbs_g"
@@ -11,7 +12,7 @@ const val MAX_CUSTOM_FOOD_ENERGY_KCAL_PER_100G = 900.0
 const val MAX_CUSTOM_FOOD_MACROS_G_PER_100G = 100.0
 
 fun isCustomId(id: String): Boolean {
-    return id.startsWith(CUSTOM_FOOD_ID_PREFIX)
+    return id.startsWith(CUSTOM_FOOD_ID_PREFIX) || id.startsWith(BUNDLED_FOOD_ID_PREFIX)
 }
 
 fun per100g(amount: Double, servingGrams: Double): Double {

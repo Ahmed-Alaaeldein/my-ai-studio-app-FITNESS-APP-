@@ -1,8 +1,8 @@
-- [x] 1. Update implementation_plan.md for Q1-Q5 and extract parseFlexibleDouble
-- [x] 2. Item 0 repo fixes: RecipeDao, RecipeRepository, SaveFailed, deleteRecipe, observeRecipeFoodIds
-- [x] 3. Navigation & routing: Screen.RecipeEditor, MainScreen, AppViewModelProvider, FoodDetailVM
-- [x] 4. MyFoodsScreen & MyFoodsViewModel: Create recipe action row and recipe edit routing
-- [x] 5. RecipeEditor: RecipePickerLogic, RecipeEditorViewModel, RecipeEditorScreen, strings.xml
-- [x] 6. Pure-JVM tests: RecipeEditorViewModelTest, RecipePickerLogicTest
-- [x] 7. Robolectric tests: RecipeRepositoryTest updates, RecipeRepoFixesTest, RecipeEditorScreenTest, MyFoodsRecipeRoutingTest
-- [x] 8. Run pure-JVM tests, verify clean-code checklist, update CHANGELOG.md
+- [x] 1. Item 0 housekeeping: RecipeEditorViewModel, RecipeRepository, tests
+- [x] 2. Room v5 schema: BundledRecipeLogEntity, BundledRecipeDao, CustomFoodDatabase, 5.json, Backup hashes
+- [x] 3. Bundled domain: BundledPackParser, BundledImportPlan, isCustomId
+- [x] 4. Pure-JVM tests: BundledPackParserTest, BundledImportPlanTest
+- [x] 5. Importer & wiring: BundledImporter, RecipeRepository helper, AppContainer, WorkoutFitnessApplication, assets
+- [x] 6. Robolectric tests: BundledImporterTest, CustomDbMig4To5Test, BundledBackupTest
+- [x] 7. Run pure-JVM tests & verify clean-code checklist
+- [x] 8. Update CHANGELOG.md (Phase 18C — Bundled recipes (loader))

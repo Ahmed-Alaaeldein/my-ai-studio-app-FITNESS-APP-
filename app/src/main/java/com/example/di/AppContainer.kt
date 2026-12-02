@@ -48,6 +48,7 @@ interface AppContainer {
     val nutritionTrendRepository: com.example.nutritiontrend.data.NutritionTrendRepository
     val savedMealsRepository: com.example.savedmeals.data.SavedMealsRepository
     val recipeRepository: com.example.recipes.data.RecipeRepository
+    val bundledRecipeImporter: com.example.recipes.bundled.data.BundledImporter
 }
 
 class DefaultAppContainer(private val context: Context) : AppContainer {
@@ -201,6 +202,17 @@ class DefaultAppContainer(private val context: Context) : AppContainer {
         com.example.recipes.data.DefaultRecipeRepository(
             database = customFoodDatabase,
             recipeDao = customFoodDatabase.recipeDao(),
+            customFoodsRepository = customFoodsRepository,
+            foodsRepository = foodsRepository
+        )
+    }
+
+    override val bundledRecipeImporter: com.example.recipes.bundled.data.BundledImporter by lazy {
+        com.example.recipes.bundled.data.BundledImporter(
+            assetManager = context.assets,
+            database = customFoodDatabase,
+            recipeDao = customFoodDatabase.recipeDao(),
+            bundledRecipeDao = customFoodDatabase.bundledRecipeDao(),
             customFoodsRepository = customFoodsRepository,
             foodsRepository = foodsRepository
         )

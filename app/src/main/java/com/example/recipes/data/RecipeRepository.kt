@@ -105,6 +105,143 @@ private class RecipeRollbackSignal(
     cause: Throwable? = null
 ) : RuntimeException(cause)
 
+internal sealed interface PreparedRecipeSave {
+    data class Ready(
+        val customFoodDraft: CustomFoodDraft,
+        val resolvedFoods: Map<String, FoodEntity>
+    ) : PreparedRecipeSave
+
+    data class Rejected(val error: SaveRecipeResult) : PreparedRecipeSave
+}
+
+internal suspend fun prepareRecipeSavePayload(
+    draft: RecipeDraft,
+    existingFoodId: String?,
+    foodsRepository: FoodsRepository
+): PreparedRecipeSave {
+    val ruleErrors = validateRecipeDraft(
+        name = draft.name,
+        ingredients = draft.ingredients.map { RecipeRuleIngredient(it.foodId, it.grams) },
+        servings = draft.servings,
+        cookedWeightG = draft.cookedWeightG,
+        selfFoodId = existingFoodId
+    )
+    if (ruleErrors.isNotEmpty()) {
+        return PreparedRecipeSave.Rejected(mapRecipeRuleErrorToSaveResult(ruleErrors.first()))
+    }
+
+    val distinctIngredientIds = draft.ingredients.map { it.foodId }.distinct()
+    val resolvedFoods = fetchRecipeFoodsChunked(distinctIngredientIds, foodsRepository)
+    val missingFoodIds = distinctIngredientIds.filterNot { resolvedFoods.containsKey(it) }
+    if (missingFoodIds.isNotEmpty()) {
+        return PreparedRecipeSave.Rejected(SaveRecipeResult.UnavailableIngredients(missingFoodIds))
+    }
+
+    val nutrientRows = fetchRecipeNutrientsChunked(distinctIngredientIds, foodsRepository)
+    val nutrientsByFood = HashMap<String, MutableMap<String, Double>>()
+    for (row in nutrientRows) {
+        if (!row.amountPer100g.isFinite() || row.amountPer100g < 0.0) continue
+        nutrientsByFood.getOrPut(row.foodId) { LinkedHashMap() }[row.nutrientKey] = row.amountPer100g
+    }
+
+    val calculation = calculateRecipeNutrients(
+        ingredients = draft.ingredients.map { ing ->
+            RecipeIngredientCalculationInput(
+                foodId = ing.foodId,
+                grams = ing.grams,
+                nutrientsPer100g = nutrientsByFood[ing.foodId] ?: emptyMap()
+            )
+        },
+        servings = draft.servings,
+        cookedWeightG = draft.cookedWeightG
+    )
+
+    val energyPer100g = calculation.nutrientsPer100g[NUTRIENT_KEY_ENERGY_KCAL]
+    if (energyPer100g == null || energyPer100g < 0.0) {
+        return PreparedRecipeSave.Rejected(SaveRecipeResult.NoEnergyData)
+    }
+    if (energyPer100g > MAX_CUSTOM_FOOD_ENERGY_KCAL_PER_100G) {
+        return PreparedRecipeSave.Rejected(SaveRecipeResult.EnergyTooHigh)
+    }
+    val proteinPer100g = calculation.nutrientsPer100g[NUTRIENT_KEY_PROTEIN_G] ?: 0.0
+    val carbsPer100g = calculation.nutrientsPer100g[NUTRIENT_KEY_CARBS_G] ?: 0.0
+    val fatPer100g = calculation.nutrientsPer100g[NUTRIENT_KEY_FAT_G] ?: 0.0
+    if ((proteinPer100g + carbsPer100g + fatPer100g) > MAX_CUSTOM_FOOD_MACROS_G_PER_100G) {
+        return PreparedRecipeSave.Rejected(SaveRecipeResult.MacrosExceed100g)
+    }
+
+    val customFoodDraft = CustomFoodDraft(
+        name = draft.name.trim(),
+        category = RECIPE_CATEGORY,
+        note = null,
+        barcode = null,
+        isSupplement = false,
+        supplementForm = null,
+        servingBasis = ServingBasis.PER_100G,
+        servingGrams = 100.0,
+        enteredNutrients = calculation.nutrientsPer100g,
+        exactPer100gNutrients = calculation.nutrientsPer100g,
+        portions = listOf(
+            CustomPortionInput(
+                label = PORTION_LABEL_ONE_SERVING,
+                gramWeight = calculation.servingGrams
+            )
+        )
+    )
+
+    val customValidation = validateCustomFood(customFoodDraft)
+    if (!customValidation.isValid) {
+        return PreparedRecipeSave.Rejected(
+            SaveRecipeResult.RejectedByCustomFoodRules(customValidation.errors)
+        )
+    }
+
+    return PreparedRecipeSave.Ready(
+        customFoodDraft = customFoodDraft,
+        resolvedFoods = resolvedFoods
+    )
+}
+
+internal suspend fun fetchRecipeFoodsChunked(
+    foodIds: List<String>,
+    foodsRepository: FoodsRepository
+): Map<String, FoodEntity> {
+    if (foodIds.isEmpty()) return emptyMap()
+    val combined = LinkedHashMap<String, FoodEntity>(foodIds.size)
+    foodIds.distinct().chunked(DefaultRecipeRepository.SQL_BIND_CHUNK_SIZE).forEach { chunk ->
+        combined.putAll(foodsRepository.getFoodsByIds(chunk))
+    }
+    return combined
+}
+
+internal suspend fun fetchRecipeNutrientsChunked(
+    foodIds: List<String>,
+    foodsRepository: FoodsRepository
+): List<FoodNutrientAmount> {
+    if (foodIds.isEmpty()) return emptyList()
+    val combined = ArrayList<FoodNutrientAmount>()
+    foodIds.distinct().chunked(DefaultRecipeRepository.SQL_BIND_CHUNK_SIZE).forEach { chunk ->
+        combined.addAll(foodsRepository.getNutrientsForFoodIds(chunk))
+    }
+    return combined
+}
+
+private fun mapRecipeRuleErrorToSaveResult(error: RecipeRuleValidationError): SaveRecipeResult = when (error) {
+    RecipeRuleValidationError.EmptyName -> SaveRecipeResult.InvalidName
+    RecipeRuleValidationError.EmptyIngredients -> SaveRecipeResult.EmptyIngredients
+    RecipeRuleValidationError.TooManyIngredients -> SaveRecipeResult.TooManyIngredients
+    is RecipeRuleValidationError.InvalidIngredientGrams ->
+        SaveRecipeResult.InvalidGrams(error.foodId, error.grams)
+    is RecipeRuleValidationError.InvalidServings ->
+        SaveRecipeResult.InvalidServings(error.servings)
+    is RecipeRuleValidationError.InvalidCookedWeight ->
+        SaveRecipeResult.InvalidCookedWeight(error.cookedWeightG)
+    is RecipeRuleValidationError.DuplicateIngredient ->
+        SaveRecipeResult.DuplicateIngredient(error.foodId)
+    is RecipeRuleValidationError.SelfReferencingIngredient ->
+        SaveRecipeResult.SelfReference(error.foodId)
+}
+
 class DefaultRecipeRepository(
     private val database: CustomFoodDatabase,
     private val recipeDao: RecipeDao,
@@ -121,89 +258,23 @@ class DefaultRecipeRepository(
 
     override suspend fun saveRecipe(draft: RecipeDraft, existingFoodId: String?): SaveRecipeResult =
         withContext(ioDispatcher) {
-            val existingRecipe = if (existingFoodId != null) {
-                recipeDao.getRecipeByFoodId(existingFoodId)
-                    ?: return@withContext SaveRecipeResult.RecipeNotFound
-            } else {
-                null
-            }
-
-            val ruleErrors = validateRecipeDraft(
-                name = draft.name,
-                ingredients = draft.ingredients.map { RecipeRuleIngredient(it.foodId, it.grams) },
-                servings = draft.servings,
-                cookedWeightG = draft.cookedWeightG,
-                selfFoodId = existingFoodId
-            )
-            if (ruleErrors.isNotEmpty()) {
-                return@withContext mapRuleError(ruleErrors.first())
-            }
-
-            val distinctIngredientIds = draft.ingredients.map { it.foodId }.distinct()
-            val resolvedFoods = fetchFoodsChunked(distinctIngredientIds)
-            val missingFoodIds = distinctIngredientIds.filterNot { resolvedFoods.containsKey(it) }
-            if (missingFoodIds.isNotEmpty()) {
-                return@withContext SaveRecipeResult.UnavailableIngredients(missingFoodIds)
-            }
-
-            val nutrientRows = fetchNutrientsChunked(distinctIngredientIds)
-            val nutrientsByFood = HashMap<String, MutableMap<String, Double>>()
-            for (row in nutrientRows) {
-                if (!row.amountPer100g.isFinite() || row.amountPer100g < 0.0) continue
-                nutrientsByFood.getOrPut(row.foodId) { LinkedHashMap() }[row.nutrientKey] = row.amountPer100g
-            }
-
-            val calculation = calculateRecipeNutrients(
-                ingredients = draft.ingredients.map { ing ->
-                    RecipeIngredientCalculationInput(
-                        foodId = ing.foodId,
-                        grams = ing.grams,
-                        nutrientsPer100g = nutrientsByFood[ing.foodId] ?: emptyMap()
-                    )
-                },
-                servings = draft.servings,
-                cookedWeightG = draft.cookedWeightG
-            )
-
-            val energyPer100g = calculation.nutrientsPer100g[NUTRIENT_KEY_ENERGY_KCAL]
-            if (energyPer100g == null || energyPer100g < 0.0) {
-                return@withContext SaveRecipeResult.NoEnergyData
-            }
-            if (energyPer100g > MAX_CUSTOM_FOOD_ENERGY_KCAL_PER_100G) {
-                return@withContext SaveRecipeResult.EnergyTooHigh
-            }
-            val proteinPer100g = calculation.nutrientsPer100g[NUTRIENT_KEY_PROTEIN_G] ?: 0.0
-            val carbsPer100g = calculation.nutrientsPer100g[NUTRIENT_KEY_CARBS_G] ?: 0.0
-            val fatPer100g = calculation.nutrientsPer100g[NUTRIENT_KEY_FAT_G] ?: 0.0
-            if ((proteinPer100g + carbsPer100g + fatPer100g) > MAX_CUSTOM_FOOD_MACROS_G_PER_100G) {
-                return@withContext SaveRecipeResult.MacrosExceed100g
-            }
-
-            val customFoodDraft = CustomFoodDraft(
-                name = draft.name.trim(),
-                category = RECIPE_CATEGORY,
-                note = null,
-                barcode = null,
-                isSupplement = false,
-                supplementForm = null,
-                servingBasis = ServingBasis.PER_100G,
-                servingGrams = 100.0,
-                enteredNutrients = calculation.nutrientsPer100g,
-                exactPer100gNutrients = calculation.nutrientsPer100g,
-                portions = listOf(
-                    CustomPortionInput(
-                        label = PORTION_LABEL_ONE_SERVING,
-                        gramWeight = calculation.servingGrams
-                    )
-                )
-            )
-
-            val customValidation = validateCustomFood(customFoodDraft)
-            if (!customValidation.isValid) {
-                return@withContext SaveRecipeResult.RejectedByCustomFoodRules(customValidation.errors)
-            }
-
             try {
+                val existingRecipe = if (existingFoodId != null) {
+                    recipeDao.getRecipeByFoodId(existingFoodId)
+                        ?: return@withContext SaveRecipeResult.RecipeNotFound
+                } else {
+                    null
+                }
+
+                val prepared = when (
+                    val payload = prepareRecipeSavePayload(draft, existingFoodId, foodsRepository)
+                ) {
+                    is PreparedRecipeSave.Ready -> payload
+                    is PreparedRecipeSave.Rejected -> return@withContext payload.error
+                }
+                val customFoodDraft = prepared.customFoodDraft
+                val resolvedFoods = prepared.resolvedFoods
+
                 val savedId = database.withTransaction {
                     val now = clock.millis()
                     val verifiedExistingRecipe = if (existingFoodId != null) {
@@ -229,8 +300,8 @@ class DefaultRecipeRepository(
                         foodId = resolvedFoodId,
                         servings = draft.servings,
                         cookedWeightG = draft.cookedWeightG,
-                        source = verifiedExistingRecipe?.source ?: "USER",
-                        isEstimate = verifiedExistingRecipe?.isEstimate ?: 0,
+                        source = "USER",
+                        isEstimate = 0,
                         createdAt = verifiedExistingRecipe?.createdAt ?: existingRecipe?.createdAt ?: now,
                         updatedAt = now
                     )
@@ -304,37 +375,6 @@ class DefaultRecipeRepository(
     override fun observeRecipeFoodIds(): Flow<Set<String>> =
         recipeDao.observeRecipeFoodIds().map { it.toSet() }
 
-    private suspend fun fetchFoodsChunked(foodIds: List<String>): Map<String, FoodEntity> {
-        if (foodIds.isEmpty()) return emptyMap()
-        val combined = LinkedHashMap<String, FoodEntity>(foodIds.size)
-        foodIds.distinct().chunked(SQL_BIND_CHUNK_SIZE).forEach { chunk ->
-            combined.putAll(foodsRepository.getFoodsByIds(chunk))
-        }
-        return combined
-    }
-
-    private suspend fun fetchNutrientsChunked(foodIds: List<String>): List<FoodNutrientAmount> {
-        if (foodIds.isEmpty()) return emptyList()
-        val combined = ArrayList<FoodNutrientAmount>()
-        foodIds.distinct().chunked(SQL_BIND_CHUNK_SIZE).forEach { chunk ->
-            combined.addAll(foodsRepository.getNutrientsForFoodIds(chunk))
-        }
-        return combined
-    }
-
-    private fun mapRuleError(error: RecipeRuleValidationError): SaveRecipeResult = when (error) {
-        RecipeRuleValidationError.EmptyName -> SaveRecipeResult.InvalidName
-        RecipeRuleValidationError.EmptyIngredients -> SaveRecipeResult.EmptyIngredients
-        RecipeRuleValidationError.TooManyIngredients -> SaveRecipeResult.TooManyIngredients
-        is RecipeRuleValidationError.InvalidIngredientGrams ->
-            SaveRecipeResult.InvalidGrams(error.foodId, error.grams)
-        is RecipeRuleValidationError.InvalidServings ->
-            SaveRecipeResult.InvalidServings(error.servings)
-        is RecipeRuleValidationError.InvalidCookedWeight ->
-            SaveRecipeResult.InvalidCookedWeight(error.cookedWeightG)
-        is RecipeRuleValidationError.DuplicateIngredient ->
-            SaveRecipeResult.DuplicateIngredient(error.foodId)
-        is RecipeRuleValidationError.SelfReferencingIngredient ->
-            SaveRecipeResult.SelfReference(error.foodId)
-    }
+    private suspend fun fetchFoodsChunked(foodIds: List<String>): Map<String, FoodEntity> =
+        fetchRecipeFoodsChunked(foodIds, foodsRepository)
 }

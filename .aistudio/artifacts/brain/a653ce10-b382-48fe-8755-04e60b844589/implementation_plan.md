@@ -1,72 +1,121 @@
-# Phase 18B (Part 2) — Recipe Editor UI & Repository Finalization
+# Phase 18C (Part 1) — Bundled Recipes Loader (Data Layer)
 
-Adds the end-to-end Recipe Editor experience so users can compose multi-ingredient recipes, inspect live per-serving and per-100g nutrition previews, edit existing recipes safely with past-entry warnings, and launch recipe creation and editing from **My foods** and **Food detail**—backed by targeted repository hardening fixes.
+Adds an automated bundled recipes loader that ingests packed dish assets (`packId="egypt"`, `dataVersion=1`) on app startup once USDA food import completes, persisting them atomically as estimate recipes (`source = "BUNDLED"`, `is_estimate = 1`) with deterministic stable IDs (`custom_bundled_<key>`).
 
-## Confirmed Decisions & Conditions
+## User Review & Critical Decisions
 
-1. **Navigation Chrome Visibility**: Hide the bottom navigation bar and navigation rail on `recipe_editor` (`hideBottomBar` / `hideNavChrome`).
-2. **My Foods & Food Detail Routing**: Tapping a recipe card in **My foods** opens **Food detail**; tapping the card's **Edit** icon or **Food detail**'s **Edit food** button routes IDs present in `observeRecipeFoodIds()` to `recipe_editor`.
-3. **My Foods Action Row**: Place **Create food** and **Create recipe** in a wrapped action row above the search bar so labels never truncate at `360 dp` and `fontScale = 2.0`. Recipe rows keep their existing layout and category text untouched.
-4. **Ingredient Search**: No debounce (`0 ms`), same minimum query length as Foods search, backed by `flatMapLatest` so stale results never overwrite newer queries.
-5. **Transaction Rollback Placement (Q1)**: Wrap the entire `database.withTransaction` call outside in `RecipeRepository.saveRecipe` so unexpected exceptions propagate through Room's rollback and map to `SaveRecipeResult.SaveFailed` (`CancellationException` always rethrown). Update the two negative-path tests in `RecipeRepositoryTest` to expect `SaveFailed` while keeping all full-rollback table assertions.
-6. **History Warning Without Diary Dependency (Q2)**: `RecipeEditorViewModel` takes no diary or saved-meals repository. Edit mode always shows the persistent notice (`"Changing this recipe also changes past diary entries and saved meals that use it."`) and always prompts for confirmation on Save. New recipes show neither.
-7. **Shared Decimal Parser (Q3)**: Pure move of `parseFlexibleDouble` (byte-identical body) to a shared top-level function with `CustomFoodFormUiState` delegating to it; used by both ingredient grams and cooked-weight fields, while servings accept digits only.
-8. **Picker Back & Focus Behavior (Q5)**: Ingredient picker opens in a full-screen dialog whose Back closes only the picker (editor `BackHandler` disabled while picker is open). Newly added ingredient grams fields are auto-focused and text-selected, and stay reachable above the IME via `imePadding()` in landscape.
+> [!IMPORTANT]
+> The plan below follows all specifications. Since the user prompt sets all design parameters and no questions are pending, execution begins upon saying `"go"` (or directly in the implementation phase).
 
 ---
 
 ## 1. Overview & Core Concept
 
-- **What It Does**: Users create or edit multi-ingredient recipes (1–40 ingredients across USDA, custom foods, and nested recipes), enter decimal grams (`12.5` or `12,5`), set servings (`1–100`) and optional cooked weight, inspect live per-serving and per-100 g nutrition previews, and save atomically.
-- **Key Value**: Live in-memory nutrition recalculation per keystroke paired with atomic multi-table persistence and clear, actionable error handling.
+- **What It Does**: Reads packed recipe assets (`assets/recipes/egypt/manifest.json` and `recipes.jsonl`), runs an idempotent import decision engine against the `bundled_recipe_log` and `recipes` tables, and creates/updates bundled recipes without overwriting user-edited (`source = "USER"`) or user-deleted dishes.
+- **Key Value**: Delivers curated starter recipes to users out-of-the-box while preserving user autonomy (edits turn dishes into user recipes; deletions are permanent).
 
 ---
 
-## 2. User Experience & Visual Design
+## 2. Technical Architecture & Step 0 Details
 
-- **Key User Flows**: Create from **My foods** → add ingredients via full-screen searchable picker dialog → adjust auto-focused grams & servings/cooked weight → inspect inline preview → save and see snackbar confirmation. Edit via **My foods** Edit icon or **Food detail** Edit button → see persistent history notice, any missing-ingredient warning, and confirmation dialog on save.
-- **Responsive & Accessible Design**: Uses Material 3 tokens (`MaterialTheme.colorScheme`), `ScreenMaxWidth`, `imePadding()`, `bringIntoViewRequester`, non-sticky inline preview card, scrollable `Dialog` confirmations (`widthIn(max = 480.dp)`), and disabled controls while `isSaving`.
+### a) Exact New and Edited File List
+- **New Files**:
+  - `app/src/main/java/com/example/recipes/bundled/data/BundledRecipeLogEntity.kt` (Room entity for `bundled_recipe_log`)
+  - `app/src/main/java/com/example/recipes/bundled/data/BundledRecipeDao.kt` (DAO for tombstone/log queries)
+  - `app/src/main/java/com/example/recipes/bundled/domain/BundledPackParser.kt` (Pure asset manifest & JSONL parser)
+  - `app/src/main/java/com/example/recipes/bundled/domain/BundledImportPlan.kt` (Pure decision function & action enum)
+  - `app/src/main/java/com/example/recipes/bundled/data/BundledRecipeImporter.kt` (Mutex-guarded background importer)
+  - `app/schemas/com.example.customfoods.data.CustomFoodDatabase/5.json` (Exported schema JSON v5)
+  - `app/src/test/java/com/example/recipes/bundled/BundledPackParserTest.kt` (Pure-JVM parser tests)
+  - `app/src/test/java/com/example/recipes/bundled/BundledImportPlanTest.kt` (Pure-JVM decision logic tests)
+  - `app/src/test/java/com/example/recipes/bundled/BundledImporterTest.kt` (Robolectric importer tests)
+  - `app/src/test/java/com/example/recipes/data/CustomDbMig4To5Test.kt` (Migration test helper test v4→v5)
+  - `app/src/test/java/com/example/recipes/data/BundledBackupTest.kt` (Backup round-trip test for v5 schema and log retention)
+  - `app/src/main/assets/recipes/egypt/manifest.json` (Stub manifest)
+  - `app/src/main/assets/recipes/egypt/recipes.jsonl` (Stub recipes jsonl using `usda_oats` and `usda_water`)
+- **Edited Files**:
+  - `app/src/main/java/com/example/customfoods/data/CustomFoodDatabase.kt` (Increment version to 5, add `BundledRecipeLogEntity`, add AutoMigration `4->5`, add `bundledRecipeDao()`)
+  - `app/src/main/java/com/example/backup/data/BackupRestoreEngine.kt` (Add v5 schema hash to `KNOWN_CUSTOM_FOOD_DB_SCHEMA_HASHES`)
+  - `app/src/main/java/com/example/recipes/data/RecipeRepository.kt` (Extract shared helper method for rule validation, calculation, and custom food draft creation without altering public interface)
+  - `app/src/main/java/com/example/di/AppContainer.kt` & `DefaultAppContainer` (Add `bundledRecipeImporter` property)
+  - `app/src/main/java/com/example/WorkoutFitnessApplication.kt` (Trigger `bundledRecipeImporter.importAllPacks()` upon `foodsRepository.initializeDatabase()` success)
+  - `app/src/test/java/com/example/recipes/data/CustomDbHashesTest.kt` (Verifies v5 hash)
 
----
+### b) Entity, DAO & AutoMigration Diff
+- **`BundledRecipeLogEntity`**:
+  ```kotlin
+  @Entity(tableName = "bundled_recipe_log")
+  data class BundledRecipeLogEntity(
+      @PrimaryKey @ColumnInfo(name = "recipe_key") val recipeKey: String,
+      @ColumnInfo(name = "pack_id") val packId: String,
+      @ColumnInfo(name = "food_id") val foodId: String,
+      @ColumnInfo(name = "imported_version") val importedVersion: Int,
+      @ColumnInfo(name = "imported_at") val importedAt: Long
+  )
+  ```
+- **`BundledRecipeDao`**:
+  ```kotlin
+  @Dao
+  interface BundledRecipeDao {
+      @Query("SELECT * FROM bundled_recipe_log WHERE recipe_key = :key LIMIT 1")
+      suspend fun getLogByKey(key: String): BundledRecipeLogEntity?
 
-## 3. Technical Architecture & Verification Strategy
+      @Insert(onConflict = OnConflictStrategy.REPLACE)
+      suspend fun upsertLog(log: BundledRecipeLogEntity)
+  }
+  ```
+- **AutoMigration**: `AutoMigration(from = 4, to = 5)` in `CustomFoodDatabase`.
 
-```
-┌───────────────────────────┐       ┌──────────────────────────┐
-│       MyFoodsScreen       │       │     FoodDetailScreen     │
-│  [Create food][+ Recipe]  │       │       [Edit food]        │
-│   (row UI unchanged)      │       │ (observes ids if custom) │
-└─────────────┬─────────────┘       └────────────┬─────────────┘
-              │ foodId in observeRecipeFoodIds() │
-              └──────────────┬───────────────────┘
-                             ▼
-┌──────────────────────────────────────────────────────────────┐
-│               Navigation Host (recipe_editor)                │
-│           hideNavChrome = true · optional foodId             │
-└────────────────────────────┬─────────────────────────────────┘
-                             ▼
-┌──────────────────────────────────────────────────────────────┐
-│                    RecipeEditorViewModel                     │
-│  • State survives rotation; unsaved drafts lost on process   │
-│    death (no SavedStateHandle draft serialization)           │
-│  • Cached ingredient nutrients + calculateRecipeNutrients    │
-│  • Picker search (flatMapLatest, 0 ms) + RecipePickerLogic   │
-│  • Exhaustive SaveRecipeResult -> distinct message keys      │
-└──────────────┬───────────────────────────────┬───────────────┘
-               ▼                               ▼
-┌──────────────────────────────┐ ┌─────────────────────────────┐
-│       RecipeRepository       │ │       FoodsRepository       │
-│  • observeRecipeFoodIds()    │ │  • searchFoods              │
-│  • loadRecipe / saveRecipe   │ │  • getNutrientsForFoodIds   │
-│  • deleteRecipe(): Boolean   │ └─────────────────────────────┘
-│  • SaveFailed outside tx     │
-└──────────────┬───────────────┘
-               ▼
-┌──────────────────────────────┐
-│  CustomFoodDatabase (Room)   │
-│  recipes + recipe_ingredients│
-└──────────────────────────────┘
-```
+### c) Pure Decision Function & Action Enum
+- **Action Enum**:
+  ```kotlin
+  enum class BundledImportAction {
+      CREATE, UPDATE, SKIP_UP_TO_DATE, SKIP_USER_OWNED, SKIP_DELETED, SKIP_COLLISION
+  }
+  ```
+- **Pure Function Signature**:
+  ```kotlin
+  fun decideBundledImportAction(
+      recipe: BundledRecipeInput,
+      manifestVersion: Int,
+      logRow: BundledRecipeLogEntity?,
+      existingRecipe: RecipeEntity?,
+      existingCustomFood: CustomFoodEntity?,
+      stableId: String
+  ): BundledImportAction
+  ```
 
-- **Pure-JVM Tests**: `RecipeEditorViewModelTest` (covers clean init, caching, zero-repo-call preview recomputation, partial-energy/cooked-weight notices, blocking rules, exhaustive `SaveRecipeResult` mapping, unavailable ingredients, double-submit guard, dirty/clean back, edit load & missing recipe, edit confirmation), `RecipePickerLogicTest` (self/already-added exclusion, 40-ingredient cap), and `ResourceWhitespaceTest`.
-- **Robolectric Tests (compile & verify in Android Studio)**: `RecipeRepositoryTest` (updated rollback assertions), `RecipeRepoFixesTest` (delete plain custom food `false`, `SaveFailed` rollback, `observeRecipeFoodIds`), `RecipeEditorScreenTest` (create/save portrait & landscape, picker Back isolation, dirty/edit confirm dialogs, auto-focus + selection + IME reachability, `fontScale = 2.0`, `isSaving` disabled controls), and `MyFoodsRecipeRoutingTest` (routing for recipes vs plain custom foods, no `observeRecipeFoodIds` subscription on USDA `FoodDetail`).
+### d) Helper Extraction & ID Verification
+- **Shared Helper**: Extract validation, nutrient calculation, and `CustomFoodDraft` building from `DefaultRecipeRepository.saveRecipe` into a private/internal helper `prepareRecipeSavePayload(...)` called by both `saveRecipe` and `BundledRecipeImporter`. `RecipeRepository` public interface remains untouched.
+- **`saveCustomFoodWithResult` Verification**: Confirmed that calling `customFoodsRepository.saveCustomFoodWithResult(draft, existingId = stableId)` when `stableId` (`custom_bundled_<key>`) does not exist inserts a new custom food with exactly that `stableId`.
+
+### e) Startup Trigger & Ordering
+- **Trigger**: In `WorkoutFitnessApplication.onCreate`, inside the background coroutine scope after `container.foodsRepository.initializeDatabase()` completes successfully, call `container.bundledRecipeImporter.importAllPacks()`.
+- **Concurrency & Robustness**: Guarded with a `Mutex` in `BundledRecipeImporter` so multiple calls never overlap. Uses `Dispatchers.IO`, catches errors per dish so one failure does not abort others, and rethrows `CancellationException`.
+
+### f) Test List & Name Lengths
+1. `BundledPackParserTest` (Pure JVM, 21 chars):
+   - `validManifestAndJsonlParsedCorrectly` (34)
+   - `malformedJsonLineSkippedAndCounted` (35)
+   - `invalidKeyFormatSkipped` (25)
+   - `missingFieldsOrOptionalCookedWeight` (35)
+2. `BundledImportPlanTest` (Pure JVM, 21 chars):
+   - `decisionCreateWhenNoLogAndNoFood` (31)
+   - `decisionUpdateWhenVersionOlder` (29)
+   - `decisionSkipUpToDateWhenVersionEqual` (33)
+   - `decisionSkipUserOwnedWhenSourceUser` (33)
+   - `decisionSkipDeletedWhenLogExistsButNoRecipe` (41)
+   - `decisionSkipCollisionWhenFoodExistsWithoutLog` (44)
+3. `BundledImporterTest` (Robolectric, 19 chars):
+   - `importerCreatesDishAndLogAtomically` (35)
+   - `importerIsIdempotentOnSecondRun` (31)
+   - `importerUpdatesVersionButPreservesCreatedTimestamp` (49)
+   - `importerSkipsUserEditedDish` (29)
+   - `importerNeverResurrectsDeletedDish` (34)
+   - `importerRollsBackSingleDishFailureAndContinues` (44)
+4. `CustomDbMig4To5Test` (Robolectric, 19 chars):
+   - `migratesVersion4To5AndInitializesTombstoneTable` (45)
+5. `BundledBackupTest` (Robolectric, 19 chars):
+   - `v4BackupRestoresIntoV5AppAndRetainsLog` (38)
+
+*Longest test path*: `com.example.recipes.bundled.BundledImporterTest.importerRollsBackSingleDishFailureAndContinues` (104 chars, well within 230 limit).
