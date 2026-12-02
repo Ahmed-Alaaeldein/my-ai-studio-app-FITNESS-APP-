@@ -20,6 +20,9 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.atomic.AtomicInteger
+
 @OptIn(ExperimentalCoroutinesApi::class)
 class RestTimerControllerTest {
 
@@ -28,9 +31,10 @@ class RestTimerControllerTest {
     }
 
     private class FakeVibrator : RestTimerVibrator {
-        var count: Int = 0
+        private val _count = AtomicInteger(0)
+        val count: Int get() = _count.get()
         override fun vibrateRestOver() {
-            count++
+            _count.incrementAndGet()
         }
     }
 
@@ -267,5 +271,99 @@ class RestTimerControllerTest {
             snapshots
         )
         assertTrue(controller.state.value is RestTimerState.Running)
+    }
+
+    @Test
+    fun backgroundExpiryThenResumeDoesNotVibrate() {
+        val clock = FakeTimeSource(0L)
+        val vibrator = FakeVibrator()
+        val controller = DefaultRestTimerController(FakeRestSettings(vibrate = true), clock, vibrator)
+
+        controller.start(10)
+        clock.nowMillis = 15_000L
+
+        assertEquals(RestTimerState.Finished, controller.syncExpired(allowVibrate = false))
+        assertEquals(0, vibrator.count)
+
+        assertEquals(RestTimerState.Finished, controller.syncExpired(allowVibrate = true))
+        assertEquals(0, vibrator.count)
+    }
+
+    @Test
+    fun expiryWithVibrateSettingOffDoesNotVibrate() {
+        val clock = FakeTimeSource(0L)
+        val vibrator = FakeVibrator()
+        val settings = FakeRestSettings(vibrate = false)
+        val controller = DefaultRestTimerController(settings, clock, vibrator)
+
+        controller.start(10)
+        clock.nowMillis = 10_000L
+        assertEquals(RestTimerState.Finished, controller.syncExpired(allowVibrate = true))
+        assertEquals(0, vibrator.count)
+
+        settings.setRestTimerVibrate(true)
+        assertEquals(RestTimerState.Finished, controller.syncExpired(allowVibrate = true))
+        assertEquals(0, vibrator.count)
+    }
+
+    @Test
+    fun twoConcurrentSyncExpiredCallsVibrateOnce() {
+        val clock = FakeTimeSource(0L)
+        val vibrator = FakeVibrator()
+        val controller = DefaultRestTimerController(FakeRestSettings(vibrate = true), clock, vibrator)
+
+        controller.start(10)
+        clock.nowMillis = 10_000L
+
+        val ready = CountDownLatch(2)
+        val startGate = CountDownLatch(1)
+        val t1 = Thread {
+            ready.countDown()
+            startGate.await()
+            controller.syncExpired(allowVibrate = true)
+        }
+        val t2 = Thread {
+            ready.countDown()
+            startGate.await()
+            controller.syncExpired(allowVibrate = true)
+        }
+        t1.start()
+        t2.start()
+        ready.await()
+        startGate.countDown()
+        t1.join()
+        t2.join()
+
+        assertEquals(RestTimerState.Finished, controller.state.value)
+        assertEquals(1, vibrator.count)
+    }
+
+    @Test
+    fun twoCountdownCollectorsAtExpiryVibrateOnce() = runTest {
+        val clock = FakeTimeSource(0L)
+        val vibrator = FakeVibrator()
+        val controller = DefaultRestTimerController(FakeRestSettings(vibrate = true), clock, vibrator)
+        controller.start(5)
+
+        val snapsA = mutableListOf<RestTimerUiSnapshot>()
+        val snapsB = mutableListOf<RestTimerUiSnapshot>()
+        val jobA = launch {
+            controller.observeCountdown(isResumed = { true }, tickMillis = 250L).toList(snapsA)
+        }
+        val jobB = launch {
+            controller.observeCountdown(isResumed = { true }, tickMillis = 250L).toList(snapsB)
+        }
+        runCurrent()
+
+        clock.nowMillis = 5_000L
+        advanceTimeBy(250L)
+        runCurrent()
+
+        assertEquals(RestTimerState.Finished, controller.state.value)
+        assertEquals(1, vibrator.count)
+        assertEquals(RestTimerUiSnapshot.Finished, snapsA.last())
+        assertEquals(RestTimerUiSnapshot.Finished, snapsB.last())
+        jobA.cancel()
+        jobB.cancel()
     }
 }

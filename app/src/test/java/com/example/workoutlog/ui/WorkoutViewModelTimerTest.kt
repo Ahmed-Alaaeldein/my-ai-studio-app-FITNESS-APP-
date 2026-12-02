@@ -128,7 +128,8 @@ class WorkoutViewModelTimerTest {
 
     private fun buildVm(
         repo: FakeWorkoutLogRepository = FakeWorkoutLogRepository(),
-        settings: FakeAppSettings = FakeAppSettings()
+        settings: FakeAppSettings = FakeAppSettings(),
+        logError: ((String, Throwable) -> Unit)? = null
     ): Pair<WorkoutViewModel, DefaultRestTimerController> {
         val controller = DefaultRestTimerController(
             appSettings = settings,
@@ -137,13 +138,24 @@ class WorkoutViewModelTimerTest {
             },
             vibrator = NoOpRestTimerVibrator
         )
-        val vm = WorkoutViewModel(
-            savedStateHandle = SavedStateHandle(mapOf("epochDay" to 20_000L)),
-            workoutLogRepository = repo,
-            appSettings = settings,
-            routineRepository = null,
-            restTimer = controller
-        )
+        val vm = if (logError != null) {
+            WorkoutViewModel(
+                savedStateHandle = SavedStateHandle(mapOf("epochDay" to 20_000L)),
+                workoutLogRepository = repo,
+                appSettings = settings,
+                routineRepository = null,
+                restTimer = controller,
+                logError = logError
+            )
+        } else {
+            WorkoutViewModel(
+                savedStateHandle = SavedStateHandle(mapOf("epochDay" to 20_000L)),
+                workoutLogRepository = repo,
+                appSettings = settings,
+                routineRepository = null,
+                restTimer = controller
+            )
+        }
         return vm to controller
     }
 
@@ -173,6 +185,32 @@ class WorkoutViewModelTimerTest {
 
     @Test
     fun addSetSkipsTimerWhenRepoThrows() = runTest(testDispatcher) {
+        val repo = FakeWorkoutLogRepository().apply { shouldThrowOnAddSet = true }
+        val settings = FakeAppSettings(autoStart = true)
+        val recorded = mutableListOf<Pair<String, Throwable>>()
+        val (vm, controller) = buildVm(repo, settings) { msg, t -> recorded.add(msg to t) }
+
+        vm.addSet(1L, SuggestedSetValues(weightKg = 60.0, reps = 8, durationSeconds = null))
+        assertEquals(RestTimerState.Idle, controller.state.value)
+        assertEquals(1, recorded.size)
+    }
+
+    @Test
+    fun addSetLogsFailureWhenRepoThrows() = runTest(testDispatcher) {
+        val repo = FakeWorkoutLogRepository().apply { shouldThrowOnAddSet = true }
+        val settings = FakeAppSettings(autoStart = true)
+        val recorded = mutableListOf<Pair<String, Throwable>>()
+        val (vm, controller) = buildVm(repo, settings) { msg, t -> recorded.add(msg to t) }
+
+        vm.addSet(1L, SuggestedSetValues(weightKg = 60.0, reps = 8, durationSeconds = null))
+        assertEquals(RestTimerState.Idle, controller.state.value)
+        assertEquals(1, recorded.size)
+        assertTrue(recorded[0].second is IllegalStateException)
+        assertEquals("DB write failed", recorded[0].second.message)
+    }
+
+    @Test
+    fun addSetDefaultLogDoesNotCrashOnJvm() = runTest(testDispatcher) {
         val repo = FakeWorkoutLogRepository().apply { shouldThrowOnAddSet = true }
         val settings = FakeAppSettings(autoStart = true)
         val (vm, controller) = buildVm(repo, settings)

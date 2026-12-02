@@ -5,10 +5,13 @@ Newest phase first. Seeded from phase reviews; earlier phases (before 12H) are n
 Added
 - In-app rest timer on Workout with auto-start when logging sets, manual header timer button, bottom bar (`m:ss`, `-15`, `+15`, `Skip`), and `Rest over` / `Dismiss` state
 - Rest timer settings card (`Auto-start after set`, `Default duration` `-15`/`+15` stepper from 15 to 600 s defaulting to 90 s, `Vibrate when finished`)
-- One-shot vibration alert when a running timer finishes while the Workout screen is resumed (gated via `VIBRATE` permission)
+- One-shot vibration alert when a running timer finishes while the app is resumed (gated via `VIBRATE` permission)
+Fixed
+- Vibration now also fires when another tab or screen is open
+- Add-set failures are logged
 Technical
-- Added `TimeSource`, `RestTimerState`, `RestTimerController`, `RestTimerVibrator`, `RestTimerBar`, and `ic_timer`
-- Updated `AppSettings`, `BackupPreferenceRegistry`, `SettingsViewModel`, `SettingsScreen`, `WorkoutViewModel`, `WorkoutScreen`, `AppContainer`, `AppViewModelProvider`, `strings.xml`, and `AndroidManifest.xml`
+- Added `TimeSource`, `RestTimerState`, `RestTimerController`, `RestTimerVibrator`, `RestTimerBar`, `RestTimerAlertHost`, and `ic_timer`
+- Updated `AppSettings`, `BackupPreferenceRegistry`, `SettingsViewModel`, `SettingsScreen`, `WorkoutViewModel`, `WorkoutScreen`, `MainScreen`, `AppContainer`, `AppViewModelProvider`, `strings.xml`, and `AndroidManifest.xml`
 - Added settings keys: `rest_timer_auto_start`, `rest_timer_default_seconds`, `rest_timer_vibrate`
 - Added normal `android.permission.VIBRATE` permission
 - Timer state is in-memory only, lost on process death

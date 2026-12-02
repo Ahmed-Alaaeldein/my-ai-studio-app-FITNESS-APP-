@@ -45,7 +45,6 @@ import androidx.compose.material3.TabRow
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -62,8 +61,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.R
@@ -78,6 +75,7 @@ import com.example.workoutlog.data.WorkoutSetEntity
 import com.example.workoutlog.domain.LastTimeData
 import com.example.workoutlog.domain.formatWeightDisplay
 import com.example.workoutlog.timer.RestTimerUiSnapshot
+import com.example.workoutlog.timer.rememberRestTimerResumedState
 import com.example.workouts.domain.toDisplayExerciseName
 import kotlinx.coroutines.flow.flowOf
 import java.time.LocalDate
@@ -99,30 +97,10 @@ fun WorkoutScreen(
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val restTimer = viewModel.restTimer
     val lifecycleOwner = LocalLifecycleOwner.current
-    val isResumedRef = remember { mutableStateOf(false) }
-
-    DisposableEffect(restTimer, lifecycleOwner) {
-        restTimer?.syncExpired(allowVibrate = false)
-        isResumedRef.value = lifecycleOwner.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)
-        val observer = LifecycleEventObserver { _, event ->
-            when (event) {
-                Lifecycle.Event.ON_PAUSE -> isResumedRef.value = false
-                Lifecycle.Event.ON_RESUME -> {
-                    restTimer?.syncExpired(allowVibrate = false)
-                    isResumedRef.value = true
-                }
-                else -> Unit
-            }
-        }
-        lifecycleOwner.lifecycle.addObserver(observer)
-        onDispose {
-            isResumedRef.value = false
-            lifecycleOwner.lifecycle.removeObserver(observer)
-        }
-    }
+    val isResumed by rememberRestTimerResumedState(restTimer, lifecycleOwner)
 
     val timerSnapshot by remember(restTimer) {
-        restTimer?.observeCountdown(isResumed = { isResumedRef.value })
+        restTimer?.observeCountdown(isResumed = { isResumed })
             ?: flowOf(RestTimerUiSnapshot.Idle)
     }.collectAsStateWithLifecycle(initialValue = RestTimerUiSnapshot.Idle)
 
@@ -190,7 +168,7 @@ fun WorkoutScreen(
         RestTimerBar(
             snapshot = timerSnapshot,
             onAdjustSeconds = { delta ->
-                restTimer?.addSeconds(delta, allowVibrate = isResumedRef.value)
+                restTimer?.addSeconds(delta, allowVibrate = isResumed)
             },
             onSkip = { restTimer?.stop() },
             onDismiss = { restTimer?.dismissFinished() }

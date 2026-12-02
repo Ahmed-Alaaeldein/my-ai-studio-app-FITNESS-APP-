@@ -225,6 +225,11 @@ fun MainScreen(
         navBackStackEntry?.destination?.route == Screen.NutritionTrends.route ||
         navBackStackEntry?.destination?.route == Screen.RecipeEditor.route
 
+    com.example.workoutlog.timer.RestTimerAlertHost(
+        restTimer = app.container.restTimerController,
+        lifecycleOwner = lifecycleOwner
+    )
+
     MainShell(
         navController = navController,
         currentDestination = navBackStackEntry?.destination,

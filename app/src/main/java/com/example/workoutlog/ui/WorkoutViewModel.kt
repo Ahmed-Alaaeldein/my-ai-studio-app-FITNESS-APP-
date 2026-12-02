@@ -133,7 +133,13 @@ class WorkoutViewModel(
     private val workoutLogRepository: WorkoutLogRepository,
     private val appSettings: AppSettings,
     private val routineRepository: RoutineRepository? = null,
-    val restTimer: RestTimerController? = null
+    val restTimer: RestTimerController? = null,
+    private val logError: (String, Throwable) -> Unit = { msg, t ->
+        try {
+            android.util.Log.e("WorkoutViewModel", msg, t)
+        } catch (_: RuntimeException) {
+        }
+    }
 ) : ViewModel() {
 
     private val initialEpochDay: Long = run {
@@ -352,7 +358,8 @@ class WorkoutViewModel(
                 )
             } catch (e: CancellationException) {
                 throw e
-            } catch (_: Exception) {
+            } catch (e: Exception) {
+                logError("addSet failed", e)
                 return@launch
             }
             if (newId > 0L && appSettings.restTimerAutoStart.value) {
