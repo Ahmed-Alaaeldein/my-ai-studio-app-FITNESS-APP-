@@ -107,10 +107,39 @@ interface AppSettings {
     val muscleMappingMode: StateFlow<MuscleMappingMode>
         get() = MutableStateFlow(MuscleMappingMode.GROUPS)
     fun setMuscleMappingMode(mode: MuscleMappingMode) {}
+
+    val restTimerAutoStart: StateFlow<Boolean>
+        get() = MutableStateFlow(true)
+    fun setRestTimerAutoStart(enabled: Boolean) {}
+
+    val restTimerDefaultSeconds: StateFlow<Int>
+        get() = MutableStateFlow(DEFAULT_REST_TIMER_SECONDS)
+    fun setRestTimerDefaultSeconds(seconds: Int) {}
+
+    val restTimerVibrate: StateFlow<Boolean>
+        get() = MutableStateFlow(true)
+    fun setRestTimerVibrate(enabled: Boolean) {}
+
+    companion object {
+        const val REST_TIMER_MIN_SECONDS = 15
+        const val REST_TIMER_MAX_SECONDS = 600
+        const val REST_TIMER_STEP_SECONDS = 15
+        const val DEFAULT_REST_TIMER_SECONDS = 90
+
+        fun normalizeRestTimerSeconds(rawSeconds: Int): Int {
+            val clamped = rawSeconds.coerceIn(REST_TIMER_MIN_SECONDS, REST_TIMER_MAX_SECONDS)
+            return (((clamped + 7) / REST_TIMER_STEP_SECONDS) * REST_TIMER_STEP_SECONDS)
+                .coerceIn(REST_TIMER_MIN_SECONDS, REST_TIMER_MAX_SECONDS)
+        }
+    }
 }
 
-class DefaultAppSettings(context: Context) : AppSettings {
-    private val prefs: SharedPreferences = context.getSharedPreferences("app_settings", Context.MODE_PRIVATE)
+class DefaultAppSettings internal constructor(
+    private val prefs: SharedPreferences
+) : AppSettings {
+    constructor(context: Context) : this(
+        context.getSharedPreferences("app_settings", Context.MODE_PRIVATE)
+    )
 
     private val initialTheme: ThemeMode = run {
         val saved = prefs.getString(KEY_THEME_MODE, ThemeMode.LIGHT.name)
@@ -221,6 +250,39 @@ class DefaultAppSettings(context: Context) : AppSettings {
         if (_muscleMappingMode.value == mode) return
         _muscleMappingMode.value = mode
         prefs.edit().putString(KEY_MUSCLE_MAPPING_MODE, mode.name).apply()
+    }
+
+    private val _restTimerAutoStart = MutableStateFlow(
+        prefs.getBoolean(KEY_REST_TIMER_AUTO_START, true)
+    )
+    override val restTimerAutoStart: StateFlow<Boolean> = _restTimerAutoStart.asStateFlow()
+
+    override fun setRestTimerAutoStart(enabled: Boolean) {
+        _restTimerAutoStart.value = enabled
+        prefs.edit().putBoolean(KEY_REST_TIMER_AUTO_START, enabled).apply()
+    }
+
+    private val _restTimerDefaultSeconds = MutableStateFlow(
+        AppSettings.normalizeRestTimerSeconds(
+            prefs.getInt(KEY_REST_TIMER_DEFAULT_SECONDS, AppSettings.DEFAULT_REST_TIMER_SECONDS)
+        )
+    )
+    override val restTimerDefaultSeconds: StateFlow<Int> = _restTimerDefaultSeconds.asStateFlow()
+
+    override fun setRestTimerDefaultSeconds(seconds: Int) {
+        val normalized = AppSettings.normalizeRestTimerSeconds(seconds)
+        _restTimerDefaultSeconds.value = normalized
+        prefs.edit().putInt(KEY_REST_TIMER_DEFAULT_SECONDS, normalized).apply()
+    }
+
+    private val _restTimerVibrate = MutableStateFlow(
+        prefs.getBoolean(KEY_REST_TIMER_VIBRATE, true)
+    )
+    override val restTimerVibrate: StateFlow<Boolean> = _restTimerVibrate.asStateFlow()
+
+    override fun setRestTimerVibrate(enabled: Boolean) {
+        _restTimerVibrate.value = enabled
+        prefs.edit().putBoolean(KEY_REST_TIMER_VIBRATE, enabled).apply()
     }
 
     override fun setThemeMode(mode: ThemeMode) {
@@ -354,6 +416,9 @@ class DefaultAppSettings(context: Context) : AppSettings {
         private const val KEY_MUSCLE_MAP_DISPLAY_MODE = "muscle_map_display_mode"
         private const val KEY_ONLINE_BARCODE_LOOKUP_ENABLED = "online_barcode_lookup_enabled"
         private const val KEY_MUSCLE_MAPPING_MODE = "muscle_mapping_mode"
+        private const val KEY_REST_TIMER_AUTO_START = "rest_timer_auto_start"
+        private const val KEY_REST_TIMER_DEFAULT_SECONDS = "rest_timer_default_seconds"
+        private const val KEY_REST_TIMER_VIBRATE = "rest_timer_vibrate"
 
         private const val KEY_SEX = "profile_sex"
         private const val KEY_AGE = "profile_age"

@@ -158,7 +158,8 @@ object AppViewModelProvider {
                     savedStateHandle = createSavedStateHandle(),
                     workoutLogRepository = app.container.workoutLogRepository,
                     appSettings = app.container.appSettings,
-                    routineRepository = app.container.routineRepository
+                    routineRepository = app.container.routineRepository,
+                    restTimer = app.container.restTimerController
                 )
             } finally {
                 Trace.endSection()

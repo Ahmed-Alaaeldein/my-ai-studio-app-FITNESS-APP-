@@ -1,7 +1,8 @@
-- [x] T1. Fix stale schema version numbers across tests using dynamic schema lookup
-- [x] T2. Repair SavedMealsLayoutTest (split setContent, fix/scroll saved_meal_summary_7)
-- [x] T3. Fix RecipeEditorScreen off-screen ingredient focus and RecipeEditorScreenTest
-- [x] T4. Fix MyFoodsEstimateLabelTest child text assertion and check estimate badge layout
-- [x] T5. Configure unitTests maxHeapSize = "2g" and forkEvery = 200 in app/build.gradle.kts
-- [x] T6. Audit Dispatchers.setMain/resetMain and ViewModel scopes across all tests
-- [x] T7. Update CHANGELOG.md with Phase 18D — Test repair
+# Phase 20A — Workout Rest Timer Progress
+
+- [x] Timer core (TimeSource, RestTimerState, RestTimerVibrator, RestTimerController)
+- [x] Settings & backup (AppSettings, BackupModels, SettingsViewModel, SettingsScreen, strings)
+- [x] Workout UI & DI (ic_timer, RestTimerBar, WorkoutViewModel, WorkoutScreen, AppContainer, AppViewModelProvider, Manifest)
+- [x] Pure-JVM tests (RestTimerControllerTest, RestTimerFormatTest, RestTimerSettingsTest, WorkoutViewModelTimerTest)
+- [x] Layout & permission tests (RestTimerBarLayoutTest, RestTimerSettingsUiTest, MergedManifestPermissionTest)
+- [x] Changelog (CHANGELOG.md Phase 20A section)

@@ -4,8 +4,10 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -40,6 +42,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.R
@@ -88,6 +93,9 @@ fun SettingsScreen(
     val calorieTarget by viewModel.calorieTargetKcal.collectAsStateWithLifecycle()
     val onlineBarcodeLookupEnabled by viewModel.onlineBarcodeLookupEnabled.collectAsStateWithLifecycle()
     val muscleMappingMode by viewModel.muscleMappingMode.collectAsStateWithLifecycle()
+    val restTimerAutoStart by viewModel.restTimerAutoStart.collectAsStateWithLifecycle()
+    val restTimerDefaultSeconds by viewModel.restTimerDefaultSeconds.collectAsStateWithLifecycle()
+    val restTimerVibrate by viewModel.restTimerVibrate.collectAsStateWithLifecycle()
     val lastBackupTimestampMs by viewModel.lastBackupTimestampMs.collectAsStateWithLifecycle()
 
     Column(
@@ -622,6 +630,172 @@ fun SettingsScreen(
                             selected = muscleMappingMode == MuscleMappingMode.DETAILED,
                             onClick = { viewModel.setMuscleMappingMode(MuscleMappingMode.DETAILED) },
                             testTag = "muscle_mapping_option_detailed"
+                        )
+                    }
+                }
+            }
+
+            Spacer(modifier = Modifier.height(Spacing16))
+
+            // SECTION: Rest timer
+            Card(
+                shape = CardShape,
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+                border = BorderStroke(CardBorderWidth, MaterialTheme.colorScheme.outline),
+                elevation = CardDefaults.cardElevation(defaultElevation = CardElevation),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .testTag("settings_rest_timer_card")
+            ) {
+                Column(modifier = Modifier.padding(Spacing16)) {
+                    Text(
+                        text = stringResource(R.string.rest_timer_section_title),
+                        style = MaterialTheme.typography.titleMedium,
+                        color = MaterialTheme.colorScheme.primary
+                    )
+
+                    Spacer(modifier = Modifier.height(Spacing8))
+
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(Spacing12),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .heightIn(min = MinTouchTarget)
+                            .clickable { viewModel.setRestTimerAutoStart(!restTimerAutoStart) }
+                            .padding(vertical = Spacing4)
+                            .testTag("settings_rest_timer_auto_start_row")
+                    ) {
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = stringResource(R.string.rest_timer_setting_auto_start),
+                                style = MaterialTheme.typography.bodyLarge,
+                                color = MaterialTheme.colorScheme.onSurface
+                            )
+                            Spacer(modifier = Modifier.height(Spacing4))
+                            Text(
+                                text = stringResource(R.string.rest_timer_setting_auto_start_desc),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                        Switch(
+                            checked = restTimerAutoStart,
+                            onCheckedChange = viewModel::setRestTimerAutoStart,
+                            colors = appSwitchColors(),
+                            thumbContent = appSwitchThumbContent(restTimerAutoStart),
+                            modifier = Modifier.testTag("settings_rest_timer_auto_start_switch")
+                        )
+                    }
+
+                    HorizontalDivider(
+                        color = MaterialTheme.colorScheme.outlineVariant,
+                        modifier = Modifier.padding(vertical = Spacing8)
+                    )
+
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .testTag("settings_rest_timer_duration_section")
+                    ) {
+                        Text(
+                            text = stringResource(R.string.rest_timer_setting_default_duration),
+                            style = MaterialTheme.typography.bodyLarge,
+                            color = MaterialTheme.colorScheme.onSurface
+                        )
+                        Spacer(modifier = Modifier.height(Spacing8))
+                        val decDesc = stringResource(R.string.rest_timer_setting_decrease)
+                        val incDesc = stringResource(R.string.rest_timer_setting_increase)
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(Spacing8),
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            OutlinedButton(
+                                onClick = {
+                                    viewModel.adjustRestTimerDefaultSeconds(
+                                        -com.example.settings.data.AppSettings.REST_TIMER_STEP_SECONDS
+                                    )
+                                },
+                                enabled = restTimerDefaultSeconds > com.example.settings.data.AppSettings.REST_TIMER_MIN_SECONDS,
+                                contentPadding = PaddingValues(horizontal = Spacing12, vertical = Spacing8),
+                                modifier = Modifier
+                                    .defaultMinSize(minWidth = MinTouchTarget, minHeight = MinTouchTarget)
+                                    .semantics { contentDescription = decDesc }
+                                    .testTag("settings_rest_timer_minus_15")
+                            ) {
+                                Text(
+                                    text = stringResource(R.string.rest_timer_action_minus_15),
+                                    maxLines = 1
+                                )
+                            }
+                            Text(
+                                text = stringResource(
+                                    R.string.rest_timer_setting_duration_seconds,
+                                    restTimerDefaultSeconds
+                                ),
+                                style = MaterialTheme.typography.titleMedium,
+                                color = MaterialTheme.colorScheme.onSurface,
+                                textAlign = TextAlign.Center,
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .testTag("settings_rest_timer_duration_value")
+                            )
+                            OutlinedButton(
+                                onClick = {
+                                    viewModel.adjustRestTimerDefaultSeconds(
+                                        com.example.settings.data.AppSettings.REST_TIMER_STEP_SECONDS
+                                    )
+                                },
+                                enabled = restTimerDefaultSeconds < com.example.settings.data.AppSettings.REST_TIMER_MAX_SECONDS,
+                                contentPadding = PaddingValues(horizontal = Spacing12, vertical = Spacing8),
+                                modifier = Modifier
+                                    .defaultMinSize(minWidth = MinTouchTarget, minHeight = MinTouchTarget)
+                                    .semantics { contentDescription = incDesc }
+                                    .testTag("settings_rest_timer_plus_15")
+                            ) {
+                                Text(
+                                    text = stringResource(R.string.rest_timer_action_plus_15),
+                                    maxLines = 1
+                                )
+                            }
+                        }
+                    }
+
+                    HorizontalDivider(
+                        color = MaterialTheme.colorScheme.outlineVariant,
+                        modifier = Modifier.padding(vertical = Spacing8)
+                    )
+
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(Spacing12),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .heightIn(min = MinTouchTarget)
+                            .clickable { viewModel.setRestTimerVibrate(!restTimerVibrate) }
+                            .padding(vertical = Spacing4)
+                            .testTag("settings_rest_timer_vibrate_row")
+                    ) {
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = stringResource(R.string.rest_timer_setting_vibrate),
+                                style = MaterialTheme.typography.bodyLarge,
+                                color = MaterialTheme.colorScheme.onSurface
+                            )
+                            Spacer(modifier = Modifier.height(Spacing4))
+                            Text(
+                                text = stringResource(R.string.rest_timer_setting_vibrate_desc),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                        Switch(
+                            checked = restTimerVibrate,
+                            onCheckedChange = viewModel::setRestTimerVibrate,
+                            colors = appSwitchColors(),
+                            thumbContent = appSwitchThumbContent(restTimerVibrate),
+                            modifier = Modifier.testTag("settings_rest_timer_vibrate_switch")
                         )
                     }
                 }

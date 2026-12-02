@@ -20,6 +20,9 @@ class SettingsViewModel(
     val calorieTargetKcal: StateFlow<Double?> = appSettings.calorieTargetKcal
     val onlineBarcodeLookupEnabled: StateFlow<Boolean> = appSettings.onlineBarcodeLookupEnabled
     val muscleMappingMode: StateFlow<MuscleMappingMode> = appSettings.muscleMappingMode
+    val restTimerAutoStart: StateFlow<Boolean> = appSettings.restTimerAutoStart
+    val restTimerDefaultSeconds: StateFlow<Int> = appSettings.restTimerDefaultSeconds
+    val restTimerVibrate: StateFlow<Boolean> = appSettings.restTimerVibrate
 
     fun setThemeMode(mode: ThemeMode) {
         appSettings.setThemeMode(mode)
@@ -31,6 +34,21 @@ class SettingsViewModel(
 
     fun setOnlineBarcodeLookupEnabled(enabled: Boolean) {
         appSettings.setOnlineBarcodeLookupEnabled(enabled)
+    }
+
+    fun setRestTimerAutoStart(enabled: Boolean) {
+        appSettings.setRestTimerAutoStart(enabled)
+    }
+
+    fun adjustRestTimerDefaultSeconds(deltaSeconds: Int) {
+        val updated = AppSettings.normalizeRestTimerSeconds(
+            appSettings.restTimerDefaultSeconds.value + deltaSeconds
+        )
+        appSettings.setRestTimerDefaultSeconds(updated)
+    }
+
+    fun setRestTimerVibrate(enabled: Boolean) {
+        appSettings.setRestTimerVibrate(enabled)
     }
 
     fun setWeightUnit(unit: WeightUnit) {

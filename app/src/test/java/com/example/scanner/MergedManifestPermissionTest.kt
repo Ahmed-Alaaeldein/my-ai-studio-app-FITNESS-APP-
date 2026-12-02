@@ -66,6 +66,7 @@ class MergedManifestPermissionTest {
         val allowedPermissions = setOf(
             "android.permission.CAMERA",
             "android.permission.INTERNET",
+            "android.permission.VIBRATE",
             "android.permission.ACCESS_NETWORK_STATE",
             "android.permission.health.READ_STEPS",
             "android.permission.health.READ_ACTIVE_CALORIES_BURNED",

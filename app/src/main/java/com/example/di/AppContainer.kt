@@ -49,6 +49,8 @@ interface AppContainer {
     val savedMealsRepository: com.example.savedmeals.data.SavedMealsRepository
     val recipeRepository: com.example.recipes.data.RecipeRepository
     val bundledRecipeImporter: com.example.recipes.bundled.data.BundledImporter
+    val restTimerController: com.example.workoutlog.timer.RestTimerController
+        get() = com.example.workoutlog.timer.DefaultRestTimerController(appSettings = appSettings)
 }
 
 class DefaultAppContainer(private val context: Context) : AppContainer {
@@ -215,6 +217,14 @@ class DefaultAppContainer(private val context: Context) : AppContainer {
             bundledRecipeDao = customFoodDatabase.bundledRecipeDao(),
             customFoodsRepository = customFoodsRepository,
             foodsRepository = foodsRepository
+        )
+    }
+
+    override val restTimerController: com.example.workoutlog.timer.RestTimerController by lazy {
+        com.example.workoutlog.timer.DefaultRestTimerController(
+            appSettings = appSettings,
+            timeSource = com.example.workoutlog.timer.SystemTimeSource,
+            vibrator = com.example.workoutlog.timer.AndroidRestTimerVibrator(context)
         )
     }
 }

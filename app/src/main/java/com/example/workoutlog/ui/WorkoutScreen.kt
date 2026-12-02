@@ -45,6 +45,7 @@ import androidx.compose.material3.TabRow
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -59,7 +60,11 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.R
 import com.example.routines.data.StartRoutineMode
@@ -72,7 +77,9 @@ import com.example.ui.theme.Spacing8
 import com.example.workoutlog.data.WorkoutSetEntity
 import com.example.workoutlog.domain.LastTimeData
 import com.example.workoutlog.domain.formatWeightDisplay
+import com.example.workoutlog.timer.RestTimerUiSnapshot
 import com.example.workouts.domain.toDisplayExerciseName
+import kotlinx.coroutines.flow.flowOf
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
@@ -90,6 +97,34 @@ fun WorkoutScreen(
     modifier: Modifier = Modifier
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val restTimer = viewModel.restTimer
+    val lifecycleOwner = LocalLifecycleOwner.current
+    val isResumedRef = remember { mutableStateOf(false) }
+
+    DisposableEffect(restTimer, lifecycleOwner) {
+        restTimer?.syncExpired(allowVibrate = false)
+        isResumedRef.value = lifecycleOwner.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)
+        val observer = LifecycleEventObserver { _, event ->
+            when (event) {
+                Lifecycle.Event.ON_PAUSE -> isResumedRef.value = false
+                Lifecycle.Event.ON_RESUME -> {
+                    restTimer?.syncExpired(allowVibrate = false)
+                    isResumedRef.value = true
+                }
+                else -> Unit
+            }
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose {
+            isResumedRef.value = false
+            lifecycleOwner.lifecycle.removeObserver(observer)
+        }
+    }
+
+    val timerSnapshot by remember(restTimer) {
+        restTimer?.observeCountdown(isResumed = { isResumedRef.value })
+            ?: flowOf(RestTimerUiSnapshot.Idle)
+    }.collectAsStateWithLifecycle(initialValue = RestTimerUiSnapshot.Idle)
 
     Column(
         modifier = modifier
@@ -113,37 +148,53 @@ fun WorkoutScreen(
             isToday = uiState.isToday,
             onPreviousDay = viewModel::previousDay,
             onNextDay = viewModel::nextDay,
-            onGoToToday = viewModel::goToToday
+            onGoToToday = viewModel::goToToday,
+            onStartRestTimer = { restTimer?.start() }
         )
 
         // Workout Content
-        if (uiState.exercises.isEmpty()) {
-            EmptyWorkoutState(
-                onAddExercise = { onAddExercise(uiState.epochDay) },
-                onStartRoutine = viewModel::requestStartRoutine
-            )
-        } else {
-            WorkoutContentList(
-                uiState = uiState,
-                onAddSet = { exerciseId, suggested -> viewModel.addSet(exerciseId, suggested) },
-                onUpdateSet = { setId, weight, reps, duration, origKg, isTouched ->
-                    viewModel.updateSet(setId, weight, reps, duration, origKg, isTouched)
-                },
-                onDeleteSet = viewModel::deleteSet,
-                onToggleUseDuration = viewModel::toggleUseDuration,
-                onRequestDeleteExercise = viewModel::requestDeleteExercise,
-                onUpdateExerciseNote = viewModel::updateExerciseNote,
-                onUpdateSessionNote = { note ->
-                    val sId = uiState.session?.session?.id
-                    if (sId != null) viewModel.updateSessionNote(sId, note)
-                },
-                onAddExercise = { onAddExercise(uiState.epochDay) },
-                onRequestDeleteWorkout = viewModel::requestDeleteWorkout,
-                onRequestStartRoutine = viewModel::requestStartRoutine,
-                onRequestSaveRoutine = viewModel::requestSaveRoutine,
-                onExerciseClick = onExerciseClick
-            )
+        Box(
+            modifier = Modifier
+                .weight(1f)
+                .fillMaxWidth()
+        ) {
+            if (uiState.exercises.isEmpty()) {
+                EmptyWorkoutState(
+                    onAddExercise = { onAddExercise(uiState.epochDay) },
+                    onStartRoutine = viewModel::requestStartRoutine
+                )
+            } else {
+                WorkoutContentList(
+                    uiState = uiState,
+                    onAddSet = { exerciseId, suggested -> viewModel.addSet(exerciseId, suggested) },
+                    onUpdateSet = { setId, weight, reps, duration, origKg, isTouched ->
+                        viewModel.updateSet(setId, weight, reps, duration, origKg, isTouched)
+                    },
+                    onDeleteSet = viewModel::deleteSet,
+                    onToggleUseDuration = viewModel::toggleUseDuration,
+                    onRequestDeleteExercise = viewModel::requestDeleteExercise,
+                    onUpdateExerciseNote = viewModel::updateExerciseNote,
+                    onUpdateSessionNote = { note ->
+                        val sId = uiState.session?.session?.id
+                        if (sId != null) viewModel.updateSessionNote(sId, note)
+                    },
+                    onAddExercise = { onAddExercise(uiState.epochDay) },
+                    onRequestDeleteWorkout = viewModel::requestDeleteWorkout,
+                    onRequestStartRoutine = viewModel::requestStartRoutine,
+                    onRequestSaveRoutine = viewModel::requestSaveRoutine,
+                    onExerciseClick = onExerciseClick
+                )
+            }
         }
+
+        RestTimerBar(
+            snapshot = timerSnapshot,
+            onAdjustSeconds = { delta ->
+                restTimer?.addSeconds(delta, allowVibrate = isResumedRef.value)
+            },
+            onSkip = { restTimer?.stop() },
+            onDismiss = { restTimer?.dismissFinished() }
+        )
 
         // Delete Workout Dialog
         if (uiState.showDeleteDialog) {
@@ -363,13 +414,14 @@ private fun WorkoutDateHeader(
     isToday: Boolean,
     onPreviousDay: () -> Unit,
     onNextDay: () -> Unit,
-    onGoToToday: () -> Unit
+    onGoToToday: () -> Unit,
+    onStartRestTimer: () -> Unit = {}
 ) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = Spacing16, vertical = Spacing8)
+            .padding(horizontal = Spacing8, vertical = Spacing8)
             .testTag("workout_date_navigation_header")
     ) {
         IconButton(
@@ -392,7 +444,8 @@ private fun WorkoutDateHeader(
                 text = formattedDate,
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.onBackground
+                color = MaterialTheme.colorScheme.onBackground,
+                textAlign = TextAlign.Center
             )
             if (isToday) {
                 Text(
@@ -401,6 +454,16 @@ private fun WorkoutDateHeader(
                     color = MaterialTheme.colorScheme.primary
                 )
             }
+        }
+
+        IconButton(
+            onClick = onStartRestTimer,
+            modifier = Modifier.testTag("workout_start_rest_timer")
+        ) {
+            Icon(
+                painter = painterResource(R.drawable.ic_timer),
+                contentDescription = stringResource(R.string.rest_timer_action_start)
+            )
         }
 
         IconButton(

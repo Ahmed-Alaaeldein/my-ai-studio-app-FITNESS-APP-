@@ -1364,4 +1364,25 @@
     <string name="recipe_label_estimate">Estimate</string>
     <string name="recipe_detail_estimate_note">Estimated values from typical ingredients and amounts. Edit the recipe to match yours.</string>
     <string name="recipe_editor_bundled_notice">This dish came with the app and its values are estimates. Saving your changes makes it your own recipe.</string>
+
+    <!-- Phase 20A: Workout Rest Timer -->
+    <string name="rest_timer_action_start">Start rest timer</string>
+    <string name="rest_timer_action_minus_15">-15</string>
+    <string name="rest_timer_action_plus_15">+15</string>
+    <string name="rest_timer_action_skip">Skip</string>
+    <string name="rest_timer_action_dismiss">Dismiss</string>
+    <string name="rest_timer_status_finished">Rest over</string>
+    <string name="rest_timer_remaining_format">%1$d:%2$02d</string>
+    <string name="rest_timer_bar_label">Rest</string>
+    <string name="rest_timer_desc_minus_15">Subtract 15 seconds</string>
+    <string name="rest_timer_desc_plus_15">Add 15 seconds</string>
+    <string name="rest_timer_section_title">Rest timer</string>
+    <string name="rest_timer_setting_auto_start">Auto-start after set</string>
+    <string name="rest_timer_setting_auto_start_desc">Start countdown automatically when you log a set</string>
+    <string name="rest_timer_setting_default_duration">Default duration</string>
+    <string name="rest_timer_setting_duration_seconds">%1$d s</string>
+    <string name="rest_timer_setting_decrease">Decrease rest duration by 15 seconds</string>
+    <string name="rest_timer_setting_increase">Increase rest duration by 15 seconds</string>
+    <string name="rest_timer_setting_vibrate">Vibrate when finished</string>
+    <string name="rest_timer_setting_vibrate_desc">Vibrate once when rest ends while open</string>
 </resources>

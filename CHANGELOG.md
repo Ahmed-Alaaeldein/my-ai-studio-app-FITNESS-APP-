@@ -1,6 +1,19 @@
 # Changelog
 Newest phase first. Seeded from phase reviews; earlier phases (before 12H) are not listed.
 
+## Phase 20A — Rest timer
+Added
+- In-app rest timer on Workout with auto-start when logging sets, manual header timer button, bottom bar (`m:ss`, `-15`, `+15`, `Skip`), and `Rest over` / `Dismiss` state
+- Rest timer settings card (`Auto-start after set`, `Default duration` `-15`/`+15` stepper from 15 to 600 s defaulting to 90 s, `Vibrate when finished`)
+- One-shot vibration alert when a running timer finishes while the Workout screen is resumed (gated via `VIBRATE` permission)
+Technical
+- Added `TimeSource`, `RestTimerState`, `RestTimerController`, `RestTimerVibrator`, `RestTimerBar`, and `ic_timer`
+- Updated `AppSettings`, `BackupPreferenceRegistry`, `SettingsViewModel`, `SettingsScreen`, `WorkoutViewModel`, `WorkoutScreen`, `AppContainer`, `AppViewModelProvider`, `strings.xml`, and `AndroidManifest.xml`
+- Added settings keys: `rest_timer_auto_start`, `rest_timer_default_seconds`, `rest_timer_vibrate`
+- Added normal `android.permission.VIBRATE` permission
+- Timer state is in-memory only, lost on process death
+- Tests needing Android Studio run: `RestTimerBarLayoutTest`, `RestTimerSettingsUiTest`, `MergedManifestPermissionTest`, `BackupZipCodecAndValidationTest`
+
 ## Phase 18D — Test repair
 Fixed
 - Stale schema-version assertions replaced with dynamic exported-schema lookup

@@ -77,7 +77,7 @@ sealed class BackupPrefClassification {
  */
 object BackupPreferenceRegistry {
     val entries: List<BackupPrefClassification> = listOf(
-        // app_settings — INCLUDED user settings & profile values (23 keys)
+        // app_settings — INCLUDED user settings & profile values (26 keys)
         BackupPrefClassification.Included(PrefStore.APP_SETTINGS, "theme_mode", PrefValueType.STRING),
         BackupPrefClassification.Included(PrefStore.APP_SETTINGS, "profile_saved", PrefValueType.BOOLEAN),
         BackupPrefClassification.Included(PrefStore.APP_SETTINGS, "first_run_done", PrefValueType.BOOLEAN),
@@ -89,6 +89,9 @@ object BackupPreferenceRegistry {
         BackupPrefClassification.Included(PrefStore.APP_SETTINGS, "muscle_map_display_mode", PrefValueType.STRING),
         BackupPrefClassification.Included(PrefStore.APP_SETTINGS, "online_barcode_lookup_enabled", PrefValueType.BOOLEAN),
         BackupPrefClassification.Included(PrefStore.APP_SETTINGS, "muscle_mapping_mode", PrefValueType.STRING),
+        BackupPrefClassification.Included(PrefStore.APP_SETTINGS, "rest_timer_auto_start", PrefValueType.BOOLEAN),
+        BackupPrefClassification.Included(PrefStore.APP_SETTINGS, "rest_timer_default_seconds", PrefValueType.INT),
+        BackupPrefClassification.Included(PrefStore.APP_SETTINGS, "rest_timer_vibrate", PrefValueType.BOOLEAN),
         BackupPrefClassification.Included(PrefStore.APP_SETTINGS, "profile_sex", PrefValueType.STRING),
         BackupPrefClassification.Included(PrefStore.APP_SETTINGS, "profile_age", PrefValueType.INT),
         BackupPrefClassification.Included(PrefStore.APP_SETTINGS, "profile_height_cm", PrefValueType.FLOAT),

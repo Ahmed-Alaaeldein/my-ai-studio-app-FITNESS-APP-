@@ -28,6 +28,8 @@ import com.example.workoutlog.domain.formatWeightDisplay
 import com.example.workoutlog.domain.kgToDisplay
 import com.example.workoutlog.domain.suggestNextSet
 import com.example.workoutlog.domain.validateSetInput
+import com.example.workoutlog.timer.RestTimerController
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -130,7 +132,8 @@ class WorkoutViewModel(
     private val savedStateHandle: SavedStateHandle,
     private val workoutLogRepository: WorkoutLogRepository,
     private val appSettings: AppSettings,
-    private val routineRepository: RoutineRepository? = null
+    private val routineRepository: RoutineRepository? = null,
+    val restTimer: RestTimerController? = null
 ) : ViewModel() {
 
     private val initialEpochDay: Long = run {
@@ -340,12 +343,21 @@ class WorkoutViewModel(
 
     fun addSet(exerciseId: Long, suggested: SuggestedSetValues) {
         viewModelScope.launch {
-            workoutLogRepository.addSet(
-                exerciseId = exerciseId,
-                weightKg = suggested.weightKg,
-                reps = suggested.reps,
-                durationSeconds = suggested.durationSeconds
-            )
+            val newId = try {
+                workoutLogRepository.addSet(
+                    exerciseId = exerciseId,
+                    weightKg = suggested.weightKg,
+                    reps = suggested.reps,
+                    durationSeconds = suggested.durationSeconds
+                )
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                return@launch
+            }
+            if (newId > 0L && appSettings.restTimerAutoStart.value) {
+                restTimer?.start()
+            }
         }
     }
 
